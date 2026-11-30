@@ -581,6 +581,8 @@ function renderInspector() {
         <button class="tool" data-step="-1" aria-label="Previous icon">${chev('M15 6L9 12L15 18')}</button>
         <button class="tool" data-step="1" aria-label="Next icon">${chev('M9 6L15 12L9 18')}</button>
         <button class="tool" data-pin aria-pressed="${pinned}">${pinned ? 'In compare' : 'Add to compare'}</button>
+        <button class="tool" data-download="${v === 'mdi' ? 'filled' : v}" title="Download the flattened ${v === 'mdi' ? 'filled' : v} SVG, as shipped" aria-label="Download flattened SVG">${chev('M12 4V15M7 10L12 15L17 10M5 20H19')}</button>
+        <a class="tool" href="svg/${i.n}.${v === 'mdi' ? 'filled' : v}.svg" download title="Download the editable ${v === 'mdi' ? 'filled' : v} source SVG, with live strokes (drawn at 2 px corner radius)" aria-label="Download editable SVG">${chev('M4 20L8 19L19 8L16 5L5 16Z M14 7L17 10')}</a>
       </div>
     </div>
     <div class="review">${reviewRow(i.n)}</div>
@@ -779,6 +781,15 @@ function step(by) {
   const at = list.findIndex(i => i.n === S.sel)
   select(list[(at + by + list.length) % list.length].n, true)
 }
+// the built single path, the same one shipped in dist/<variant>.json
+function download(n, v) {
+  const d = document.getElementById(`${n}-${v}`).querySelector('path').getAttribute('d')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>\n`], {type: 'image/svg+xml'}))
+  a.download = `${n}.${v}.svg`
+  a.click()
+  URL.revokeObjectURL(a.href)
+}
 function togglePin(n) {
   S.pins = S.pins.includes(n) ? S.pins.filter(p => p !== n) : [...S.pins, n]
   render()
@@ -808,6 +819,7 @@ document.addEventListener('click', e => {
   if ('pause' in t.dataset) { t.setAttribute('aria-pressed', document.body.classList.toggle('paused')); return }
   if (t.dataset.step) return step(+t.dataset.step)
   if ('pin' in t.dataset) return togglePin(S.sel)
+  if (t.dataset.download) return download(S.sel, t.dataset.download)
   if (t.dataset.stagev) { S.stageV = t.dataset.stagev; return render('ins') }
   if (t.dataset.n) (e.shiftKey || e.altKey) ? togglePin(t.dataset.n) : select(t.dataset.n, true)
 })
