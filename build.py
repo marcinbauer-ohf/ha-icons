@@ -705,13 +705,28 @@ def main():
     relations = {m["n"]: {"rules": m["r"], "uses": [{"icon": n, "role": r} for n, r in m["u"]],
                           "used_in": [o["n"] for o in meta if any(n == m["n"] for n, _ in o["u"])]} for m in meta}
     (dist / "relations.json").write_text(json.dumps(relations, indent=1))
+    # Every other Pictogrammers name, shown in the preview as a placeholder so the whole set is in view.
+    # Not built and not shipped. An -outline name is covered by its base (it becomes an alias once drawn).
+    built = set(names)
+    todo = [n for n in sorted(upstream) if n not in built and n not in aliases
+            and not (n.endswith("-outline") and n[:-8] in upstream)]
+    for n in todo:
+        up, mdi_file = upstream[n], ROOT / "vendor" / "mdi" / "svg" / f"{n}.svg"
+        mdi = re.search(r' d="([^"]*)"', mdi_file.read_text()).group(1) if mdi_file.exists() else ""
+        if mdi:  # the original, so the preview shows what is still to be drawn
+            defs.append(f'<symbol id="{n}-mdi" viewBox="0 0 24 24"><path d="{mdi}"/></symbol>')
+        meta.append({"n": n, "x": True, "h": ha_tags.get(n, {}), "d": False, "b": "", "m": bool(mdi), "e": False, "k": "?",
+                     "u": [], "p": False, "r": [], "s": [0, 0, len(mdi)], "t": [],
+                     "g": {"categories": up["tags"], "aliases": up["aliases"], "author": up["author"],
+                           "version": up["version"], "codepoint": up["codepoint"], "deprecated": up["deprecated"]}})
     page = (ROOT / "sheet.template.html").read_text()
     for k, v in (("defs", "".join(defs)), ("data", json.dumps(meta)), ("anim", json.dumps(anim)), ("rulelabels", json.dumps(RULE_LABELS)), ("radius", f"{radius:g}"),
                  ("rules", markdown((ROOT / "RULES.md").read_text()))):
         page = page.replace("{{" + k + "}}", v)
     (dist / "sheet.html").write_text(page)
     print(f"{len(names)} icons built ({len(drawn)} drawn, {len(names) - len(drawn)} derived), "
-          f"{len(aliases)} outline names aliased to a stroked base, {len(wanted)} in the Home Assistant list, {failed} variant(s) with errors")
+          f"{len(aliases)} outline names aliased to a stroked base, {len(wanted)} in the Home Assistant list, "
+          f"{len(todo)} Pictogrammers names not drawn yet (placeholders), {failed} variant(s) with errors")
     return 1 if failed else 0
 
 

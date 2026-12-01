@@ -92,9 +92,12 @@ kbd{font:inherit;padding:0 5px;border:1px solid var(--line);border-radius:4px;ba
 .cell[aria-current=true]{background:var(--surface);box-shadow:0 0 0 2px var(--accent)}
 .cell .pair{display:flex;align-items:center;gap:10px}
 .cell .old{color:var(--muted);opacity:.75}
+svg.todo{color:var(--muted);opacity:.5}
 .cell .nm{font-size:11px;color:var(--muted);text-align:center;line-height:1.25;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .cell[aria-current=true] .nm{color:var(--ink)}
+#main .picked{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+#main .picked .nm{color:var(--ink)}
 .cell .flag{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%}
 .cell .flag.err{background:var(--danger)}
 .cell .flag.pin{left:6px;right:auto;background:var(--accent)}
@@ -332,7 +335,7 @@ svg.marks *{vector-effect:non-scaling-stroke}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">{{defs}}</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="todo" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-dasharray="2 2"/></symbol>{{defs}}</svg>
 
 <header class="bar">
   <h1 class="logo"><svg viewBox="0 0 240 240" width="28" height="28" role="img" aria-label="Home Assistant icons">
@@ -360,6 +363,9 @@ const byName = Object.fromEntries(ICONS.map(i => [i.n, i]))
 const S = {sel: ICONS[0].n, mode: 'browse', variant: 'filled', show: 'new', size: '24', theme: 'light',
   filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', pins: [], stageV: 'filled', stage: 'light', rules: false, ghost: false}
 try { Object.assign(S, JSON.parse(localStorage.getItem('ha-icons-sheet') || '{}')) } catch {}
+// several icons picked at once (cmd/ctrl-click, shift-click, cmd/ctrl-A); the inspector then acts on all of them. Not saved.
+const MULTI = new Set()
+const targets = () => MULTI.size > 1 ? [...MULTI] : [S.sel], draftKey = () => MULTI.size > 1 ? '*' : S.sel
 // Sign-in (see worker/README.md). Empty until the worker is deployed; the review then falls back to links to GitHub.
 const AUTH = {client: '', worker: ''}
 let token = '', ME = null, authError = ''
@@ -383,9 +389,9 @@ S.pins = S.pins.filter(n => byName[n])
 const $ = id => document.getElementById(id)
 const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]))
 const use = (n, v, px, cls = '') => v === 'mdi' && !byName[n].m ? '' :
-  `<svg class="${cls}" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${n}-${v}"/></svg>`
+  `<svg class="${byName[n].x && v !== 'mdi' ? 'todo ' : ''}${cls}" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${byName[n].x && v !== 'mdi' ? 'todo' : n + '-' + v}"/></svg>`
 const LABEL = {mdi: 'MDI', filled: 'Filled', stroked: 'Stroked'}
-const FILTERS = {all: () => true, drawn: i => i.d, derived: i => !i.d, animated: i => i.a, proposals: i => i.p, issues: i => i.t.some(isProblem)}
+const FILTERS = {all: () => true, drawn: i => i.d, derived: i => !i.d && !i.x, 'not-drawn': i => i.x, animated: i => i.a, proposals: i => i.p, issues: i => i.t.some(isProblem)}
 const seg = (key, label, opts) => `<span class="opt">${label}<span class="seg" data-key="${key}" role="group" aria-label="${label}">${
   opts.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join('')}</span></span>`
 const MDIOPT = seg('show', 'Compare with', [['new', 'Nothing'], ['mdi', 'MDI']])
@@ -396,7 +402,7 @@ const catsOf = i => i.g ? (i.g.categories.length ? i.g.categories : [NOCAT]) : [
 const CATS = [...new Set(ICONS.flatMap(catsOf))].sort((a, b) => (a === NOCAT) - (b === NOCAT) || a.localeCompare(b))
 // search matches the name and Pictogrammers' aliases ("notifications" finds bell)
 // Home Assistant tags: every "domain", "domain.x" or "domain: state" string an icon carries
-const HAKEYS = {domain: 'Default icon for', device_class: 'Device class', state: 'State', action: 'Action', trigger: 'Trigger', condition: 'Condition', entity: 'Integration entities'}
+const HAKEYS = {domain: 'Default icon for', device_class: 'Device class', state: 'State', action: 'Action', trigger: 'Trigger', condition: 'Condition', control: 'Frontend control', entity: 'Integration entities'}
 const haTags = i => Object.keys(HAKEYS).filter(k => k !== 'entity').flatMap(k => i.h[k] || [])
 const haDomain = t => t.split(/[.:]/)[0]
 const HADOMAINS = [...new Set(ICONS.flatMap(i => ['domain', 'device_class', 'state'].flatMap(k => i.h[k] || []).map(haDomain)))].sort()
@@ -410,7 +416,7 @@ const visible = () => ICONS.filter(i => FILTERS[S.filter](i) && matches(i, S.q.t
 const REPO = 'marcinbauer-ohf/ha-icons', SITE = 'https://marcinbauer-ohf.github.io/ha-icons/'
 const STATUS = {'': ['Not reviewed', ''], draft: ['Draft', '#8b8d94'], 'in progress': ['In progress', '#2b9af9'],
   'needs changes': ['Needs changes', '#f76b15'], approved: ['Approved', '#2f9e44'], shipped: ['Shipped', '#8e5cf7']}
-let REVIEW = {}, reviewError = '', reviewedAt = 0, reviewNote = ''
+let REVIEW = {}, reviewError = '', reviewedAt = 0, reviewNote = '', busy = ''
 const COMMENTS = {}, DRAFT = {}  // issue number -> comments (or 'loading' / Error); icon -> unsent comment
 const stOf = n => REVIEW[n]?.status || ''
 // GitHub REST, signed in when there is a token (5000 requests an hour instead of 60); bodies come back as GitHub's sanitised HTML
@@ -441,17 +447,26 @@ async function issueFor(n, status = 'draft') {
   if (!x.labels.some(l => l.name === 'icon')) reviewNote = 'GitHub opened the issue without its labels, so it will not show up here. Ask a maintainer for triage access.'
   return REVIEW[n] = issueOf(x)
 }
-async function setStatus(n, st) {
+// sequential on purpose: each icon is two or three requests, and the rate limit is per person
+async function setStatus(names, st) {
+  names = names.filter(n => !REVIEW[n] || stOf(n) !== st)
+  if (names.length > 20 && !confirm(`Set ${names.length} icons to ${STATUS[st][0]}? That is about ${names.length * 2} GitHub requests.`)) return render('ins')
   reviewNote = ''
+  let done = 0
   try {
-    const had = REVIEW[n]
-    const x = await issueFor(n, st || 'draft')
-    if (had) {
-      if (x.status) await gh(`/repos/${REPO}/issues/${x.number}/labels/${encodeURIComponent('status: ' + x.status)}`, 'DELETE').catch(e => { if (e.status !== 404) throw e })
-      if (st) await gh(`/repos/${REPO}/issues/${x.number}/labels`, 'POST', {labels: ['status: ' + st]})
+    for (const n of names) {
+      if (names.length > 1) { busy = `Updating ${done + 1} of ${names.length}…`; render('ins') }
+      const had = REVIEW[n]
+      const x = await issueFor(n, st || 'draft')
+      if (had) {
+        if (x.status) await gh(`/repos/${REPO}/issues/${x.number}/labels/${encodeURIComponent('status: ' + x.status)}`, 'DELETE').catch(e => { if (e.status !== 404) throw e })
+        if (st) await gh(`/repos/${REPO}/issues/${x.number}/labels`, 'POST', {labels: ['status: ' + st]})
+      }
+      x.status = st
+      done++
     }
-    x.status = st
-  } catch (e) { reviewNote = e.status === 403 || e.status === 404 ? 'You can comment, but changing the status needs triage access to the repo.' : e.message }
+  } catch (e) { reviewNote = (e.status === 403 || e.status === 404 ? 'You can comment, but changing the status needs triage access to the repo.' : e.message) + (names.length > 1 ? ` Changed ${done} of ${names.length}.` : '') }
+  busy = ''
   render()
 }
 async function loadComments(x) {
@@ -459,17 +474,25 @@ async function loadComments(x) {
   try { COMMENTS[x.number] = await gh(`/repos/${REPO}/issues/${x.number}/comments?per_page=100`) } catch (e) { COMMENTS[x.number] = e }
   render('ins')
 }
-async function postComment(n) {
-  const text = (DRAFT[n] || '').trim()
+// the same comment on each icon's issue; key is where the draft lives ('*' for a multi-selection)
+async function postComment(names, key) {
+  const text = (DRAFT[key] || '').trim()
   if (!text) return
+  if (names.length > 20 && !confirm(`Post this comment on ${names.length} icons?`)) return
   reviewNote = ''
+  let done = 0
   try {
-    const x = await issueFor(n)
-    const c = await gh(`/repos/${REPO}/issues/${x.number}/comments`, 'POST', {body: text})
-    if (Array.isArray(COMMENTS[x.number])) COMMENTS[x.number].push(c); else COMMENTS[x.number] = [c]
-    x.comments++
-    DRAFT[n] = ''
-  } catch (e) { reviewNote = e.message }
+    for (const n of names) {
+      if (names.length > 1) { busy = `Commenting ${done + 1} of ${names.length}…`; render('ins') }
+      const x = await issueFor(n)
+      const c = await gh(`/repos/${REPO}/issues/${x.number}/comments`, 'POST', {body: text})
+      if (Array.isArray(COMMENTS[x.number])) COMMENTS[x.number].push(c); else COMMENTS[x.number] = [c]
+      x.comments++
+      done++
+    }
+    DRAFT[key] = ''
+  } catch (e) { reviewNote = e.message + (names.length > 1 ? ` Posted on ${done} of ${names.length}.` : '') }
+  busy = ''
   render()
 }
 async function loadReviews() {
@@ -549,7 +572,7 @@ function renderBrowse() {
       `<option value="${k || '-'}" ${(k || '-') === S.st ? 'selected' : ''}>${t} (${ICONS.filter(i => stOf(i.n) === k).length})</option>`).join('')}</select><select class="catsel" id="ha" aria-label="Home Assistant domain"><option value="">All HA domains</option>${HADOMAINS.map(d =>
       `<option ${d === S.ha ? 'selected' : ''} value="${d}">${d} (${ICONS.filter(i => inHa(i, d)).length})</option>`).join('')}</select><select class="catsel" id="cat" aria-label="Pictogrammers category"><option value="">All categories</option>${CATS.map(c =>
       `<option value="${esc(c)}" ${c === S.cat ? 'selected' : ''}>${esc(c)} (${ICONS.filter(i => catsOf(i).includes(c)).length})</option>`).join('')}</select></div><div class="filters opts">${seg('size', 'Size', [20, 24, 32, 48].map(n => [n, n]))}${seg('group', 'Order', [['family', 'Families'], ['az', 'A to Z']])}${MDIOPT}${LOOK}<button class="switch" data-animate role="switch" aria-checked="${S.animate}" title="Play the moving parts of every icon that has them"><i></i>Play motion</button></div></div>` +
-    (list.length ? body + `<p class="hint"><kbd>←</kbd> <kbd>→</kbd> step through icons · <kbd>P</kbd> add to compare · shift-click also adds · <kbd>/</kbd> search<br>${ICONS.length} icons, ${ICONS.filter(i => i.d).length} hand-drawn. Corner radius ${RADIUS} px, set when the set is built.</p>` :
+    (list.length ? body + `<p class="hint"><kbd>←</kbd> <kbd>→</kbd> step through icons · <kbd>P</kbd> add to compare · alt-click also adds · ${MOD}-click or shift-click to select several, <kbd>${MOD}</kbd> <kbd>A</kbd> all shown · <kbd>/</kbd> search<br>${ICONS.filter(i => !i.x).length} icons, ${ICONS.filter(i => i.d).length} hand-drawn, ${ICONS.filter(i => i.x).length} Pictogrammers names not drawn yet. Corner radius ${RADIUS} px, set when the set is built.</p>` :
       `<div class="empty"><strong>No icons match.</strong>Nothing in “${esc(pretty(S.filter))}” matches${S.q ? ` “${esc(S.q)}”` : ''}${S.uses ? ` and uses ${S.uses}` : ''}${S.rule ? ` and follows “${RULE[S.rule]}”` : ''}${S.cat ? ` in ${esc(S.cat)}` : ''}${S.ha ? ` for the ${S.ha} domain` : ''}. Clear the search or pick another filter.</div>`)
 }
 
@@ -566,7 +589,33 @@ function renderCompare() {
   $('main').innerHTML = `<div class="cmp"><span></span>${['MDI', 'Filled', 'Stroked', '24 px'].map(l => `<span class="rowlab">${l}</span>`).join('')}${S.pins.map(col).join('')}</div>`
 }
 
+const MOD = /Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl'
+// the inspector for a multi-selection: what is picked, its review states, and what can be done to all of it at once
+function renderBulk() {
+  const names = [...MULTI], allPinned = names.every(n => S.pins.includes(n))
+  const counts = Object.entries(STATUS).map(([k, [t, c]]) => [t, c, names.filter(n => stOf(n) === k).length]).filter(x => x[2])
+  const review = signedIn() ? `<div class="review" style="margin:0"><select id="setst" aria-label="Set the review status of all ${names.length}"><option value="">Set status of all…</option>${
+      Object.entries(STATUS).filter(([k]) => k).map(([k, [t]]) => `<option value="${k}">${t}</option>`).join('')}</select></div>
+    <div class="composer"><textarea id="draft" placeholder="Leave the same comment on all ${names.length}" aria-label="Comment on all selected">${esc(DRAFT['*'] || '')}</textarea>
+      <div><span>${busy}</span><button class="tool primary" data-post>Comment on ${names.length}</button></div></div>${reviewNote ? `<p class="err">${esc(reviewNote)}</p>` : ''}`
+    : AUTH.client ? `<div class="composer"><div><span>Sign in to change the status of all ${names.length} or comment on them.</span><button class="tool primary" data-signin>Sign in with GitHub</button></div></div>`
+    : `<p class="ok">Changing the status of several icons at once needs sign-in, which is not set up on this page yet. Copy the names to list them in a GitHub issue.</p>`
+  $('ins').innerHTML = `
+    <div class="ins-head">
+      <div><h2>${names.length} icons selected</h2><p>${MOD}-click adds or removes one, shift-click picks a range, Esc clears</p></div>
+      <div class="tools"><button class="tool" data-clearmulti>Clear</button></div>
+    </div>
+    <div class="review">${counts.map(([t, c, k]) => `<span class="st" style="--st:${c}">${t} <span class="num">${k}</span></span>`).join('')}</div>
+    <section style="margin-top:16px"><h3>Review all ${names.length}</h3>${review}</section>
+    <section><h3>Actions</h3><div class="rel">
+      <button class="tool" data-pinall aria-pressed="${allPinned}">${allPinned ? 'Remove all from compare' : 'Add all to compare'}</button>
+      <button class="tool" data-copynames>Copy names</button></div></section>
+    <section><h3>Selected</h3><div class="rel">${names.slice(0, 200).map(n =>
+      `<button class="relchip" data-n="${n}" title="Inspect ${n} on its own; ${MOD}-click to drop it">${use(n, S.variant, 20)}<span>${n}</span></button>`).join('')}</div>
+      ${names.length > 200 ? `<p class="ok" style="margin-top:8px">and ${names.length - 200} more</p>` : ''}</section>`
+}
 function renderInspector() {
+  if (MULTI.size > 1) return renderBulk()
   const i = byName[S.sel], v = S.stageV === 'mdi' && !i.m ? 'filled' : S.stageV
   const dark = S.stage === 'dark' ? ' dark' : '', pinned = S.pins.includes(i.n), used = usedIn(i.n)
   const probs = i.t.filter(isProblem), notes = i.t.filter(t => !isProblem(t))
@@ -576,13 +625,13 @@ function renderInspector() {
   const tile = cls => `<div class="tilebg ${cls}"><div class="tile"><i>${(S.animate ? moving : use)(i.n, v, 32)}</i><span><b>${esc(pretty(i.n))}</b><small>On</small></span></div></div>`
   $('ins').innerHTML = `
     <div class="ins-head">
-      <div><h2>${i.n}</h2><p>${i.p ? 'Proposal, not in the set' : i.d ? 'Hand-drawn' : 'Derived from ' + i.b} · keyline ${i.k}</p></div>
+      <div><h2>${i.n}</h2><p>${i.x ? 'Not drawn yet' : i.p ? 'Proposal, not in the set' : i.d ? 'Hand-drawn' : 'Derived from ' + i.b} · keyline ${i.k}</p></div>
       <div class="tools">
         <button class="tool" data-step="-1" aria-label="Previous icon">${chev('M15 6L9 12L15 18')}</button>
         <button class="tool" data-step="1" aria-label="Next icon">${chev('M9 6L15 12L9 18')}</button>
         <button class="tool" data-pin aria-pressed="${pinned}">${pinned ? 'In compare' : 'Add to compare'}</button>
-        <button class="tool" data-download="${v === 'mdi' ? 'filled' : v}" title="Download the flattened ${v === 'mdi' ? 'filled' : v} SVG, as shipped" aria-label="Download flattened SVG">${chev('M12 4V15M7 10L12 15L17 10M5 20H19')}</button>
-        <a class="tool" href="svg/${i.n}.${v === 'mdi' ? 'filled' : v}.svg" download title="Download the editable ${v === 'mdi' ? 'filled' : v} source SVG, with live strokes (drawn at 2 px corner radius)" aria-label="Download editable SVG">${chev('M4 20L8 19L19 8L16 5L5 16Z M14 7L17 10')}</a>
+        ${i.x ? '' : `<button class="tool" data-download="${v === 'mdi' ? 'filled' : v}" title="Download the flattened ${v === 'mdi' ? 'filled' : v} SVG, as shipped" aria-label="Download flattened SVG">${chev('M12 4V15M7 10L12 15L17 10M5 20H19')}</button>
+        <a class="tool" href="svg/${i.n}.${v === 'mdi' ? 'filled' : v}.svg" download title="Download the editable ${v === 'mdi' ? 'filled' : v} source SVG, with live strokes (drawn at 2 px corner radius)" aria-label="Download editable SVG">${chev('M4 20L8 19L19 8L16 5L5 16Z M14 7L17 10')}</a>`}
       </div>
     </div>
     <div class="review">${reviewRow(i.n)}</div>
@@ -623,7 +672,7 @@ function renderInspector() {
       <dt>Codepoint</dt><dd class="num">${esc(i.g.codepoint)}${i.g.deprecated ? ' · deprecated' : ''}</dd>
     </dl>` : `<p class="ok">${i.p ? 'A proposal has no Pictogrammers record.' : 'This name is not in the Pictogrammers library.'}</p>`}</section>
     <section data-t="details"><h3>Properties</h3><dl>
-      <dt>Source</dt><dd>${i.d ? `icons/${i.n}.filled.svg, .stroked.svg` : `${i.b} + “${i.n.slice(i.b.length + 1)}” modifier`}</dd>
+      <dt>Source</dt><dd>${i.x ? 'None yet: draw icons/' + i.n + '.stroked.svg (and .filled.svg) to build it' : i.d ? `icons/${i.n}.filled.svg, .stroked.svg` : `${i.b} + “${i.n.slice(i.b.length + 1)}” modifier`}</dd>
       <dt>Keyline</dt><dd>${i.k}</dd>
       <dt>Corner radius</dt><dd>${RADIUS} px</dd>
       <dt>Path size</dt><dd class="num">filled ${i.s[0]} · stroked ${i.s[1]}${i.m ? ` · MDI ${i.s[2]}` : ''} bytes</dd>
@@ -683,12 +732,12 @@ const DASH = {
   ],
 }
 function dashboard(v, label) {
-  const tile = ([n, name, state, tone, lvl]) => !byName[n] ? '' :
+  const tile = ([n, name, state, tone, lvl]) => !byName[n] || byName[n].x ? '' :
     `<button class="dtile${tone ? ' on' : ''}" data-n="${n}" aria-current="${n === S.sel}" style="--c:${TONE[tone] || ''}${lvl ? `;--v:${lvl}%` : ''}" title="${n}">
       <i>${tone ? moving(n, v, 32) : use(n, v, 32)}</i><span><b>${name}</b><small>${state}</small></span>${lvl ? '<span class="lvl"></span>' : ''}</button>`
   return `<div><p class="dash-label">${label}</p><div class="dash">
     <div class="dash-top"><h2>Home</h2><span>Wednesday, 25 November</span></div>
-    <div class="badges">${DASH.badges.filter(b => byName[b[0]]).map(([n, text, tone]) =>
+    <div class="badges">${DASH.badges.filter(b => byName[b[0]] && !byName[b[0]].x).map(([n, text, tone]) =>
       `<span class="badge" style="--c:${TONE[tone]}">${use(n, v, 20)}${text}</span>`).join('')}</div>
     <div class="dash-sections">${DASH.sections.map(([title, tiles]) =>
       `<section><h3>${title}</h3><div class="dtiles">${tiles.map(tile).join('')}</div></section>`).join('')}</div>
@@ -763,14 +812,43 @@ function render(what = 'all') {
     ;({compare: renderCompare, rules: renderRules, dash: renderDash, motion: renderMotion, issues: renderIssues}[S.mode] || renderBrowse)()
     // Browse builds its own options row; the other views get one with just the shared options
     if (S.mode !== 'browse') $('main').insertAdjacentHTML('afterbegin', `<div class="fbar"><div class="filters opts">${S.mode === 'dash' ? MDIOPT : ''}${LOOK}</div></div>`)
+    paint()
   }
   renderInspector()
   sync()
   try { localStorage.setItem('ha-icons-sheet', JSON.stringify(S)) } catch {}
 }
 
+// mark the multi-selection in whatever view is showing, without redrawing it
+const paint = () => document.querySelectorAll('#main [data-n]').forEach(c => c.classList.toggle('picked', MULTI.has(c.dataset.n)))
+const shown = () => [...new Set([...document.querySelectorAll('#main [data-n]')].map(c => c.dataset.n))]
+function pick(names) {
+  MULTI.clear()
+  names.forEach(n => MULTI.add(n))
+  if (MULTI.size < 2) { if (MULTI.size) S.sel = [...MULTI][0]; MULTI.clear() }
+  paint()
+  render('ins')
+}
+const toggleMulti = n => {
+  const now = new Set(MULTI.size ? MULTI : [S.sel])
+  now.has(n) ? now.delete(n) : (now.add(n), S.sel = n)  // the last one added anchors shift-click
+  pick([...now])
+}
+// shift-click: everything between the anchor and here, in the order the view shows it
+const rangeMulti = n => {
+  const list = shown(), b = list.indexOf(n), a = list.includes(S.sel) ? list.indexOf(S.sel) : b
+  if (b < 0) return toggleMulti(n)  // not in the view, e.g. a chip in the inspector
+  pick(list.slice(Math.min(a, b), Math.max(a, b) + 1))
+}
+function pinAll() {
+  const all = [...MULTI].every(n => S.pins.includes(n))
+  S.pins = all ? S.pins.filter(p => !MULTI.has(p)) : [...new Set([...S.pins, ...MULTI])]
+  render()
+}
 function select(n, scroll) {
   S.sel = n
+  MULTI.clear()
+  paint()
   document.querySelectorAll('.cell,.dtile,.motions button').forEach(c => c.setAttribute('aria-current', c.dataset.n === n))
   if (scroll) document.querySelector(`.cell[data-n="${n}"]`)?.scrollIntoView({block: 'nearest'})
   render('ins')
@@ -807,7 +885,10 @@ document.addEventListener('click', e => {
   if ('gotab' in t.dataset) { S.tab = 'review'; return render('ins') }
   if ('signin' in t.dataset) return signIn()
   if ('signout' in t.dataset) return signOut()
-  if ('post' in t.dataset) return postComment(S.sel)
+  if ('post' in t.dataset) return postComment(targets(), draftKey())
+  if ('clearmulti' in t.dataset) return pick([])
+  if ('pinall' in t.dataset) return pinAll()
+  if ('copynames' in t.dataset) return navigator.clipboard.writeText([...MULTI].join('\n')).then(() => { t.textContent = 'Copied' }, () => { t.textContent = 'Could not copy' })
   if (t.dataset.filter) { S.filter = t.dataset.filter; return render() }
   if (t.dataset.uses) { Object.assign(S, {uses: t.dataset.uses, mode: 'browse', filter: 'all', q: ''}); $('q').value = ''; return render() }
   if ('clearuses' in t.dataset) { S.uses = ''; return render() }
@@ -821,24 +902,27 @@ document.addEventListener('click', e => {
   if ('pin' in t.dataset) return togglePin(S.sel)
   if (t.dataset.download) return download(S.sel, t.dataset.download)
   if (t.dataset.stagev) { S.stageV = t.dataset.stagev; return render('ins') }
-  if (t.dataset.n) (e.shiftKey || e.altKey) ? togglePin(t.dataset.n) : select(t.dataset.n, true)
+  if (t.dataset.n) return e.metaKey || e.ctrlKey ? toggleMulti(t.dataset.n) : e.shiftKey ? rangeMulti(t.dataset.n)
+    : e.altKey ? togglePin(t.dataset.n) : select(t.dataset.n, true)
 })
 document.addEventListener('change', e => {
   if (e.target.dataset.toggle) { S[e.target.dataset.toggle] = e.target.checked; render('ins') }
   if (e.target.id === 'cat') { S.cat = e.target.value; render() }
   if (e.target.id === 'ha') { S.ha = e.target.value; render() }
   if (e.target.id === 'st') { S.st = e.target.value; render() }
-  if (e.target.id === 'setst') setStatus(S.sel, e.target.value)
+  if (e.target.id === 'setst' && (e.target.value || MULTI.size < 2)) setStatus(targets(), e.target.value)
 })
 $('q').value = S.q
 $('q').addEventListener('input', e => { S.q = e.target.value; render() })
-document.addEventListener('input', e => { if (e.target.id === 'draft') DRAFT[S.sel] = e.target.value })
+document.addEventListener('input', e => { if (e.target.id === 'draft') DRAFT[draftKey()] = e.target.value })
 document.addEventListener('keydown', e => {
-  if (e.target.id === 'draft' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) return postComment(S.sel)
+  if (e.target.id === 'draft' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) return postComment(targets(), draftKey())
   if (e.target.matches('input[type=search],textarea,select')) { if (e.key === 'Escape') e.target.blur(); return }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); return pick(shown()) }
   if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.key === 'Escape' && MULTI.size) return pick([])
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) }
-  else if (e.key.toLowerCase() === 'p') togglePin(S.sel)
+  else if (e.key.toLowerCase() === 'p') MULTI.size > 1 ? pinAll() : togglePin(S.sel)
   else if (e.key === '/') { e.preventDefault(); $('q').focus() }
 })
 render()

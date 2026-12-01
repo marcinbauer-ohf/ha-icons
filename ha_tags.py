@@ -14,6 +14,7 @@ Tags per icon (each only when present):
   integrations  how many integrations use it
   code          core Python sets it directly ("mdi:..." in a .py file)
   ui            the frontend uses it directly (an mdiXxx import or an "mdi:..." string)
+  control       domains whose frontend controls draw it (open/close/stop buttons), from files named after the domain
 """
 import json
 import re
@@ -57,10 +58,15 @@ for f in core.glob("homeassistant/**/*.py"):
             tags[icon]["integrations"].add(f.parent.name)
 
 kebab = lambda s: re.sub(r"(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])", "-", s).lower()
+CONTROLS = ("cover",)  # ponytail: one domain so far; add others whose file names don't collide (not "update", "event")
 for f in frontend.glob("src/**/*.ts"):
     text = f.read_text()
+    rel = str(f.relative_to(frontend / "src"))
+    owners = [d for d in CONTROLS if re.search(rf"(?:^|[-_/]){d}(?:[-_./]|$)", rel) and "fake_data" not in rel]
     for m in set(re.findall(r"\bmdi([A-Z]\w*)", text)):
         tags[kebab(m)]["ui"].add(True)
+        for d in owners:
+            tags[kebab(m)]["control"].add(d)
     for icon in set(re.findall(r'"mdi:([a-z0-9-]+)"', text)):
         tags[icon]["ui"].add(True)
     if f.name == "icons.ts":  # the frontend's own domain defaults

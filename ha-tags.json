@@ -895,6 +895,9 @@
 },
 "angle-acute":{
 "code":true,
+"control":[
+"cover"
+],
 "device_class":[
 "number.power_factor",
 "sensor.power_factor"
@@ -1008,6 +1011,9 @@
 "action":[
 "cover.close_cover_tilt"
 ],
+"control":[
+"cover"
+],
 "entity":[
 "sensor"
 ],
@@ -1033,6 +1039,9 @@
 "ui":true
 },
 "arrow-collapse-horizontal":{
+"control":[
+"cover"
+],
 "entity":[
 "light"
 ],
@@ -1057,6 +1066,9 @@
 },
 "arrow-down":{
 "code":true,
+"control":[
+"cover"
+],
 "entity":[
 "button",
 "climate",
@@ -1130,6 +1142,9 @@
 "arrow-expand-horizontal":{
 "action":[
 "climate.set_swing_horizontal_mode"
+],
+"control":[
+"cover"
 ],
 "entity":[
 "climate",
@@ -1294,6 +1309,9 @@
 "cover.set_cover_tilt_position"
 ],
 "code":true,
+"control":[
+"cover"
+],
 "entity":[
 "climate",
 "sensor"
@@ -1309,6 +1327,9 @@
 },
 "arrow-up":{
 "code":true,
+"control":[
+"cover"
+],
 "entity":[
 "button",
 "sensor"
@@ -1380,6 +1401,9 @@
 "melcloud.set_vane_vertical"
 ],
 "code":true,
+"control":[
+"cover"
+],
 "entity":[
 "button",
 "sensor",
@@ -6228,6 +6252,9 @@
 "condition":[
 "door.is_closed"
 ],
+"control":[
+"cover"
+],
 "device_class":[
 "binary_sensor.door"
 ],
@@ -6257,6 +6284,9 @@
 "code":true,
 "condition":[
 "door.is_open"
+],
+"control":[
+"cover"
 ],
 "device_class":[
 "cover.door"
@@ -8228,6 +8258,9 @@
 "condition":[
 "gate.is_closed"
 ],
+"control":[
+"cover"
+],
 "domain":[
 "gate"
 ],
@@ -8252,6 +8285,9 @@
 "gate-open":{
 "condition":[
 "gate.is_open"
+],
+"control":[
+"cover"
 ],
 "device_class":[
 "cover.gate"
@@ -15843,6 +15879,9 @@
 "condition":[
 "lawn_mower.is_idle",
 "media_player.is_not_playing"
+],
+"control":[
+"cover"
 ],
 "device_class":[
 "binary_sensor.running"
