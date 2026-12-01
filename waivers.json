@@ -13,5 +13,17 @@
   },
   "lock-off": {
     "gap": "The slash leaves a narrow pocket beside the shackle. Reviewed and accepted."
+  },
+  "robot-off": {
+    "gap": "The slash leaves narrow pockets beside the eyes. Pending review."
+  },
+  "account-voice-off": {
+    "gap": "The slash runs close to the voice waves. Pending review."
+  },
+  "water-percent": {
+    "gap": "The stroked drop is too small for a % sign with 1 px gaps. Pending review."
+  },
+  "water-percent-alert": {
+    "gap": "The stroked drop is too small for a % sign with 1 px gaps. Pending review."
   }
 }

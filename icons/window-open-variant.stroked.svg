@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-uses="window-closed-variant:base">
+  <rect x="10" y="3" width="4" height="15" rx="1"/>
+  <polygon points="3,7 7,3 7,18 3,14" data-r="1"/>
+  <polygon points="21,7 17,3 17,18 21,14" data-r="1"/>
+  <path d="M3 21H21"/>
+</svg>

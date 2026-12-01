@@ -12,7 +12,8 @@ Tags per icon (each only when present):
   condition     "domain.condition"
   entity        entity platforms where integrations use it for their own entities
   integrations  how many integrations use it
-  ui            the frontend uses it directly
+  code          core Python sets it directly ("mdi:..." in a .py file)
+  ui            the frontend uses it directly (an mdiXxx import or an "mdi:..." string)
 """
 import json
 import re
@@ -49,11 +50,19 @@ for f in sorted(core.glob("homeassistant/components/*/icons.json")):
         elif kind in ("services", "triggers", "conditions"):
             t[{"services": "action", "triggers": "trigger", "conditions": "condition"}[kind]].add(f"{comp}.{path[1]}")
 
+for f in core.glob("homeassistant/**/*.py"):
+    for icon in set(re.findall(r'"mdi:([a-z0-9-]+)"', f.read_text())):
+        tags[icon]["code"].add(True)
+        if f.parts[-3] == "components":
+            tags[icon]["integrations"].add(f.parent.name)
+
 kebab = lambda s: re.sub(r"(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])", "-", s).lower()
 for f in frontend.glob("src/**/*.ts"):
     text = f.read_text()
     for m in set(re.findall(r"\bmdi([A-Z]\w*)", text)):
         tags[kebab(m)]["ui"].add(True)
+    for icon in set(re.findall(r'"mdi:([a-z0-9-]+)"', text)):
+        tags[icon]["ui"].add(True)
     if f.name == "icons.ts":  # the frontend's own domain defaults
         block = re.search(r"FALLBACK_DOMAIN_ICONS = \{(.*?)\n\}", text, re.S)
         for domain, m in re.findall(r"(\w+): mdi(\w+)", block.group(1) if block else ""):
@@ -61,7 +70,7 @@ for f in frontend.glob("src/**/*.ts"):
 
 out = {}
 for icon, t in sorted(tags.items()):
-    out[icon] = {k: len(v) if k == "integrations" else True if k == "ui" else sorted(v) for k, v in sorted(t.items())}
+    out[icon] = {k: len(v) if k == "integrations" else True if k in ("ui", "code") else sorted(v) for k, v in sorted(t.items())}
 assert out["robot-vacuum"]["domain"] == ["vacuum"], out.get("robot-vacuum")  # the one check: a known domain default
 (Path(__file__).parent / "ha-tags.json").write_text(json.dumps(out, indent=0, separators=(",", ":")))
 print(len(out), "icons tagged;", sum("domain" in t for t in out.values()), "domain defaults")

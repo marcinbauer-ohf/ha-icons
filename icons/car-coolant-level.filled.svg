@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="thermometer:base">
+  <rect x="10" y="2" width="4" height="10" rx="2"/>
+  <circle cx="12" cy="11" r="3"/>
+  <path d="M4 19A2 2 0 0 0 8 19A2 2 0 0 1 12 19A2 2 0 0 0 16 19A2 2 0 0 1 20 19" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

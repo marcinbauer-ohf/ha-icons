@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="map-marker:base">
+  <mask id="r"><rect width="24" height="24" fill="#fff"/><path d="M10 17H14" fill="none" stroke="#000" stroke-width="4"/></mask>
+  <g mask="url(#r)"><rect x="3" y="17" width="18" height="4" rx="2"/></g>
+  <path d="M12 18L8 11A5 5 0 1 1 16 11Z"/>
+  <circle cx="12" cy="8" r="1"/>
+</svg>

@@ -605,8 +605,10 @@ def main():
     K = radius / 2
     proposed = {f.name.split(".")[0] for f in (ROOT / "proposals").glob("*.svg")}
     drawn = sorted({f.name.split(".")[0] for f in (ROOT / "icons").glob("*.svg")} | proposed)
-    wanted = json.loads((ROOT / "ha-default-icons.json").read_text())
     ha_tags = json.loads((ROOT / "ha-tags.json").read_text())  # written by ha_tags.py
+    # every name Home Assistant core or the frontend hardcodes, so its derived variants get built too
+    wanted = set(json.loads((ROOT / "ha-default-icons.json").read_text())) | {
+        n for n, t in ha_tags.items() if t.keys() & {"ui", "code", "domain", "device_class", "state"}}
     bases = {n[:-8] for n in wanted if n.endswith("-outline")}  # built so the outline name has something to alias
     names = [n for n in sorted(set(drawn) | set(wanted) | bases) if source(n, "filled") and source(n, "stroked")]
     names.sort(key=lambda n: (n not in ("circle", "square"), n))

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="white-balance-sunny:base wifi:badge">
+  <circle cx="9" cy="15" r="3"/>
+  <path d="M9 20V21M3 15H4M5 11L4 10M13 19L14 20M5 19L4 20" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M9 8A7 7 0 0 1 16 15M9 4A11 11 0 0 1 20 15" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

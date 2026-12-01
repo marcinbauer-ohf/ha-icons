@@ -1,0 +1,8 @@
+<svg data-uses="bell:base" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-motion="The bell swings and the clapper follows">
+  <g data-anim="ring">
+    <path d="M8 15V8A4 4 0 0 1 16 8V15Z" stroke="currentColor" stroke-width="4"/>
+    <path d="M6 16H18" fill="none" stroke="currentColor" stroke-width="4"/>
+  </g>
+  <rect x="10" y="20" width="4" height="2" rx="1" data-anim="clapper"/>
+  <path d="M3 10A10 10 0 0 1 5 4M21 10A10 10 0 0 0 19 4" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

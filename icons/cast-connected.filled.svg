@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape" data-uses="cast:base">
+  <path d="M3 7A2 2 0 0 1 5 5H19A2 2 0 0 1 21 7V17A2 2 0 0 1 19 19H15" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M3 15A4 4 0 0 1 7 19H3Z" stroke="currentColor" stroke-width="2"/>
+  <path d="M3 11A8 8 0 0 1 11 19" fill="none" stroke="currentColor" stroke-width="2"/>
+  <rect x="13" y="8" width="5" height="7" rx="1"/>
+</svg>

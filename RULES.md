@@ -100,7 +100,7 @@ The rules this icon set follows today. Each rule says how it is enforced: **lint
 
 - A rule can be knowingly switched off for one icon after it has been reviewed. The waiver goes in `waivers.json` as icon, rule and reason. A waived rule no longer fails the build; it shows on the icon as a note, in the preview's Issues view under "Waived", and as the filter "A rule is waived for this icon". (build)
 - Rules that can be waived: `gap` (a gap or cut-out under 1 px), `small` (a cut-out or fragment under 2 x 2 px), `bounds` (paint outside the live area), `nick` (a badge cut that only nicks the base), `filled-cutout` (a cut-out lost to a badge).
-- Current waivers: `flash-off`, `star-off`, `lightbulb-off` and `lock-off` for `gap`, where the off slash leaves a narrow pocket; `map-marker-minus` for `nick`.
+- Current waivers: `flash-off`, `star-off`, `lightbulb-off` and `lock-off` for `gap`, where the off slash leaves a narrow pocket; `map-marker-minus` for `nick`. Pending review: `robot-off` and `account-voice-off` for `gap` (off slash), `water-percent` and `water-percent-alert` for `gap` (the stroked % sign).
 
 ## Pictogrammers metadata
 
@@ -108,7 +108,7 @@ The rules this icon set follows today. Each rule says how it is enforced: **lint
 
 ## Home Assistant tags
 
-- Every icon records where Home Assistant uses it: the domains it is the default icon for, device classes, states, actions, triggers and conditions, how many integrations use it, and whether the frontend uses it directly. `ha_tags.py` reads this from Home Assistant core's `icons.json` files and the frontend source and writes `ha-tags.json`; the build copies it into `dist/metadata.json` under `home_assistant`. The tags are never edited by hand; rerun the script after a Home Assistant release. (build)
+- Every icon records where Home Assistant uses it: the domains it is the default icon for, device classes, states, actions, triggers and conditions, how many integrations use it, and whether the frontend uses it directly. `ha_tags.py` reads this from Home Assistant core's `icons.json` files, `"mdi:…"` strings in core Python (tagged `code`), and the frontend's `mdi*` imports and `"mdi:…"` strings, and writes `ha-tags.json`. Every name core or the frontend hardcodes is built, so its derived variants are too; the build copies it into `dist/metadata.json` under `home_assistant`. The tags are never edited by hand; rerun the script after a Home Assistant release. (build)
 - An `-outline` name that is an alias passes its tags to its base icon. (build)
 
 ## Outline names
