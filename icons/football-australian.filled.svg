@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M8 12H16M10 10V14M14 10V14" fill="none" stroke="#000" stroke-width="2"/></mask>
+  <g mask="url(#c)">
+    <path d="M6 8A10 10 0 0 1 18 8A5 5 0 0 1 18 16A10 10 0 0 1 6 16A5 5 0 0 1 6 8Z" stroke="currentColor" stroke-width="2"/>
+  </g>
+</svg>

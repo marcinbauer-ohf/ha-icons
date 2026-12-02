@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="pool:base thermometer:badge">
+  <path d="M7 14V5A2 2 0 0 0 3 5M15 14V5A2 2 0 0 0 11 5M7 9H15M7 13H15" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M3 19A2 2 0 0 1 7 19A2 2 0 0 0 11 19A2 2 0 0 1 15 19" fill="none" stroke="currentColor" stroke-width="2"/>
+  <rect x="19" y="4" width="2" height="14" rx="1" fill="currentColor" stroke="none"/><circle cx="20" cy="19" r="2" fill="currentColor" stroke="none"/>
+</svg>

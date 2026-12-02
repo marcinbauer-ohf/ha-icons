@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="map-marker:base">
+<mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="17" cy="6" r="1" fill="#000"/></mask>
+<g mask="url(#c)">
+<path d="M17 14L14 6A3 3 0 0 1 20 6Z" stroke="currentColor" stroke-width="2"/>
+</g>
+<circle cx="6" cy="6" r="3"/><path d="M6 12V17A2 2 0 0 0 8 19H17" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

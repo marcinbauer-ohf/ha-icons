@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape" data-uses="email:base arrow-left:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M21 18H15M18 15L15 18L18 21" fill="none" stroke="#000" stroke-width="6"/></mask>
+  <g mask="url(#c)">
+    <rect x="3" y="5" width="16" height="12" rx="2"/>
+    <path d="M3 7L11 12L19 7"/>
+  </g>
+  <path d="M21 18H15M18 15L15 18L18 21" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

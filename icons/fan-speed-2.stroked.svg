@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="fan:base">
+<mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M16 15H19A1 1 0 0 1 20 16V17L16 21H20" fill="none" stroke="#000" stroke-width="6"/></mask>
+  <g mask="url(#c)">
+    <path d="M14 3A4 4 0 0 1 14 11Z"/>
+    <path d="M10 21A4 4 0 0 1 10 13Z"/>
+    <path d="M3 10A4 4 0 0 1 11 10Z"/>
+    <circle cx="12" cy="12" r="1"/>
+  </g>
+  <path d="M16 15H19A1 1 0 0 1 20 16V17L16 21H20" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

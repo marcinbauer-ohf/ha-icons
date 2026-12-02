@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="fan:base clock:badge">
+<mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="17" cy="17" r="7" fill="#000" stroke="none"/></mask>
+  <g mask="url(#c)">
+    <path d="M14 3A4 4 0 0 1 14 11Z" stroke="currentColor" stroke-width="2"/>
+    <path d="M3 10A4 4 0 0 1 11 10Z" stroke="currentColor" stroke-width="2"/>
+    <circle cx="12" cy="12" r="2"/><path d="M12 11H13" fill="none" stroke="currentColor" stroke-width="2"/>
+  </g>
+  <path d="M10 21A4 4 0 0 1 10 13Z" stroke="currentColor" stroke-width="2"/>
+  <mask id="h"><rect width="24" height="24" fill="#fff"/><path d="M17 15V17H19" fill="none" stroke="#000" stroke-width="2"/></mask><g mask="url(#h)"><circle cx="17" cy="17" r="5" fill="currentColor" stroke="none"/></g>
+</svg>

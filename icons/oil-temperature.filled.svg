@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="oil-level:base thermometer:base">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="9" cy="16" r="2" fill="#000"/></mask>
+  <g mask="url(#c)">
+  <rect x="3" y="11" width="12" height="10" rx="2"/>
+  <rect x="7" y="2" width="4" height="11" rx="2"/>
+  </g>
+  <path d="M14 5H16M14 9H16M14 17L19 12" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M20 16L21 18A1 1 0 0 1 19 18Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+</svg>

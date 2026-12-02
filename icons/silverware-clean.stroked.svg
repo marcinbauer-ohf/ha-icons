@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="silverware-fork-knife:base star-four-points:badge">
+<mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M18 15A3 3 0 0 0 21 18A3 3 0 0 0 18 21A3 3 0 0 0 15 18A3 3 0 0 0 18 15Z" fill="#000" stroke="#000" stroke-width="6"/></mask>
+<g mask="url(#c)"><path d="M7 3V12H3V7A4 4 0 0 1 7 3Z"/><path d="M11 3V7A3 3 0 0 0 17 7V3M14 3V13M7 12V21"/></g>
+<path d="M18 15A3 3 0 0 0 21 18A3 3 0 0 0 18 21A3 3 0 0 0 15 18A3 3 0 0 0 18 15Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+</svg>

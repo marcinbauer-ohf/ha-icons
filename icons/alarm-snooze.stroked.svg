@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="circle" data-uses="alarm:base">
+  <circle cx="12" cy="13" r="7"/>
+  <polyline points="10,11 14,11 10,15 14,15"/>
+  <path d="M3 6L6 3M21 6L18 3" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

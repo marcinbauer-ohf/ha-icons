@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="account:base clock:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="17" cy="17" r="7" fill="#000" stroke="none"/></mask>
+  <g mask="url(#c)">
+    <circle cx="9" cy="7" r="4"/>
+    <rect x="3" y="13" width="12" height="8" rx="4"/>
+  </g>
+  <mask id="h"><rect width="24" height="24" fill="#fff"/><path d="M17 15V17H19" fill="none" stroke="#000" stroke-width="2"/></mask><g mask="url(#h)"><circle cx="17" cy="17" r="5" fill="currentColor" stroke="none"/></g>
+</svg>

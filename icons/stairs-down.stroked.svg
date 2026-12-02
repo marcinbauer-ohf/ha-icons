@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="stairs:base arrow-down:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M18 15V21M15 18L18 21L21 18" fill="none" stroke="#000" stroke-width="6"/></mask>
+  <g mask="url(#c)"><polygon points="3,18 3,14 8,14 8,9 13,9 13,4 18,4 18,18"/></g>
+  <path d="M18 15V21M15 18L18 21L21 18" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

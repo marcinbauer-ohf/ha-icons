@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="circle" data-uses="play:base" data-overflow="the dashed ring needs the 3-4-5 points of a 10 px radius">
+  <path d="M12 2A10 10 0 0 1 12 22M6 20A10 10 0 0 1 4 18M4 6A10 10 0 0 1 6 4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="12" r="1" fill="currentColor" stroke="none"/><polygon points="10,9 10,15 15,12" stroke="currentColor" stroke-width="2"/>
+</svg>

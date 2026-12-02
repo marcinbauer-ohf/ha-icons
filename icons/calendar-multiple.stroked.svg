@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="calendar:base">
+<rect x="8" y="5" width="13" height="11" rx="2"/>
+  <path d="M11 3V6M18 3V6M8 9H21"/>
+  <path d="M4 9V20H17"/>
+</svg>

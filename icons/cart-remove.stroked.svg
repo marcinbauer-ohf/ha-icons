@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="cart:base close:badge">
+  <path d="M3 3H5L7 10H16L18 5H6"/>
+  <circle cx="8" cy="15" r="1"/>
+  <path d="M15 15L21 21M21 15L15 21" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

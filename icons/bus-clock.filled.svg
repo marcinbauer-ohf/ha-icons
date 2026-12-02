@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-uses="bus:base clock:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="17" cy="17" r="7" fill="#000" stroke="none"/><rect x="5" y="6" width="8" height="4" rx="1" fill="#000"/><circle cx="6" cy="13" r="1" fill="#000"/></mask>
+  <g mask="url(#c)"><rect x="2" y="3" width="14" height="14" rx="2"/><path d="M5 17V19" fill="none" stroke="currentColor" stroke-width="2"/></g>
+  <mask id="h"><rect width="24" height="24" fill="#fff"/><path d="M17 15V17H19" fill="none" stroke="#000" stroke-width="2"/></mask><g mask="url(#h)"><circle cx="17" cy="17" r="5" fill="currentColor" stroke="none"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="home:base">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M3 19A5 5 0 0 1 9 19A5 5 0 0 0 15 19A5 5 0 0 1 21 19" fill="none" stroke="#000" stroke-width="6"/><rect x="0" y="19" width="24" height="5" fill="#000" stroke="none"/></mask>
+  <g mask="url(#c)">
+    <polygon points="12,4 20,11 20,20 4,20 4,11" data-r="2"/>
+  </g>
+  <path d="M3 19A5 5 0 0 1 9 19A5 5 0 0 0 15 19A5 5 0 0 1 21 19"/>
+</svg>

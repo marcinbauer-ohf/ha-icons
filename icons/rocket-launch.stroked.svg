@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="rocket:base">
+<polygon points="20,4 20,9 12,17 7,12 15,4"/>
+<circle cx="15" cy="9" r="1" fill="currentColor" stroke="none"/>
+<path d="M9 10L4 11L7 12M14 15L13 20L12 17"/>
+<path d="M7 17L4 20M4 15L3 16M9 20L8 21"/>
+</svg>

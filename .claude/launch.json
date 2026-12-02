@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "build + sheet",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "uv run build.py && exec python3 -m http.server ${PORT:-8767} --directory dist"],
+      "port": 8767
+    },
+    {
+      "name": "sheet",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "dist"],
+      "port": 8765
+    }
+  ]
+}

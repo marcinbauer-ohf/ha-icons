@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="cube:base">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M12 16V18M12 16L9 14M12 16L15 14" fill="none" stroke="#000" stroke-width="2"/></mask>
+  <g mask="url(#c)">
+    <polygon points="12,10 17,13 17,17 12,20 7,17 7,13" stroke="currentColor" stroke-width="2"/>
+  </g>
+  <path d="M5 6V5H19V6" fill="none" stroke="currentColor" stroke-width="4"/>
+</svg>

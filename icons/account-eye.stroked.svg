@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="account:base eye:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M13 18A5 5 0 0 1 21 18A5 5 0 0 1 13 18Z" fill="#000" stroke="#000" stroke-width="6"/></mask>
+  <g mask="url(#c)">
+    <circle cx="9" cy="7" r="3"/>
+    <rect x="4" y="14" width="10" height="6" rx="3"/>
+  </g>
+  <mask id="h"><rect width="24" height="24" fill="#fff"/><circle cx="17" cy="18" r="1" fill="#000" stroke="none"/></mask><g mask="url(#h)"><path d="M13 18A5 5 0 0 1 21 18A5 5 0 0 1 13 18Z" fill="currentColor" stroke="currentColor" stroke-width="2"/></g>
+</svg>

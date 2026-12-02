@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square">
+<circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/>
+<polygon points="12,13 15,17 9,17" stroke="currentColor" stroke-width="2"/>
+<path d="M12 9V13M12 10L17 5M12 10H7M10 18V21M14 18L17 21" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

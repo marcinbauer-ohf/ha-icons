@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="circle" data-uses="speedometer:base" data-overflow="the dial needs a 10 px radius">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="18" cy="4" r="4" fill="#000"/></mask>
+  <g mask="url(#c)">
+    <path d="M4 18A10 10 0 1 1 20 18"/>
+  </g>
+  <path d="M12 12L8 8"/>
+  <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+  <circle cx="18" cy="4" r="2" fill="currentColor" stroke="none"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="battery:base flash:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><rect x="4" y="7" width="8" height="8" rx="1" fill="#000"/></mask>
+  <g mask="url(#c)">
+    <rect x="2" y="5" width="12" height="17" rx="2"/>
+    <rect x="5" y="2" width="6" height="2" rx="1"/>
+  </g>
+  <polyline points="20,9 17,14 21,14 18,19" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

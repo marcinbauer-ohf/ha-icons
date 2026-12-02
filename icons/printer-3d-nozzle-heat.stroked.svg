@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="printer-3d-nozzle:base">
+  <path d="M8 3V6"/>
+  <rect x="3" y="7" width="10" height="5" rx="1"/>
+  <polygon points="6,14 10,14 9,17 7,17" fill="currentColor"/>
+  <path d="M16 15L14 17L16 19L14 21M21 15L19 17L21 19L19 21"/>
+</svg>

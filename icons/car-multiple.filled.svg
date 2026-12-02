@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="car:base">
+  <mask id="b"><rect width="24" height="24" fill="#fff"/><path d="M6 7H14L17 13V20H14V18H6V20H3V13Z" fill="#000" stroke="#000" stroke-width="6"/></mask>
+  <g mask="url(#b)"><path d="M10 3H18L21 9V16H18V14H10V16H7V9Z" stroke="currentColor" stroke-width="2"/></g>
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="6" cy="13" r="1" fill="#000"/><circle cx="14" cy="13" r="1" fill="#000"/></mask>
+  <g mask="url(#c)">
+    <path d="M6 7H14L17 13V20H14V18H6V20H3V13Z" stroke="currentColor" stroke-width="2"/>
+  </g>
+</svg>

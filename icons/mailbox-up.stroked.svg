@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape" data-uses="mailbox:base">
+<path d="M7 9H21V21H3V13A4 4 0 0 1 7 9Z"/>
+<path d="M7 9A4 4 0 0 1 11 13V21"/>
+<path d="M17 9V4H20V6H17"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="headphones:base">
+  <path d="M6 11V9A6 6 0 0 1 18 9V11" fill="none" stroke="currentColor" stroke-width="2"/>
+  <rect x="3" y="10" width="6" height="8" rx="2"/>
+  <rect x="15" y="10" width="6" height="8" rx="2"/>
+  <path d="M12 3V21M5 21H19" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

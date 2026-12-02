@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="hammer:base wrench:base">
+  <mask id="h"><rect width="24" height="24" fill="#fff"/><path d="M17 7L21 3" fill="none" stroke="#000" stroke-width="2"/></mask>
+  <g mask="url(#h)">
+    <circle cx="17" cy="7" r="4" fill="currentColor" stroke="none"/>
+  </g>
+  <path d="M14 10L4 20M9 9L20 20" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="4,8 8,4 10,6 6,10" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+</svg>

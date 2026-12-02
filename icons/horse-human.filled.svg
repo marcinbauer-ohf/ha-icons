@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="horse:base human:badge">
+  <path d="M7 12H12L16 5L21 10L19 13L17 11V17H7Z" stroke="currentColor" stroke-width="2"/>
+  <rect x="6" y="15" width="3" height="6" rx="1"/>
+  <rect x="15" y="15" width="3" height="6" rx="1"/>
+  <path d="M7 12L3 16" fill="none" stroke="currentColor" stroke-width="2"/>
+  <circle cx="11" cy="4" r="2"/>
+  <path d="M11 9V11" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

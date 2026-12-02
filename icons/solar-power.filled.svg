@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="white-balance-sunny:base flash:badge">
+<circle cx="9" cy="9" r="3"/>
+<path d="M9 3V4M3 9H4M5 5L4 4M13 5L14 4M5 13L4 14M15 9H16M9 14V15" fill="none" stroke="currentColor" stroke-width="2"/>
+<polygon points="18,11 15,16 17,16 17,20 20,14 18,14" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+</svg>

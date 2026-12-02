@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="hand-extended:base heart:badge">
+  <path d="M4 14V20"/>
+  <path d="M9 14H12L14 16H20V17L15 20H9Z"/>
+  <circle cx="14" cy="5" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="18" cy="5" r="2" fill="currentColor" stroke="none"/>
+  <polygon points="13,6 16,9 19,6" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+</svg>

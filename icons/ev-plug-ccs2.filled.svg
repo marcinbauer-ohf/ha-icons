@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-uses="ev-plug-type2:base">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="9" cy="6" r="1" fill="#000"/><circle cx="15" cy="6" r="1" fill="#000"/><circle cx="12" cy="9" r="1" fill="#000"/><circle cx="8" cy="17" r="2" fill="#000"/><circle cx="16" cy="17" r="2" fill="#000"/></mask>
+  <g mask="url(#c)">
+    <path d="M6 13V6A3 3 0 0 1 9 3H15A3 3 0 0 1 18 6V13Z" stroke="currentColor" stroke-width="2"/>
+    <rect x="2" y="12" width="20" height="10" rx="5"/>
+  </g>
+</svg>

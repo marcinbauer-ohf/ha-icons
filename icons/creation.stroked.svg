@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="star-four-points:base">
+  <path d="M9 6A6 6 0 0 0 15 12A6 6 0 0 0 9 18A6 6 0 0 0 3 12A6 6 0 0 0 9 6Z"/>
+  <path d="M18 3A3 3 0 0 0 21 6A3 3 0 0 0 18 9A3 3 0 0 0 15 6A3 3 0 0 0 18 3Z" fill="currentColor"/>
+  <path d="M18 15A3 3 0 0 0 21 18A3 3 0 0 0 18 21A3 3 0 0 0 15 18A3 3 0 0 0 18 15Z" fill="currentColor"/>
+</svg>

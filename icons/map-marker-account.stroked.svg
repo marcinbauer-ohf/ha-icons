@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-uses="map-marker:base account:cutout">
+<path d="M12 20L8 12A5 5 0 1 1 16 12Z"/>
+<circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/>
+<path d="M11 11H13"/>
+</svg>

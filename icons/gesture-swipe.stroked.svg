@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="gesture-tap:base">
+  <path d="M3 5H21M5 3L3 5L5 7M19 3L21 5L19 7"/>
+  <path d="M11 21V10A1 1 0 0 1 13 10V15H19A2 2 0 0 1 21 17V21"/>
+</svg>

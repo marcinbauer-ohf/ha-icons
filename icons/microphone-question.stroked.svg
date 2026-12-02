@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="microphone:base question:badge">
+<mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M16 15A2 2 0 0 1 20 15V16L18 18V21" fill="none" stroke="#000" stroke-width="6"/></mask>
+<g mask="url(#c)">
+<rect x="6" y="2" width="4" height="9" rx="2" fill="currentColor" stroke="none"/>
+<path d="M3 9A5 5 0 0 0 13 9M8 14V19" fill="none" stroke="currentColor" stroke-width="2"/>
+</g>
+<path d="M16 15A2 2 0 0 1 20 15V16L18 18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="21" r="1" fill="currentColor" stroke="none"/>
+</svg>

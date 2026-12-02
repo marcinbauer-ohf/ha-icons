@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="cog:base transfer:badge">
+<mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M13 14H21M19 12L21 14L19 16M21 19H13M15 17L13 19L15 21" fill="none" stroke="#000" stroke-width="6"/></mask>
+<g mask="url(#c)">
+<path d="M13 9A4 4 0 1 0 9 13"/>
+<path d="M9 3V5M3 9H5M13 9H15M5 5L6 6M13 5L12 6M5 13L6 12"/>
+<circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/>
+</g>
+<path d="M13 14H21M19 12L21 14L19 16M21 19H13M15 17L13 19L15 21" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>
