@@ -12,6 +12,19 @@ uv run build.py
 
 Output goes to `dist/`: `filled.json` and `stroked.json` (name to path), `relations.json`, `outline-aliases.json`, and `sheet.html`, the preview.
 
+## Use the icons in another project
+
+Every push to `main` publishes the built icons next to the preview, at `https://marcinbauer-ohf.github.io/ha-icons/`:
+
+- `svg/<name>.filled.svg` and `svg/<name>.stroked.svg`: one file per icon, `fill="currentColor"`, so they take the text colour.
+- `animated/<name>.filled.svg` and `animated/<name>.stroked.svg`: the icons with moving parts (fan, bell, lock and others). The animation CSS is inside each file and stops when the user asks for reduced motion. It plays in an `<img>` too, but only takes the text colour when the SVG is inlined.
+- `filled.json` and `stroked.json`: every icon name mapped to its single path, for `<path d="…">` in a 24×24 `viewBox`. Their keys are the list of icons.
+- `outline-aliases.json`: MDI `-outline` names mapped to the base icon whose stroked variant replaces them.
+
+```html
+<img src="https://marcinbauer-ohf.github.io/ha-icons/svg/lightbulb.filled.svg" width="24" height="24" alt="">
+```
+
 The preview compares against MDI when the originals are present. Fetch them once:
 
 ```bash

@@ -25,7 +25,8 @@ jobs:
       - name: Build
         # Lint errors exit non-zero but still write the sheet, which shows them; publish anyway.
         run: uv run build.py || true
-      - run: mkdir site && cp dist/sheet.html site/index.html
+      # The preview, plus the built icons so other projects can load them by URL.
+      - run: mkdir site && cp dist/sheet.html site/index.html && cp -r dist/svg dist/animated dist/filled.json dist/stroked.json dist/outline-aliases.json site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

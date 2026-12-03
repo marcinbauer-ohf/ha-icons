@@ -698,6 +698,13 @@ def main():
             anim[name] = {v: re.sub(r'(id="|url\(#)', rf"\g<1>{name}-{v}-",
                                     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">'
                                     + animated_markup(ET.fromstring(source(name, v)), {}) + "</svg>") for v in VARIANTS}
+    # Standalone animated SVGs for other projects: the preview's motion CSS goes inside each file, so it plays anywhere.
+    motion_css = re.search(r"/\* motion:.*?\*/(.*?prefers-reduced-motion:reduce\)\{[^}]*\}\})", (ROOT / "sheet.template.html").read_text(), re.S)[1]
+    motion_css = re.sub(r"body\.paused[^\n]*\n", "", motion_css)
+    (dist / "animated").mkdir(exist_ok=True)
+    for name, by_v in anim.items():
+        for v, markup in by_v.items():
+            (dist / "animated" / f"{name}.{v}.svg").write_text(markup.replace("<svg ", f'<svg class="anim" ', 1).replace(">", f"><style>{motion_css}</style>", 1))
     for v in VARIANTS:
         (dist / f"{v}.json").write_text(json.dumps(out[v], indent=0))
     (dist / "outline-aliases.json").write_text(json.dumps(aliases, indent=0))
