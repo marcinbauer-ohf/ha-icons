@@ -25,6 +25,13 @@ Every push to `main` publishes the built icons next to the preview, at `https://
 <img src="https://marcinbauer-ohf.github.io/ha-icons/svg/lightbulb.filled.svg" width="24" height="24" alt="">
 ```
 
+### For agents
+
+- **Names are MDI names.** `mdi:lightbulb` is `lightbulb`; drop the `mdi:` prefix.
+- **Check before use.** An icon exists if its name is a key in `filled.json`. An `-outline` name maps through `outline-aliases.json` to its base, and you use the base's stroked variant. Anything else is not drawn yet: fall back to MDI, never show nothing.
+- **Variant by state.** Filled when the entity is active (on, open, playing), stroked when inactive. Colour comes from the host's state colour via `currentColor`.
+- **Animated only while running.** Use `animated/<name>.<variant>.svg` only while the device is actually doing the thing (a fan that is on, a bell that is ringing), if the file exists; otherwise the static icon. Inline the SVG if it needs the text colour.
+
 The preview compares against MDI when the originals are present. Fetch them once:
 
 ```bash
