@@ -212,6 +212,7 @@ dt{color:var(--muted)}
 /* the prototype's interactions ease in: the dialog rises and fades, its content fades when the entity or tab changes,
    a control that was just pressed settles back, a card that was switched fades into its new colour */
 @keyframes fade{from{opacity:0}}
+@keyframes fadeout{to{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}}
 @keyframes settle{from{opacity:.55;transform:scale(.94)}}
 @media (prefers-reduced-motion:no-preference){
@@ -223,6 +224,9 @@ dt{color:var(--muted)}
   .settle{animation:settle .28s cubic-bezier(.2,.8,.2,1)}
   .dcard.settle{animation:none}
   .dcard.settle :is(.art,.sc){animation:fade .36s ease-out}
+  /* going into a room or back home: the page fades out, the next one fades in; the bar stays */
+  .dash-page.in{animation:fade .2s ease-out}
+  .dash-page.out{pointer-events:none;animation:fadeout .14s ease-in forwards}
 }
 @keyframes ring{0%,45%,100%{transform:rotate(0)}6%{transform:rotate(14deg)}16%{transform:rotate(-12deg)}26%{transform:rotate(8deg)}35%{transform:rotate(-4deg)}}
 @keyframes clap{0%,45%,100%{transform:translateX(0)}6%{transform:translateX(-3px)}16%{transform:translateX(3px)}26%{transform:translateX(-2px)}35%{transform:translateX(1px)}}
@@ -1546,9 +1550,16 @@ document.addEventListener('click', e => {
   if (t.dataset.download) return download(S.sel, t.dataset.download)
   if (t.dataset.stagev) { S.stageV = t.dataset.stagev; return render('ins') }
   if (t.dataset.room !== undefined || 'back' in t.dataset) {
-    S.room = t.dataset.room || ''
-    render()
-    return document.querySelector('.device .dash, #main')?.scrollTo(0, 0)
+    const room = t.dataset.room || '', go = () => {
+      S.room = room
+      render()
+      document.querySelector('.device .dash, #main')?.scrollTo(0, 0)
+      ease('.dash-page', 'in')
+    }
+    if (room === S.room) return document.querySelector('.device .dash, #main')?.scrollTo(0, 0)
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return go()
+    ease('.dash-page', 'out')
+    return setTimeout(go, 140)
   }
   // in the dashboard, a second plain click on the ringed icon takes the ring off
   const again = t.dataset.n && t.closest('.dash') && !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) && t.dataset.n === S.sel && t.getAttribute('aria-current') === 'true'
