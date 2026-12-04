@@ -122,15 +122,15 @@ input.sw:checked{background:var(--state)}input.sw:checked::before{left:18px}
 <li><b>Pictograms</b> (the 24&nbsp;px set) stay for entities, features and states: temperature, CO₂, battery, locked.</li>
 <li><b>Device artwork</b> (48&nbsp;px and up) is for the device itself: the device card, device tiles and device lists.</li>
 </ul>
-<p>This page shows the chosen direction, a line drawing in two tints of the state colour. The versions that led here (flat, true colours, full artwork on a tile, other duotones) are in the <a href="device-cards-exploration.html">exploration page</a>.</p>
+<p>This page shows the chosen direction, a line drawing in two tints of the main entity's colour. The versions that led here (flat, true colours, full artwork on a tile, other duotones) are in the <a href="device-cards-exploration.html">exploration page</a>.</p>
 
 <h2>The recipe</h2>
-<p>The same recipe the tile's button already uses: a light tint of the state colour with the state colour on top.</p>
+<p>Not a colour per device: there are too many device types for that to say anything. The drawing takes the colour of its primary entity's domain, the colour Home Assistant already gives that entity, so every light is amber and every media player blue. Off is a light grey that follows the theme.</p>
 <ul>
-<li><b>Line:</b> state colour, 2.5 units on the 48 grid, round joins. About the weight of the stroked pictograms.</li>
+<li><b>Line:</b> the state colour, 2.5 units on the 48 grid, round joins. About the weight of the stroked pictograms.</li>
 <li><b>Body:</b> filled with a 22% tint of the state colour.</li>
 <li><b>Main trait:</b> one part per device in solid state colour, the part that does the device's job. Marks on it (a glyph, socket holes) are cut out in the background colour.</li>
-<li><b>Off:</b> the line and tint go neutral and the trait empties, so off differs in shape as well as colour.</li>
+<li><b>Off:</b> the line and tint go light grey and the trait empties, so off differs in shape as well as colour.</li>
 <li><b>Unavailable:</b> the off drawing at 40%.</li>
 <li><b>72px and up:</b> the line thins to 2 units and fine detail appears (grilles, keypad, threads), in the same two tones.</li>
 </ul>
@@ -143,7 +143,7 @@ input.sw:checked{background:var(--state)}input.sw:checked::before{left:18px}
 <div class="set" id="set"></div>
 
 <h2>More device types</h2>
-<p>The same recipe for the rest of the common devices. The state colour follows the primary entity's domain, so the TV shares the speaker's blue, the purifier the fan's cyan and the meter the plug's amber. The colours for the new domains are placeholders.</p>
+<p>The same recipe for the rest of the common devices. Devices with the same main entity share a colour: the TV the speaker's blue, the purifier the fan's cyan, the meter the plug's amber. Colours for domains without one yet are placeholders.</p>
 <ul>
 <li><b>Smoke alarm:</b> on means smoke detected; clear is the off drawing.</li>
 <li><b>Energy meter and hub:</b> they have no off, only unavailable, so the off row shows a dash.</li>
@@ -242,7 +242,7 @@ document.getElementById('sizes').innerHTML = ['fan', 'air', 'thermostat', 'lock'
 // ---------- demo devices ----------
 // Device keys. The trait, primary entity and other entities of each device are in devices.js.
 const DEMO = ['fan', 'thermostat', 'plug', 'air', 'blind', 'lock'];
-const devSet = keys => keys.map(k => [k, DEVICES[k]]).map(([k, d]) => `<section class="dev" style="--state:${DEVICES[k].state}">
+const devSet = keys => keys.map(k => [k, DEVICES[k]]).map(([k, d]) => `<section class="dev" style="--state:${tone(k)}">
   <h3>${DEVICES[k].name}</h3><small>Detected by: ${d.rule}</small>
   <div class="trait">${art(k, 72)}<div><small>Main trait</small><b>${d.trait}</b><span class="pill main">${ic(d.main[0])}${d.main[1]}</span></div></div>
   <div class="chips">${d.ents.map(([n, l]) => `<span class="chip">${ic(n, 1)}${l}</span>`).join('')}</div>
@@ -265,14 +265,14 @@ const isOn = d => d.sc === 'climate' ? d.target > d.now : d.on !== false;
 function shortcut(d, i, on) {
   if (!d.sc) return '';
   if (d.sc === 'switch') return `<input type="checkbox" role="switch" class="sw sc" data-i="${i}" aria-label="${d.name}"${on ? ' checked' : ''}>`;
-  if (d.sc === 'climate') return `<div class="sc step" style="--state:${DEVICES[d.k].state}"><button type="button" data-i="${i}" data-d="-0.5" aria-label="Lower target">−</button><span>${d.target}<span class="u"> °C</span></span><button type="button" data-i="${i}" data-d="0.5" aria-label="Raise target">+</button></div>`;
+  if (d.sc === 'climate') return `<div class="sc step" style="--state:${tone(d.k)}"><button type="button" data-i="${i}" data-d="-0.5" aria-label="Lower target">−</button><span>${d.target}<span class="u"> °C</span></span><button type="button" data-i="${i}" data-d="0.5" aria-label="Raise target">+</button></div>`;
   return `<button type="button" class="sc" data-i="${i}" aria-pressed="${on}" aria-label="${d.name}: ${d.st[on ? 0 : 1]}">${ic(on ? d.btn[0] : d.btn[1] || d.btn[0], on ? 0 : 1)}</button>`;
 }
 // area: false when a section heading already names the room. art: false shows today's pictogram instead of the artwork.
 function devCard(d, i, { area = true, art: withArt = true } = {}) {
   const on = isOn(d), v = on ? 0 : 1, main = d.icon || DEVICES[d.k].main[0];
   const st = d.sc === 'climate' ? `${on ? 'Heating' : 'Idle'} · ${d.now} °C` : d.st[v];
-  return `<article class="dc" style="--state:${on ? DEVICES[d.k].state : OFF}"><div class="pic">${withArt ? art(d.k, 76, { off:!on, t:d.target }) : ic(on ? main : d.iconOff || main, v)}</div>
+  return `<article class="dc" style="--state:${on ? tone(d.k) : OFF}"><div class="pic">${withArt ? art(d.k, 76, { off:!on, t:d.target }) : ic(on ? main : d.iconOff || main, v)}</div>
   <div class="txt">${area ? `<small>${d.area}</small>` : ''}<b>${d.name}</b><span class="st">${st}</span><span class="det">${d.det[Math.min(v, d.det.length - 1)]}</span></div>${shortcut(d, i, on)}</article>`;
 }
 // One set of handlers for a list of cards: a button toggles or steps, a switch sets.
@@ -338,7 +338,7 @@ const CARDS = [
 function cards() {
   document.getElementById('cards').innerHTML = CARDS.map((c, i) => {
     const on = c.on !== false;
-    return `<article class="page" style="--state:${on ? DEVICES[c.k].state : OFF}">
+    return `<article class="page" style="--state:${on ? tone(c.k) : OFF}">
   <header>${art(c.k, 80, { off:!on })}<div><h3>${c.name}</h3><small>${c.model}</small><small class="where">${ic(c.room[0], 1)} ${c.room[1]}</small>
   <span class="pill">${ic(c.status[0], on ? 0 : 1)}${on ? c.status[1] : 'Off'}</span></div></header>
   ${c.groups.map(([g, rows]) => `<h4>${g}</h4>${rows.map(([n, l, v, flag, voff]) => { const a = flag && on; return `<div class="ent"><div class="ic${a ? ' on' : ''}${a && flag === 'main' ? ' main' : ''}">${ic(n, a ? 0 : 1)}</div><span>${l}</span><output>${on ? v : voff ?? v}</output>${flag === 'main' && 'on' in c ? `<input type="checkbox" role="switch" class="sw" data-i="${i}" aria-label="${l}"${on ? ' checked' : ''}>` : ''}</div>`; }).join('')}`).join('')}

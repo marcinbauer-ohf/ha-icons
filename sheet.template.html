@@ -257,6 +257,16 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .poc{display:block;width:max-content;margin-bottom:8px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
 .intro .lead{margin:0;max-width:68ch;font-size:15px;line-height:1.55;color:var(--ink)}
 .intro .count{margin:8px 0 0;color:var(--muted)}
+/* Devices: one drawing with leader lines naming its parts */
+.intro-top{flex-wrap:wrap}
+.anatomies{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.anatomy{--panel:var(--surface);margin:0;padding:12px 8px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.anatomy svg{display:block;width:100%;height:auto}
+.anatomy .lead-line{fill:none;stroke:var(--ink);stroke-width:1}
+.anatomy .pin{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+.anatomy text{font:12px system-ui,sans-serif;fill:var(--muted)}
+.anatomy .t{font-weight:600;fill:var(--ink)}
+.anatomy figcaption{padding:4px 8px 0;font-size:12px;color:var(--muted)}
 .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
 .principle{--panel:var(--surface);padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .principle figure{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 12px;color:var(--ink)}
@@ -281,14 +291,15 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .echip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:12px}
 .echip.main{background:var(--state);color:var(--surface)}
 .echip[aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
-@media (prefers-reduced-motion:no-preference){body:not(.paused) :is(.arts-big,.dcard) .art:not(.off) .spin{animation:spin 2.4s linear infinite}}
+@media (prefers-reduced-motion:no-preference){body:not(.paused) :is(.arts-big,.dcard,.anatomy,.mi) .art:not(.off) .spin{animation:spin 2.4s linear infinite}
+  body:not(.paused) .mi-hero .art:not(.off) .spin{animation-duration:calc(3.2s - var(--p) * 2.8s)}}  /* faster with the fan's speed */
 .motions .real .stage{flex:1;aspect-ratio:auto;height:48px;border-radius:10px}
 .motions .real svg{width:24px;height:24px}
 .motions b{font-weight:600;padding:0 8px}
 .motions small{color:var(--muted);padding:0 8px;font-size:12px;line-height:1.4}
 /* dashboard: a mock of the Home Assistant home summaries, one page at a time: Home, or the area picked on it */
-.dash{--rail:#ececec;--card:#fff;--page:#fafafa;--txt:#141414;--sub:#5e5e5e;--edge:rgba(0,0,0,.12);--well:rgba(33,33,33,.05);
-  background:var(--page);color:var(--txt);border-radius:28px;container-type:inline-size}
+:is(.dash,.mi){--rail:#ececec;--card:#fff;--page:#fafafa;--txt:#141414;--sub:#5e5e5e;--edge:rgba(0,0,0,.12);--well:rgba(33,33,33,.05)}
+.dash{background:var(--page);color:var(--txt);border-radius:28px;container-type:inline-size}
 .dash-page{--pad:24px;padding:var(--pad);min-width:0}
 /* more room around the content the wider the screen: 16 on a phone (below), 32 on a tablet, 48 on a laptop and up */
 @container (min-width:561px){.dash-page{--pad:32px}}
@@ -322,8 +333,8 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .me{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-top:12px;border-radius:50%;background:var(--well);color:var(--sub);overflow:hidden;flex:none}
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .back{display:flex;align-items:center;gap:6px;margin:-6px 0 8px -6px;padding:6px 10px 6px 6px;border-radius:999px;color:var(--sub)!important;font-size:14px}
-.back:hover,.acard[data-room]:hover,.dcard[data-power]:hover{background:var(--well)}
-.acard[data-room],.dcard[data-power]{cursor:pointer}
+.back:hover,.acard[data-room]:hover,.dcard[data-card]:hover{background:var(--well)}
+.acard[data-room],.dcard[data-card]{cursor:pointer}
 .dash span[data-n]{display:flex;border-radius:8px}
 /* the screen a device frame shows: fixed CSS pixels, scaled as a whole to fit the view; the dashboard scrolls inside it */
 .fit{margin:0 auto}
@@ -337,12 +348,15 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .device.tablet{padding:20px;border-radius:44px}.device.tablet .dash{border-radius:24px}
 .device.laptop{border-radius:22px 22px 0 0;padding:16px 16px 22px}.device.laptop .dash{border-radius:4px}
 .device.laptop::after{content:"";position:absolute;left:-90px;right:-90px;bottom:-18px;height:18px;border-radius:0 0 24px 24px;background:linear-gradient(#c9c9cc,#a3a3a7)}
-:root[data-theme=dark] .dash{--rail:#000;--card:#1c1c1c;--page:#111;--txt:#e1e1e1;--sub:#9b9b9b;--edge:rgba(255,255,255,.12);--well:rgba(255,255,255,.06)}
+/* dark: the sidebar is dark grey on a black page, the cards the same grey as the sidebar */
+:root[data-theme=dark] :is(.dash,.mi){--rail:#1c1c1c;--card:#1c1c1c;--page:#000;--txt:#e1e1e1;--sub:#9b9b9b;--edge:rgba(255,255,255,.12);--well:rgba(255,255,255,.06)}
 .dash button{color:var(--txt);text-align:left}
 .dash [aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
 .dash-page>small{display:block;font-size:16px;color:var(--sub)}
 .dash-page>h2{font-size:clamp(28px,6cqi,40px);font-weight:700;line-height:1.1;margin-bottom:16px}
-.dash h3{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:400;margin:24px 0 8px}
+/* headings start where a device card's corner ends: inset by its radius */
+.dash{--card-r:20px}
+.dash h3{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:400;margin:24px 0 8px;padding-inline:var(--card-r)}
 .dash h3 svg{color:var(--sub)}
 .dash h3.grp{font-size:20px;font-weight:700}
 /* summary bar: one item per domain, its pictogram in the domain colour */
@@ -366,13 +380,115 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .acard .big{font-size:30px;line-height:36px}
 /* device card: artwork top left, name and state below it, the main entity's control bottom right */
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
-.dcard{--panel:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:0 12px;height:128px;padding:14px;border-radius:20px;border:1px solid var(--edge);background:var(--card)}
+.dcard{--panel:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:0 12px;height:128px;padding:14px;border-radius:var(--card-r);border:1px solid var(--edge);background:var(--card)}
 .dcard .art{align-self:start}
 .dcard .txt{grid-row:2;min-width:0}
 .dcard .txt>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcard b{font-size:16px;font-weight:500;line-height:22px}
 .dcard small{font-size:13px;color:var(--sub);line-height:18px}
-.dcard .sc{grid-row:2;grid-column:2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--state);background:color-mix(in srgb,var(--state) 20%,transparent)}
+.dcard .sc svg{width:var(--ei,24px);height:var(--ei,24px)}
+.dcard .sc{grid-row:2;grid-column:2;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;color:var(--state);background:color-mix(in srgb,var(--state) 20%,transparent)}
+/* more info: the dialog a device card opens. A scrim over the screen (the device frame's screen, or the whole view
+   frameless), a sheet of fixed size on it: header, entity chips, body, view tabs. Only the body scrolls. */
+.mi{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#0007;overflow:hidden}
+.device .mi{position:absolute;inset:14px;border-radius:16px}
+.device.phone .mi{inset:12px;border-radius:44px;place-items:end stretch}
+.device.tablet .mi{inset:20px;border-radius:24px}
+.device.laptop .mi{inset:16px 16px 22px;border-radius:4px}
+.mi-sheet{--panel:var(--card);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;width:min(440px,calc(100% - 32px));height:min(720px,calc(100% - 48px));
+  background:var(--card);color:var(--txt);border-radius:28px;box-shadow:0 24px 64px #0006;outline:none;overflow:hidden}
+.device.phone .mi-sheet{width:100%;height:88%;border-radius:28px 28px 0 0}
+@media (max-width:600px){.main>.mi{place-items:end stretch}.main>.mi .mi-sheet{width:100%;height:90%;border-radius:28px 28px 0 0}}
+.mi-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px;padding:16px 12px 4px 24px}
+.mi-head h2{margin:0;font-size:18px;font-weight:600;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-head small{font-size:13px;color:var(--sub)}
+.mi-ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
+.mi-ib:hover{background:var(--well)}
+/* the entities: the main one pinned at the start, the rest scroll past it */
+.mi-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 4px 0}
+.mi-chips .pin{position:sticky;left:0;z-index:1;display:flex;padding:0 8px 0 16px;margin-right:0;background:var(--card);border-right:1px solid var(--edge)}
+.mi-chip{flex:none;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 10px;border-radius:16px;border:1px solid var(--edge);text-align:left}
+.mi-chip svg{flex:none;color:var(--sub)}
+.mi-chip.main svg{color:var(--state)}
+.mi-chip b{display:block;font-size:13px;font-weight:600;line-height:16px;white-space:nowrap}
+.mi-chip small{display:block;font-size:12px;line-height:16px;color:var(--sub);white-space:nowrap}
+.mi-chip[aria-selected=true]{border-color:var(--txt);background:color-mix(in srgb,var(--txt) 6%,transparent)}
+.mi-chip[aria-selected=true]:not(.main) svg{color:var(--txt)}
+.mi-body{overflow-x:hidden;overflow-y:auto;padding:16px 20px 20px;border-bottom:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;gap:20px;scrollbar-width:thin}
+.mi-state{margin:0;text-align:center}
+.mi-state b{display:block;font-size:26px;font-weight:600;line-height:32px}
+.mi-state small{font-size:13px;color:var(--sub)}
+.mi-state .mi-big{margin-bottom:6px}
+.mi-state .mi-big b{display:inline;font-size:inherit;line-height:inherit}
+.mi-big{margin:0;font-size:44px;font-weight:300;line-height:1;letter-spacing:-.02em}
+.mi-big b{font-weight:500}
+/* controls: a tall pill for a level, a tall switch, a dial, a round button, now playing */
+.pill{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:112px;height:280px;margin:0;border-radius:32px;cursor:pointer;
+  background:linear-gradient(to top,var(--state) var(--v),color-mix(in srgb,var(--state) 18%,var(--card)) 0)}
+.pill::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:6px;border-radius:3px;background:var(--card)}
+.pill::-moz-range-thumb{width:44px;height:6px;border:0;border-radius:3px;background:var(--card)}
+.pill.bar{writing-mode:horizontal-tb;direction:ltr;width:100%;height:48px;border-radius:16px;background:linear-gradient(to right,var(--state) var(--v),color-mix(in srgb,var(--state) 18%,var(--card)) 0)}
+.pill.bar::-webkit-slider-thumb{width:6px;height:24px}
+.pill.bar::-moz-range-thumb{width:6px;height:24px}
+:is(.pill,.mi-switch,.mi-btn,.mi-chip,.mi-ib,.mi-tabs button):focus-visible{outline:2px solid var(--txt);outline-offset:2px}
+.mi-switch{display:flex;flex-direction:column;justify-content:flex-end;width:112px;height:240px;padding:8px;border-radius:32px;background:color-mix(in srgb,var(--state) 18%,var(--card))}
+.mi-switch span{display:block;height:50%;border-radius:24px;background:var(--card);box-shadow:0 2px 8px #0002}
+.mi-switch[aria-checked=true]{justify-content:flex-start;background:var(--state)}
+.mi-dial{position:relative;width:240px;height:240px}
+.mi-dial svg{display:block}
+.mi-dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mi-dial small{font-size:13px;color:var(--sub)}
+.mi-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.mi-btn{min-width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--txt) 7%,transparent);color:var(--txt)}
+.mi-btn.t{padding:0 18px;font-size:14px;font-weight:600}
+.mi-btn.wide{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:0 16px 0 14px;font-size:14px;font-weight:600}
+.mi-btn[aria-pressed=true]{background:var(--state);color:var(--card)}
+/* the hero: the device drawn on a tinted square on the left, its controls on the right. The square fills from the
+   bottom to the level, or fully when on. */
+.mi-hero{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:224px;flex:none}
+.mi-side{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;min-width:96px;height:100%}
+.mi-side .pill{width:96px;height:100%}
+.mi-side .mi-switch{width:96px;height:100%}
+.mi-side .mi-big{text-align:center;font-size:36px}
+.mi-note{font-size:13px;color:var(--sub);text-align:center}
+/* the drawing: grey and faint, past the dialog's left edge, ending 80 px left of the middle so the widest controls clear it */
+.mi-stage{position:absolute;left:calc(50% - 320px);top:50%;width:240px;height:240px;margin-top:-120px;pointer-events:none;filter:grayscale(1);opacity:.2}
+.mi-stage .art{width:100%;height:100%}
+.mi-cam{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;display:grid;place-items:center;color:#fff6;background:#1b1d21}
+.mi-cam span{position:absolute;top:10px;left:10px;padding:2px 8px;border-radius:999px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em}
+.mi-prog{width:100%;height:10px;border-radius:5px;background:color-mix(in srgb,var(--state) 18%,var(--card))}
+.mi-prog i{display:block;width:var(--v);height:100%;border-radius:inherit;background:var(--state)}
+/* history: a graph of a reading or a timeline of a state, then the logbook */
+.mi-h{align-self:stretch;display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:15px;font-weight:600}
+.mi-h small{font-size:13px;font-weight:400;color:var(--sub)}
+.mi-chart{width:100%;height:auto;display:block;overflow:visible}
+.mi-chart text{font-size:11px;fill:var(--sub)}
+.mi-tl{display:flex;gap:2px;width:100%;height:32px;border-radius:10px;overflow:hidden}
+.mi-tl i{background:var(--state)}
+.mi-tl i.off{background:color-mix(in srgb,var(--txt) 10%,transparent)}
+.mi-axis{align-self:stretch;display:flex;justify-content:space-between;margin-top:-12px;font-size:11px;color:var(--sub)}
+.mi-log{align-self:stretch;margin:0;padding:0;list-style:none}
+.mi-log li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--edge);font-size:14px;line-height:20px}
+.mi-log time{color:var(--sub);font-variant-numeric:tabular-nums}
+.mi-log small{display:block;font-size:12px;color:var(--sub)}
+/* settings: the entity's, as Home Assistant's entity settings dialog has them */
+.mi-form{align-self:stretch;display:grid;gap:14px}
+.mi-form label{display:grid;gap:4px;font-size:12px;color:var(--sub)}
+.mi-form input[type=text]{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--txt);font-size:15px}
+.mi-form .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--edge);font-size:15px;color:var(--txt)}
+.mi-form .row small{display:block;font-size:12px;color:var(--sub)}
+.mi-form .row svg{flex:none}
+.mi-sw{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:44px;height:26px;margin:0;border-radius:13px;background:color-mix(in srgb,var(--txt) 18%,transparent);cursor:pointer}
+.mi-sw::before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px #0003}
+.mi-sw:checked{background:var(--state)}.mi-sw:checked::before{left:21px}
+.mi-link{display:flex;align-items:center;gap:12px;font-size:15px;text-align:left}
+.mi-link span{flex:1}
+.mi-link small{display:block;font-size:12px;color:var(--sub)}
+/* the views of the picked entity: control or reading, history, settings */
+.mi-tabs{display:flex;gap:4px;padding:8px 12px 12px}
+.device.phone .mi-tabs{padding-bottom:36px}
+.mi-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;font-size:12px;font-weight:600;color:var(--sub)}
+.mi-tabs button[aria-selected=true]{background:color-mix(in srgb,var(--txt) 8%,transparent);color:var(--txt)}
 /* narrow screens: two columns of areas and of device cards, as the app shows them on a phone */
 @container (max-width:560px){
   .dash-page{--pad:16px}
@@ -487,7 +603,7 @@ const moving = (n, v, px) => !ANIM[n] || OLD[v] ? use(n, v, px) :
   ANIM[n][v].replaceAll(`${n}-${v}-`, `${n}-${v}-${++uid}-`).replace('<svg ', `<svg class="anim" width="${px}" height="${px}" aria-hidden="true" `)
 const byName = Object.fromEntries(ICONS.map(i => [i.n, i]))
 const S = {sel: ICONS[0].n, mode: 'browse', variant: 'filled', show: 'new', size: '24', theme: 'light',
-  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', stageV: 'filled', stage: 'light', rules: false, ghost: false, room: '', frame: 'none', rpart: 'rules-pictograms'}
+  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', stageV: 'filled', stage: 'light', rules: false, ghost: false, room: '', frame: 'none', rpart: 'rules-pictograms', ei: '24'}
 // the logo goes back to this: Pictograms, every icon, no search or filter. Size, theme and variant are kept.
 const FDEF = Object.fromEntries(['filter', 'q', 'uses', 'rule', 'cat', 'ha', 'st'].map(k => [k, S[k]]))
 const HOME = {...FDEF, mode: S.mode, group: S.group}
@@ -555,7 +671,8 @@ const seg = (key, label, opts) => `<span class="opt">${label}<span class="seg" d
 const MDIOPT = seg('show', 'Compare with', [['new', 'Nothing'], ['mdi', 'MDI'], ['ms', 'Material Rounded']])
 // the dashboard draws one set at a time: the same choice, swapping the icons in place
 const DASHOPT = seg('show', 'Icons', [['new', 'This set'], ['mdi', 'MDI'], ['ms', 'Material Rounded']]) +
-  seg('frame', 'Device', [['none', 'Frameless'], ['laptop', 'Laptop'], ['tablet', 'Tablet'], ['phone', 'Phone']])
+  seg('frame', 'Device', [['none', 'Frameless'], ['laptop', 'Laptop'], ['tablet', 'Tablet'], ['phone', 'Phone']]) +
+  seg('ei', 'Entity icons', [['24', '24 px'], ['32', '32 px']])
 // variant and app theme sit in every view's options row; device artwork has one duotone style, so Devices gets the theme only
 const THEME = seg('theme', 'Theme', [['light', 'Light'], ['dark', 'Dark']])
 const LOOK = seg('variant', 'Variant', [['filled', 'Filled'], ['stroked', 'Stroked']]) + THEME
@@ -931,6 +1048,7 @@ const cur = n => !DESEL && n === S.sel
 // device cards switched on or off in this visit, by room and name. Not saved.
 const FLIPPED = new Set()
 const cardOn = (room, c) => c[3] !== FLIPPED.has(room + '/' + c[1])
+const cardState = (room, c) => cardOn(room, c) === c[3] ? c[2] : c[0] === 'lock' ? (c[2] === 'Locked' ? 'Unlocked' : 'Locked') : cardOn(room, c) ? 'On' : 'Off'
 const onIn = (room, group) => (DASH.rooms[room].find(g => g[0] === group)?.[1] || []).filter(c => cardOn(room, c)).length
 // the device frames: the CSS pixels of their screen
 const FRAMES = {laptop: [1280, 800], tablet: [820, 1180], phone: [390, 844]}
@@ -955,12 +1073,12 @@ function dashboard(v) {
       : `<span><span class="big">${t}</span>${h ? `<small>Humidity ${h}</small>` : ''}</span>`}</${R ? 'button' : 'div'}>`
   }
   // The device card: artwork, name, state, and the main entity's control. Artwork and control share the state colour.
-  // A card with a control switches on and off; the control itself picks its pictogram.
+  // The card opens the device's more info dialog; the control switches the device on and off and picks its pictogram.
   const card = room => c => {
     const [k, name, state, , n] = c, on = cardOn(room, c)
-    return `<div class="dcard" ${n ? `data-power="${room}/${name}" role="switch" aria-checked="${on}" tabindex="0"` : ''} style="--state:${on ? DEVICES[k].state : OFF}">
-      ${art(k, 48, {off: !on})}<div class="txt"><b>${name}</b><small>${on === c[3] ? state : on ? 'On' : 'Off'}</small></div>
-      ${n && ok(n) ? `${pick(n, 'sc')}>${use(n, v, 24)}</button>` : ''}</div>`
+    return `<div class="dcard" data-card="${room}/${name}" role="button" tabindex="0" aria-haspopup="dialog" style="--state:${on ? tone(k) : OFF}">
+      ${art(k, 48, {off: !on})}<div class="txt"><b>${name}</b><small>${cardState(room, c)}</small></div>
+      ${n && ok(n) ? `${pick(n, 'sc')} data-power="${room}/${name}" role="switch" aria-checked="${on}" aria-label="${name}">${use(n, v, 24)}</button>` : ''}</div>`
   }
   const room = S.room
   if (DASH.rooms[room]) {
@@ -977,11 +1095,155 @@ function dashboard(v) {
       ${DASH.floors.map(([fi, fn, areas]) => `<h3>${ok(fi) ? use(fi, v, 18) : ''}${fn}</h3><div class="agrid">${areas.map(area).join('')}</div>`).join('')}</div></div>`
 }
 function renderDash() {
-  const page = `<div class="dash">${dashboard(OLD[S.show] ? S.show : S.variant)}</div>`, F = FRAMES[S.frame]
+  const v = OLD[S.show] ? S.show : S.variant, page = `<div class="dash" style="--ei:${S.ei}px"${MI ? ' inert' : ''}>${dashboard(v)}</div>${MI ? moreInfo(v) : ''}`, F = FRAMES[S.frame]
   const top = document.querySelector('.device .dash')?.scrollTop  // the screen keeps its scroll when a card is switched
+  const left = document.querySelector('.mi-chips')?.scrollLeft    // and the dialog its chip row
   $('main').innerHTML = F ? `<div class="fit"><div class="device ${S.frame}" style="--w:${F[0]}px;--h:${F[1]}px">${page}</div></div>` : page
   const screen = document.querySelector('.device .dash')
   if (top && screen) screen.scrollTop = top
+  const chips = document.querySelector('.mi-chips')
+  if (left && chips) chips.scrollLeft = left
+}
+// ---------- more info: the dialog a device card opens ----------
+// Home Assistant's more info dialog, for a device. The header names the device; under it a row of chips, one per entity,
+// the main entity first and pinned, the one the card's control acts on. The body shows the picked entity, in one of three
+// views picked at the bottom: its control (or its reading, when it only reports), its history, its settings.
+// The sheet has a fixed size and only the body scrolls, so browsing entities and views never moves it.
+let MI = null  // {room, name, ent, tab, target, lv, sub}: the open dialog, not saved
+// readings of the entities that are not a device's main one, by label, where the card does not show them
+const EVAL = {Temperature: '21.4 °C', Humidity: '48 %', 'PM2.5': '8 µg/m³', 'CO₂': '640 ppm', Battery: '80 %', Power: '8 W', Energy: '1.24 kWh',
+  Current: '0.04 A', Voltage: '231 V', Speed: '33 %', Oscillation: 'Off', Filter: '72 % left', Heating: 'Active', Colour: 'Warm white',
+  Signal: '−61 dBm', Illuminance: '120 lx', Door: 'Closed', Jammed: 'No', Volume: '35 %', Remote: 'Idle', 'Time left': '42 min',
+  'Door lock': 'Locked', 'Mop intensity': 'Medium', Motion: 'Clear', Person: 'Clear', Recording: 'On', Camera: 'Idle', Zigbee: '24 devices',
+  Network: 'Connected', Firmware: 'Up to date', Fault: 'None'}
+// the control a main entity gets, by its domain; anything else shows its reading
+const KIND = {light: 'level', fan: 'level', cover: 'level', switch: 'toggle', climate: 'dial', lock: 'lock', media_player: 'media',
+  vacuum: 'actions', 'sensor.program': 'actions', camera: 'camera', 'event.doorbell': 'camera'}
+// the other entities that can be controlled, and the Home Assistant domain they are in
+const SUBKIND = {Speed: ['level', 'number'], Volume: ['level', 'number'], Oscillation: ['toggle', 'switch'], Recording: ['toggle', 'switch']}
+// a repeatable random number source from a string, so made-up history stays the same between redraws
+const rnd = str => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return () => (h = Math.imul(h ^ h >>> 15, 2246822507) ^ Math.imul(h ^ h >>> 13, 3266489909), (h >>> 0) / 4294967296) }
+// a thermostat heats while the room is below its target
+const climate = c => !cardOn(MI.room, c) ? 'Off' : MI.target > MI.cur ? 'Heating' : 'Idle'
+const miCard = () => DASH.rooms[MI.room].flatMap(g => g[1]).find(c => c[1] === MI.name)
+// the device's entities: the main one with the card's state, the others with their reading. A number on the card
+// ("8 W", "42 min left", "PM2.5 · 8 µg/m³") is the number its entity shows here.
+function miEnts(c) {
+  const d = DEVICES[c[0]], state = cardState(MI.room, c), [lab, val] = c[4] ? [] : c[2].split(' · ')  // only a card without a control shows a reading
+  const watts = c[2].match(/[\d.]+ k?W\b/)?.[0], mins = c[2].match(/(\d+ min) left/)?.[1]
+  const value = l => val && l === lab ? val : l === 'Power' && watts ? watts : l === 'Time left' && mins ? mins : l === 'Temperature' && MI.cur ? MI.cur.toFixed(1) + ' °C' : EVAL[l] ?? '—'
+  const main = d.domain === 'climate' ? `${climate(c)} · ${MI.target.toFixed(1)} °C` : val && d.ents.some(e => e[1] === lab) ? EVAL[d.main[1]] : val && lab === d.main[1] ? val : state
+  return [{n: d.main[0], l: d.main[1], v: main, kind: KIND[d.domain] || 'reading', dom: d.domain.split('.')[0], main: true},
+    ...d.ents.map(([n, l]) => ({n, l, v: value(l), kind: SUBKIND[l]?.[0] || 'reading', dom: SUBKIND[l]?.[1] || 'sensor'}))]
+}
+function moreInfo(v) {
+  const c = miCard(), [k, name] = c, key = MI.room + '/' + name, on = cardOn(MI.room, c), ents = miEnts(c), e = ents[MI.ent]
+  const ic = (n, px, vv = v) => byName[n] ? use(n, vv, px) || use(n, S.variant, px) : ''  // a comparison set without it falls back to this set
+  const chipV = main => OLD[v] ? v : main ? 'filled' : 'stroked'  // the main entity filled, the others stroked, as in every entity list
+  const chip = (x, i) => `<button class="mi-chip${x.main ? ' main' : ''}" role="tab" aria-selected="${i === MI.ent}" data-ent="${i}">${ic(x.n, 24, chipV(x.main))}<span><b>${x.l}</b><small>${subState(x)}</small></span></button>`
+  const subOn = x => x.main ? on : MI.sub[x.l] ?? x.v === 'On'
+  function subState(x) { return x.kind === 'toggle' && !x.main ? (subOn(x) ? 'On' : 'Off') : x.kind === 'level' && !x.main ? lv(x) + ' %' : x.v }
+  function lv(x) { return MI.lv[x.l] ?? +(x.v.match(/(\d+) %/)?.[1] ?? (/Open/.test(x.v) ? 100 : /Closed|Off/.test(x.v) ? 0 : /Low|Sleep/.test(x.v) ? 25 : 60)) }
+  const power = (n, label) => `<button class="mi-btn" data-power="${key}" aria-pressed="${on}" aria-label="${label}" title="${label}">${ic(n, 24)}</button>`
+  const nd = (n, label) => `<button class="mi-btn" data-nd aria-label="${label}" title="${label}">${ic(n, 24)}</button>`
+  const ago = 2 + Math.floor(rnd(key + e.l)() * 50)
+  const head = (big, note = `${e.l} · changed ${ago} min ago`) => `<p class="mi-state"><b>${big}</b><small>${note}</small></p>`
+  // a level: the number big, what it is under it, the pill below. A main entity that is off says Off until it is moved.
+  const level = x => { const p = lv(x), off = x.main && !on; return `<div class="mi-state"><p class="mi-big"><b>${off ? 'Off' : p}</b>${off ? '' : ' %'}</p><small>${x.l}${x.main && on ? ' · on' : ''} · changed ${ago} min ago</small></div><input class="pill" type="range" min="0" max="100" value="${p}" style="--v:${p}%" data-lv="${x.l}" aria-label="${x.l}">` }
+  const ROW = {light: [power('power', 'Power'), nd('palette', 'Colour'), nd('white-balance-sunny', 'Colour temperature')],
+    fan: [power('power', 'Power'), nd('arrow-oscillating', 'Oscillate')], cover: [nd('arrow-up', 'Open'), nd('stop', 'Stop'), nd('arrow-down', 'Close')]}
+  // The main entity's controls sit in the middle, the device drawn large and grey behind them on the left, cut by the
+  // dialog's edge. The drawing still follows the level: a fan's blades spin faster, a blind's slats close.
+  const hero = (left, right, fill, lvbox) => `<div class="mi-hero"${lvbox ? ' data-lvbox' : ''} style="--v:${fill}%;--p:${fill / 100}">${left}<div class="mi-side">${right}</div></div>`
+  const still = (st = {}) => `<div class="mi-stage" aria-hidden="true">${art(k, 240, {off: !on, ...st})}</div>`
+  const side = (n, label, attrs) => `<button class="mi-btn wide" ${attrs} aria-label="${label}">${ic(n, 24)}<span>${label}</span></button>`
+  const CTL = {
+    level: x => !x.main ? level(x) : (() => { const p = lv(x), off = !on
+      return `<div class="mi-state"><p class="mi-big"><b>${off ? 'Off' : p}</b>${off ? '' : ' %'}</p><small>${x.l} · changed ${ago} min ago</small></div>
+        ${hero(still({pos: p}), `<input class="pill" type="range" min="0" max="100" value="${p}" data-lv="${x.l}" ${k === 'blind' ? `data-redraw="${k}"` : ''} aria-label="${x.dom === 'cover' ? 'Position' : x.dom === 'fan' ? 'Speed' : 'Brightness'}">`, off ? 0 : p, true)}
+        <div class="mi-row">${(ROW[x.dom] || []).join('')}</div>` })(),
+    toggle: x => x.main ? `${head(on ? 'On' : 'Off')}${hero(still(), `<button class="mi-switch" role="switch" aria-checked="${on}" data-power="${key}" aria-label="${x.l}"><span></span></button>`, on ? 100 : 0)}`
+      : `${head(subOn(x) ? 'On' : 'Off')}<button class="mi-switch" role="switch" aria-checked="${subOn(x)}" data-sub="${x.l}" aria-label="${x.l}"><span></span></button>`,
+    dial: () => {
+      const t = MI.target, f = Math.round(Math.max(0, Math.min(1, (t - 10) / 20)) * 100)
+      return `${head(climate(c), `Room ${MI.cur.toFixed(1)} °C · target ${t.toFixed(1)} °C`)}${hero(still({t: t.toFixed(1), f}),
+        `<button class="mi-btn" data-target="0.5" aria-label="Raise target">${ic('plus', 24)}</button><p class="mi-big"><b>${t.toFixed(1)}</b></p><button class="mi-btn" data-target="-0.5" aria-label="Lower target">${ic('minus', 24)}</button>`, on ? 100 : 0)}
+        <div class="mi-row"><button class="mi-btn t" ${on ? '' : `data-power="${key}"`} aria-pressed="${on}">Heat</button><button class="mi-btn t" data-nd>Auto</button><button class="mi-btn t" ${on ? `data-power="${key}"` : ''} aria-pressed="${!on}">Off</button></div>`
+    },
+    lock: () => { const locked = (c[2] === 'Locked') !== FLIPPED.has(key)
+      return `${head(locked ? 'Locked' : 'Unlocked')}${hero(still(), side(locked ? 'lock-open-variant' : 'lock', locked ? 'Unlock' : 'Lock', `data-power="${key}"`) + side('door-open', 'Open', 'data-nd'), locked ? 100 : 0)}` },
+    media: x => `${head(on ? (k === 'tv' ? 'Planet Earth III' : 'Weightless') : 'Nothing playing', on ? (k === 'tv' ? 'Episode 2 · BBC iPlayer' : 'Marconi Union · Spotify') : x.l)}
+      ${hero(still(), side('skip-previous', 'Previous', 'data-nd') + side(on ? 'pause' : 'play', on ? 'Pause' : 'Play', `data-power="${key}" aria-pressed="${on}"`) + side('skip-next', 'Next', 'data-nd'), on ? 100 : 0)}
+      ${level(ents.find(y => y.l === 'Volume') || {l: 'Volume', v: '35 %'}).replace('class="pill"', 'class="pill bar" data-own').replace(/<div class="mi-state">.*?<\/div>/s, '')}`,
+    actions: x => k === 'washer'
+      ? `${head(on ? 'Running' : 'Off', on ? `${ents.find(y => y.l === 'Time left').v} left · Cotton 40°` : x.l)}${hero(still(), side(on ? 'pause' : 'play', on ? 'Pause' : 'Start', `data-power="${key}" aria-pressed="${on}"`) + side('stop', 'Stop', 'data-nd'), on ? 100 : 0)}<div class="mi-prog" style="--v:${on ? 62 : 0}%"><i></i></div>`
+      : `${head(on ? 'Cleaning' : 'Docked', on ? 'Living room · 12 m² so far' : `Battery ${EVAL.Battery}`)}${hero(still(), side(on ? 'pause' : 'play', on ? 'Pause' : 'Start', `data-power="${key}" aria-pressed="${on}"`) + side('home', 'Dock', 'data-nd') + side('map-marker', 'Locate', 'data-nd'), on ? 100 : 0)}`,
+    camera: x => `<div class="mi-cam">${ic(x.n, 48)}<span>LIVE</span></div>${head(x.v, k === 'doorbell' ? 'Last ring 13:58' : x.l)}`,
+    // a device that only reports: its drawing, its reading beside it, the last day under them; its other entities show the reading alone
+    reading: x => { const num = x.v.match(/^([−\d.]+)\s*(.*)$/), big = num ? `<p class="mi-big"><b>${num[1]}</b> ${num[2]}</p>` : `<p class="mi-big"><b>${x.v}</b></p>`
+      return x.main ? `${hero(still(), `${big}<small class="mi-note">${x.l}<br>updated ${ago} min ago</small>`, 0)}${num ? chart(x, 100) : ''}`
+        : num ? `<div class="mi-state">${big}<small>${x.l} · updated ${ago} min ago</small></div>${chart(x, 120)}` : head(x.v) },
+  }
+  // made up history: a reading over the last day, or a state's on and off spans, and the logbook
+  function chart(x, h) {
+    const base = parseFloat(x.v.replace('−', '-')), r = rnd(key + x.l), n = 48, w = 360
+    let d = 0; const pts = Array.from({length: n}, (_, i) => i === n - 1 ? base : base * (1 + (d = d * .9 + (r() - .5) * .03)))
+    const lo = Math.min(...pts), hi = Math.max(...pts), y = p => h - 6 - (hi === lo ? .5 : (p - lo) / (hi - lo)) * (h - 12), dx = w / (n - 1)
+    const line = pts.map((p, i) => `${i ? 'L' : 'M'}${(i * dx).toFixed(1)} ${y(p).toFixed(1)}`).join('')
+    return `<svg class="mi-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${x.l} over the last 24 hours"><path d="${line}L${w} ${h}L0 ${h}Z" fill="color-mix(in srgb,var(--state) 14%,transparent)"/><path d="${line}" fill="none" stroke="var(--state)" stroke-width="2" stroke-linejoin="round"/></svg>`
+  }
+  function history(x) {
+    const r = rnd(key + x.l + 'log'), num = !isNaN(parseFloat(x.v.replace('−', '-'))) && x.kind === 'reading'
+    const times = ['14:21', '12:05', '09:41', '07:02', '23:10']
+    const by = ['', ' · by Evening automation', ' · from the app', '', ' · by Kitchen switch']
+    const dp = (x.v.split(' ')[0].split('.')[1] || '').length  // as many decimals as the reading has
+    const log = num ? times.map((t, i) => [t, i ? `Changed to ${(parseFloat(x.v.replace('−', '-')) * (1 + (r() - .5) * .2)).toFixed(dp)} ${x.v.split(' ').slice(1).join(' ')}` : `Changed to ${x.v}`, ''])
+      : times.map((t, i) => [t, i % 2 ? 'Turned off' : 'Turned on', by[i]])
+    const tl = Array.from({length: 7}, (_, i) => `<i class="${i % 2 ? 'off' : ''}" style="flex:${(1 + r() * 4).toFixed(2)}"></i>`).reverse().join('')
+    return `<p class="mi-h">${x.l}<small>Last 24 hours</small></p>${num ? chart(x, 160) : `<div class="mi-tl" role="img" aria-label="On and off over the last 24 hours">${tl}</div>`}
+      <div class="mi-axis"><span>24 h ago</span><span>12 h</span><span>Now</span></div>
+      <p class="mi-h">Logbook</p><ul class="mi-log">${log.map(([t, a, b]) => `<li><time>${i18nDay(t)}</time><span>${a}<small>${x.l}${b}</small></span></li>`).join('')}</ul>`
+  }
+  const i18nDay = t => t === '23:10' ? 'Yest.' : t
+  function settings(x) {
+    const label = x.main ? name : `${name} ${x.l}`, id = `${x.dom}.${label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`
+    return `<div class="mi-form"><label>Name<input type="text" value="${label}"></label><label>Entity ID<input type="text" value="${id}"></label>
+      <div class="row"><span>${ic(x.n, 24)}</span><span style="flex:1">Icon<small>${x.n}</small></span><button class="mi-btn t" data-nd>Change</button></div>
+      <div class="row"><span>Area<small>${MI.room}, from the device</small></span><button class="mi-btn t" data-nd>Change</button></div>
+      <label class="row"><span>Visible<small>Shown on dashboards</small></span><input class="mi-sw" type="checkbox" role="switch" checked></label>
+      <label class="row"><span>Enabled<small>Home Assistant keeps it up to date</small></span><input class="mi-sw" type="checkbox" role="switch" checked></label>
+      <button class="row mi-link" data-nd>${art(k, 40, {off: !on})}<span>${name}<small>Device settings: name, area, all its entities</small></span>${ic('chevron-right', 20)}</button></div>`
+  }
+  const read = !['level', 'toggle', 'dial', 'lock', 'media', 'actions'].includes(e.kind), tab = MI.tab
+  const TABS = [['control', read ? (e.kind === 'camera' ? 'Live' : 'Reading') : 'Control', read ? 'eye' : 'tune-variant'], ['history', 'History', 'chart-line'], ['settings', 'Settings', 'cog']]
+  const body = tab === 'history' ? history(e) : tab === 'settings' ? settings(e) : CTL[e.kind](e)
+  return `<div class="mi" style="--state:${on ? tone(k) : OFF}"><div class="mi-sheet" role="dialog" aria-modal="true" aria-labelledby="mi-t" tabindex="-1">
+    <header class="mi-head"><div style="min-width:0"><small>${MI.room}</small><h2 id="mi-t">${name}</h2></div>
+      <button class="mi-ib" data-nd aria-label="More options">${ic('dots-vertical', 24)}</button><button class="mi-ib" data-miclose aria-label="Close">${ic('close', 24)}</button></header>
+    <div class="mi-body" role="tabpanel" aria-label="${e.l}">${body}</div>
+    <div class="mi-chips" role="tablist" aria-label="Entities of ${name}"><span class="pin">${chip(ents[0], 0)}</span>${ents.slice(1).map((x, i) => chip(x, i + 1)).join('')}</div>
+    <nav class="mi-tabs" role="tablist" aria-label="View">${TABS.map(([t, l, n]) => `<button role="tab" aria-selected="${t === tab}" data-tab="${t}">${ic(n, 22)}${l}</button>`).join('')}</nav></div></div>`
+}
+// redraw only the dialog, keeping where its chip row is scrolled to: the sheet itself does not move
+function miSwap() {
+  const el = document.querySelector('.mi'), left = el.querySelector('.mi-chips').scrollLeft
+  el.outerHTML = moreInfo(OLD[S.show] ? S.show : S.variant)
+  document.querySelector('.mi-chips').scrollLeft = left
+}
+// after a redraw, focus goes back to the control that was used, or the sheet when that control is gone
+const miFocus = sel => (sel && document.querySelector('.mi ' + sel) || document.querySelector('.mi-sheet'))?.focus()
+function openMI(card) {
+  const [room, name] = card.split('/'), c = DASH.rooms[room].flatMap(g => g[1]).find(x => x[1] === name)
+  const target = +(c[2].match(/([\d.]+) °C/)?.[1] ?? 20)  // a heating thermostat's room is a little below its target, an idle one above
+  MI = {room, name, ent: 0, tab: 'control', target, cur: !c[2].includes('°C') ? null : /Heating/.test(c[2]) ? target - .9 : target + 1.4, lv: {}, sub: {}}
+  render()
+  document.querySelector('.mi-sheet')?.focus()
+}
+function closeMI() {
+  const key = MI.room + '/' + MI.name
+  MI = null
+  render()
+  document.querySelector(`[data-card="${key}"]`)?.focus()
 }
 // a device frame is drawn at its real size and scaled down as a whole until it fits the view
 function fitFrame() {
@@ -1030,6 +1292,32 @@ function renderMotion() {
 // a pictogram inside a device drawing: the same built path the icon cells use
 const glyph = (n, x, y, s, cls = 'mark thin', variant = 0) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24"><path class="${cls}" d="${
   document.getElementById(`${n}-${variant ? 'stroked' : 'filled'}`).querySelector('path').getAttribute('d')}"/></svg>`
+// The parts of a drawing, pointed out on one device at 192 px (4 px per grid unit).
+// Each part: [point on the 48 grid, label y, side, title, lines]
+const ANATOMY = {
+  plug: ['The trait is the socket you switch.', [
+    [[18, 31.5], 44, 'l', 'Main trait', ['The socket you switch: solid', 'state colour, empty when off']],
+    [[9.5, 36], 168, 'l', 'Body', ['Light tint, outlined in', 'the state colour']],
+    [[36, 12], 44, 'r', 'Status light', ['Solid, no outline']],
+    [[28.5, 24], 128, 'r', 'Mark', ['Cut out of the trait in', 'the background colour']]]],
+  vacuum: ['The trait is the turret; the side brush moves while it cleans.', [
+    [[8, 11.5], 44, 'l', 'Side brush', ['Under the body; the tips', 'spin while it cleans']],
+    [[15, 36], 168, 'l', 'Body', ['Light tint, outlined in', 'the state colour']],
+    [[35.9, 9.8], 44, 'r', 'Bumper', ['Open line in the', 'state colour']],
+    [[26, 13], 128, 'r', 'Main trait', ['The turret: solid state', 'colour, empty when off']]]],
+}
+function anatomy(k) {
+  const [caption, parts] = ANATOMY[k], at = (x, y) => [184 + 4 * x, 20 + 4 * y]
+  const label = ([pt, y, side, t, lines]) => {
+    const [px, py] = at(...pt), x = side === 'l' ? 172 : 388, tx = side === 'l' ? x - 6 : x + 6
+    return `<path class="lead-line" d="M${px} ${py}L${x} ${y}"/><circle class="pin" cx="${px}" cy="${py}" r="3.5"/>
+      <text x="${tx}" y="${y + 4}" text-anchor="${side === 'l' ? 'end' : 'start'}"><tspan class="t">${t}</tspan>${
+        lines.map((l, i) => `<tspan x="${tx}" dy="${i ? 15 : 17}">${l}</tspan>`).join('')}</text>`
+  }
+  return `<figure class="anatomy"><svg viewBox="0 0 560 222" role="img" aria-label="The ${DEVICES[k].name.toLowerCase()} drawing with its parts pointed out">
+    ${art(k, 192).replace('<svg ', '<svg x="184" y="20" ')}${parts.map(label).join('')}</svg>
+    <figcaption>${DEVICES[k].name}. ${caption}</figcaption></figure>`
+}
 // Device artwork for the device card: each device on and off, its sizes, and the pictograms of its entities
 function renderDevices() {
   const q = S.q.trim().toLowerCase()
@@ -1039,11 +1327,11 @@ function renderDevices() {
   $('main').innerHTML = intro(`<span class="poc">Proof of concept</span>Devices are drawn as the thing you own`,
       `A pictogram stands for an idea: a feature, a reading, a state. A device is a physical object you bought and put somewhere, so its card shows what it looks like. You spot your fan, your lock or your TV before you read a word. These drawings test the idea on ${Object.keys(DEVICES).length} common devices; they are not part of the icon set yet.`,
       `${list.length} devices. The chips under each one are the pictograms of its entities, the primary one first; pick one to open it.`, [
-      [art('plug', 48), 'Two tints of one colour', 'A line in the state colour and a light tint for the body. The colour comes from the primary entity: amber for lights and power, blue for media, orange for heating.'],
-      [ex('fan'), 'One trait carries the state', 'The part that says what the device does is solid colour: the fan’s blades, the thermostat’s dial, the lock’s thumb turn. When the device turns off it empties.'],
+      [art('plug', 48), 'Coloured by the main entity', 'Not a colour per device: there are too many. The drawing takes its primary entity’s colour, so every light is amber, every media player blue, every vacuum teal. Off is a light grey.'],
+      [ex('fan'), 'One trait carries the state', 'The part that says what the device does is solid: the fan’s blades, the thermostat’s dial, the lock’s thumb turn. When the device turns off it empties.'],
       [ex('lock'), 'It matches the pictogram', 'The trait shows the same thing as the primary entity’s pictogram, and that entity is solid in lists too, so drawing and list point at the same part.'],
-      [art('tv', 32) + art('tv', 48), 'Readable small, richer large', 'Drawn on a 48 grid for the device card. Fine detail lines appear only from 72 px, in a device page header.']]) + `
-    <div class="arts">${list.map(([k, d]) => `<article class="artcard" style="--state:${d.state}">
+      [art('tv', 32) + art('tv', 48), 'Readable small, richer large', 'Drawn on a 48 grid for the device card. Fine detail lines appear only from 72 px, in a device page header.']], `<div class="anatomies">${anatomy('plug')}${anatomy('vacuum')}</div>`) + `
+    <div class="arts">${list.map(([k, d]) => `<article class="artcard" style="--state:${tone(k)}">
       <div class="arts-big">${art(k, 96)}${art(k, 96, {off: true})}</div>
       <div class="arts-real" title="32 and 48 px, off, unavailable">${[32, 48].map(z => art(k, z)).join('')}${art(k, 48, {off: true})}${art(k, 48, {off: true, unavail: true})}</div>
       <h3>${d.name}</h3><dl><dt>Main trait</dt><dd>${d.trait}</dd><dt>Used when</dt><dd>${d.rule}</dd></dl>
@@ -1189,9 +1477,23 @@ function download(n, v) {
 }
 document.addEventListener('click', e => {
   const inert = e.target.closest('.dash :is(.acard,.dcard,.sumi,.navi,.me,.out,time)')
-  if (inert && !inert.matches('[data-room],[data-power]')) notDesigned()
-  let t = e.target.closest('button,[data-n],[data-power]')
+  if (inert && !inert.matches('[data-room],[data-power],[data-card]')) notDesigned()
+  if (e.target.matches('.mi')) return closeMI()  // a click on the scrim, outside the sheet
+  let t = e.target.closest('button,[data-n],[data-power],[data-card]')
   if (!t) return
+  if (t.closest('.mi')) {
+    if ('miclose' in t.dataset) return closeMI()
+    if ('nd' in t.dataset) return notDesigned()
+    const sel = ['ent', 'tab', 'target', 'sub', 'power'].filter(k => k in t.dataset).map(k => `[data-${k}="${t.dataset[k]}"]`)[0]
+    if (t.dataset.ent) { MI.ent = +t.dataset.ent; miSwap() }
+    else if (t.dataset.tab) { MI.tab = t.dataset.tab; miSwap() }
+    else if (t.dataset.target) { MI.target = Math.min(30, Math.max(10, MI.target + +t.dataset.target)); miSwap() }
+    else if (t.dataset.sub) { MI.sub[t.dataset.sub] = t.getAttribute('aria-checked') !== 'true'; miSwap() }
+    else if (t.dataset.power) { FLIPPED.has(t.dataset.power) ? FLIPPED.delete(t.dataset.power) : FLIPPED.add(t.dataset.power); render() }  // the card behind changes too
+    else return
+    return miFocus(sel)
+  }
+  if (t.dataset.card) return openMI(t.dataset.card)
   const seg = t.closest('.seg[data-key]')
   if (seg) {
     S[seg.dataset.key] = t.dataset.v
@@ -1226,7 +1528,7 @@ document.addEventListener('click', e => {
   const again = t.dataset.n && t.closest('.dash') && !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) && t.dataset.n === S.sel && t.getAttribute('aria-current') === 'true'
   if (t.dataset.n && t.closest('.dash')) DESEL = again
   if (again && !t.matches('.sc')) return document.querySelectorAll('.dash [aria-current=true]').forEach(c => c.setAttribute('aria-current', false))
-  if (t.matches('.sc') && t.closest('[data-power]')) { touched = true; S.sel = t.dataset.n; MULTI.clear(); t = t.closest('[data-power]') }  // the control switches its card too
+  if (t.matches('.sc') && t.dataset.power) { touched = true; S.sel = t.dataset.n; MULTI.clear() }  // the control also picks its pictogram
   if (t.dataset.power) { FLIPPED.has(t.dataset.power) ? FLIPPED.delete(t.dataset.power) : FLIPPED.add(t.dataset.power); return render() }
   if (t.dataset.n) return e.metaKey || e.ctrlKey || e.altKey ? toggleMulti(t.dataset.n) : e.shiftKey ? rangeMulti(t.dataset.n) : select(t.dataset.n, true)
 })
@@ -1239,11 +1541,24 @@ document.addEventListener('change', e => {
 })
 $('q').value = S.q
 $('q').addEventListener('input', e => { S.q = e.target.value; render() })
-document.addEventListener('input', e => { if (e.target.id === 'draft') DRAFT[draftKey()] = e.target.value })
+document.addEventListener('input', e => {
+  if (e.target.id === 'draft') DRAFT[draftKey()] = e.target.value
+  if (e.target.dataset.lv) {  // a level in the dialog follows the finger without a redraw of the dialog
+    const val = +e.target.value, box = 'own' in e.target.dataset ? e.target : e.target.closest('[data-lvbox]') || e.target
+    MI.lv[e.target.dataset.lv] = val
+    box.style.setProperty('--v', val + '%')
+    box.style.setProperty('--p', val / 100)
+    const big = e.target.closest('.mi-body').querySelector('.mi-state .mi-big')
+    if (big && e.target.matches('.pill:not(.bar)')) big.innerHTML = `<b>${val}</b> %`
+    if (e.target.dataset.redraw) box.querySelector('svg.art').outerHTML = art(e.target.dataset.redraw, 240, {pos: val})
+  }
+})
 document.addEventListener('keydown', e => {
+  if (MI && e.key === 'Escape') return closeMI()
+  if (MI) return  // while the dialog is open its keys are its own: a level's arrows must not step the inspector
   if (e.target.id === 'draft' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) return postComment(targets(), draftKey())
   if (e.target.matches('input[type=search],textarea,select')) { if (e.key === 'Escape') e.target.blur(); return }
-  if (e.target.dataset.power && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return e.target.click() }
+  if (e.target.dataset.card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return e.target.click() }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); return pick(shown()) }
   if (e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === 'Escape' && MULTI.size) return pick([])

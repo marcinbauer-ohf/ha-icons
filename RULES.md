@@ -4,7 +4,7 @@ The set has three kinds of drawing, and each has its own rules:
 
 - **Pictograms**: one idea in one colour, readable at 24 px. They stand for an entity, a feature, a reading or a state. Most of the set is pictograms.
 - **Motion**: a few pictograms move while what they stand for is active. Motion adds to a pictogram and never replaces it.
-- **Device artwork**: a drawing of a physical device in two tints of its state colour, for the device card and device page.
+- **Device artwork**: a drawing of a physical device in two tints of its main entity's colour, for the device card and device page.
 
 Each rule says how it is enforced: **lint** means `build.py` fails the icon, **build** means `build.py` or the shared stylesheet applies it automatically, **by eye** means nothing checks it and it is judged in the preview.
 
@@ -161,16 +161,19 @@ A device is a physical object someone bought and put somewhere, so it gets a dra
 ### Grid and sizes
 
 - Drawn on a 48 x 48 grid, `viewBox="0 0 48 48"`, shapes listed back to front. (build)
+- Devices share one optical size, the pictogram keylines doubled: circle 40, square 36 x 36, portrait 32 x 40, landscape 40 x 32. A small real device (a plug) is not drawn smaller than a big one (a vacuum). (by eye)
+- Parts that sit under the device, like the vacuum's side brush, are listed before the body so only what sticks out shows. (by eye)
 - Half units are allowed for small detail, so the drawings do not go through the pictogram lint. (by eye)
 - 48 px is the smallest useful size: at 32 px the trait of a small device is only a few pixels. The dashboard's device card shows the artwork at 48 px. (by eye)
 - Fine detail (grilles, keypads, threads) is marked `detail` and appears only from 72 px, as in a device page header. (build)
 
 ### Colour
 
-- Two tones of one colour: the outline in the state colour, the body filled with a 22 % tint of it on the panel colour. (build)
+- No colour per device: there are too many device types for that to carry information. A device takes the colour of its primary entity's domain (`domain` in `devices.js`, with the device class where it changes the colour), so every light is amber and every media player blue. (build)
+- On: the outline and the trait in that colour, the body filled with a 22 % tint of it on the panel colour. (build)
+- Domains without a colour in Home Assistant yet have placeholders in `DOMAIN`. (by eye)
 - The outline is 2 px at every size. (build)
 - The drawing always sits on a panel background (`--panel`); marks on the trait are drawn in that colour. (build)
-- The state colour follows the primary entity's domain, so the TV shares the speaker's blue, the purifier the fan's cyan and the energy meter the plug's amber. Colours for domains without one yet are placeholders. (by eye)
 
 ### Main trait
 
@@ -181,7 +184,7 @@ A device is a physical object someone bought and put somewhere, so it gets a dra
 
 ### States
 
-- Off: the outline and tint turn neutral grey and the trait empties, so off differs in shape as well as colour. (build)
+- Off: the outline and tint turn a light grey, 40 % of the text colour, and the trait empties, so off differs in shape as well as tone. (build)
 - Unavailable: the off drawing at 40 % opacity. (build)
 - A device that cannot be off, like the energy meter or the hub, has only on and unavailable. It is marked `noOff`. (build)
 - For an alarm, on is the alarm state: the smoke alarm is on when it detects smoke, and clear is the off drawing. (by eye)
