@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape" data-uses="video:base image:cutout">
+<rect x="3" y="7" width="10" height="10" rx="2"/>
+<polyline points="6,14 8,12 10,14"/>
+<polygon points="17,11 20,8 20,16 17,13" fill="currentColor"/>
+</svg>

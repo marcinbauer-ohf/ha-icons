@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait">
-  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M9 6L10 10M15 6L14 10" fill="none" stroke="#000" stroke-width="2"/></mask>
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M9 2L10 10M15 2L14 10" fill="none" stroke="#000" stroke-width="2"/></mask>
   <g mask="url(#c)">
     <polygon points="6,4 18,4 14,15 10,15" stroke="currentColor" stroke-width="2"/>
-    <circle cx="12" cy="18" r="3"/>
   </g>
+  <circle cx="12" cy="18" r="3"/>
 </svg>

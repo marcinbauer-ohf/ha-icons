@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="white-balance-sunny:base solar-panel:badge">
-<circle cx="9" cy="9" r="3"/>
-<path d="M9 3V4M3 9H4M5 5L4 4M13 5L14 4M5 13L4 14M15 9H16M9 14V15" fill="none" stroke="currentColor" stroke-width="2"/>
-<mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M17 11V23M11 17H23" fill="none" stroke="#000" stroke-width="2"/></mask>
+<circle cx="12" cy="5" r="3"/>
+<path d="M5 5H6M18 5H19M7 8L6 9M17 8L18 9" fill="none" stroke="currentColor" stroke-width="2"/>
+<mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M8 12V22M16 12V22M2 17H22" fill="none" stroke="#000" stroke-width="2"/></mask>
 <g mask="url(#c)">
-<rect x="12" y="12" width="10" height="10" rx="2"/>
+<rect x="2" y="13" width="20" height="8" rx="1"/>
 </g>
 </svg>

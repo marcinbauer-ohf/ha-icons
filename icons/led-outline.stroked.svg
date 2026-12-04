@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-uses="led-on:base">
+  <path d="M8 15V8A4 4 0 0 1 16 8V15"/>
+  <path d="M6 15H18"/>
+  <path d="M10 15V21M14 15V19"/>
+</svg>

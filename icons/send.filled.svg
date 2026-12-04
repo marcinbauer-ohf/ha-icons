@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape">
-<mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M2 12H12" fill="none" stroke="#000" stroke-width="2"/></mask>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M5 12H12" fill="none" stroke="#000" stroke-width="2"/></mask>
   <g mask="url(#c)">
-    <polygon points="4,5 20,12 4,19" stroke="currentColor" stroke-width="2"/>
+    <polygon points="4,4 20,12 4,20 7,12" stroke="currentColor" stroke-width="2"/>
   </g>
 </svg>

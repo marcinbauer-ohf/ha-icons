@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square">
-  <path d="M5 20L7 6A3 3 0 0 1 13 6L11 9V14A4 4 0 0 1 19 14L21 16V20Z" stroke="currentColor" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M12 11L11 13A5 5 0 0 0 10 16" fill="none" stroke="#000" stroke-width="2"/></mask>
+  <g mask="url(#c)">
+    <path d="M5 21L6 6A3 3 0 0 1 9 3H11A3 3 0 0 1 14 6A2 2 0 0 1 12 8H10L11 13A5 5 0 1 1 15 21Z" stroke="currentColor" stroke-width="2"/>
+  </g>
 </svg>

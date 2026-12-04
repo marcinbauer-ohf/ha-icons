@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="circle">
-  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M2 6H10L12 8V10L10 12H1M23 13H16L13 16V23" fill="none" stroke="#000" stroke-width="2"/></mask>
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M9 0V5A2 2 0 0 0 11 7H12A2 2 0 0 1 14 9A2 2 0 0 0 16 11H24V0Z" fill="#000"/><path d="M24 15H17A2 2 0 0 0 15 17V24H24Z" fill="#000"/><path d="M0 12H6A2 2 0 0 1 8 14V24H0Z" fill="#000"/></mask>
   <g mask="url(#c)">
     <circle cx="12" cy="12" r="10"/>
   </g>
+  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
 </svg>

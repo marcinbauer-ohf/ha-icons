@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="home:base battery:badge">
-  <mask id="c"><rect width="24" height="24" fill="#fff"/><rect x="13" y="12" width="10" height="12" rx="3" fill="#000" stroke="none"/></mask>
-  <g mask="url(#c)">
-    <polygon points="10,4 17,10 17,18 3,18 3,10" data-r="2"/>
-  </g>
-  <rect x="15" y="15" width="6" height="7" rx="1" fill="currentColor" stroke="none"/><rect x="17" y="14" width="2" height="2" fill="currentColor" stroke="none"/>
+  <polygon points="8,7 13,11 13,19 3,19 3,11"/>
+  <path d="M8 19V15"/>
+  <rect x="17" y="9" width="4" height="11" rx="1"/>
+  <path d="M18 6H20"/>
 </svg>

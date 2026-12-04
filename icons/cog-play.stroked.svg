@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="cog:base play:badge">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-overflow="cog sits 1 px up-left so the badge cut clears its ring" data-uses="cog:base play:badge">
 <mask id="c"><rect width="24" height="24" fill="#fff"/><polygon points="16,15 16,21 21,18" fill="#000" stroke="#000" stroke-width="6"/></mask>
 <g mask="url(#c)">
-<circle cx="9" cy="9" r="4"/>
-<path d="M9 3V5M9 13V15M3 9H5M13 9H15M5 5L6 6M13 5L12 6M5 13L6 12"/>
-<circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/>
+<circle cx="8" cy="8" r="4"/>
+<path d="M8 2V4M8 12V14M2 8H4M12 8H14M4 4L5 5M12 4L11 5M4 12L5 11"/>
+<circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/>
 </g>
 <polygon points="16,15 16,21 21,18" fill="currentColor" stroke="currentColor" stroke-width="2"/>
 </svg>

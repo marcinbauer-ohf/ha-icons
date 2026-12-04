@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="router-wireless:base cog:badge">
-<rect x="3" y="10" width="8" height="6" rx="2"/>
-<path d="M6 13H8"/>
-<path d="M9 10V8M6 5A5 5 0 0 1 12 5"/>
+<rect x="3" y="10" width="10" height="6" rx="2"/>
+<circle cx="6" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="13" r="1" fill="currentColor" stroke="none"/>
+<path d="M11 10V8M8 5A5 5 0 0 1 14 5"/>
 <mask id="h"><rect width="24" height="24" fill="#fff"/><circle cx="18" cy="18" r="1" fill="#000" stroke="none"/></mask><g mask="url(#h)"><circle cx="18" cy="18" r="3" fill="currentColor" stroke="none"/><path d="M18 15V21M15 18H21M16 16L20 20M20 16L16 20" fill="none" stroke="currentColor" stroke-width="2"/></g>
 </svg>

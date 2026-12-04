@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="lightbulb:base question:badge">
-  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M16 15A2 2 0 0 1 20 15V16L18 18V21" fill="none" stroke="#000" stroke-width="6"/></mask>
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M16 15A2 2 0 0 1 20 15V16L18 18V21" fill="none" stroke="#000" stroke-width="6"/><path d="M11 5L12 6" fill="none" stroke="#000" stroke-width="2"/></mask>
   <g mask="url(#c)"><circle cx="9" cy="8" r="6"/><rect x="6" y="15" width="6" height="2" rx="1"/><rect x="7" y="18" width="4" height="2" rx="1"/></g>
   <path d="M16 15A2 2 0 0 1 20 15V16L18 18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="21" r="1" fill="currentColor" stroke="none"/>
 </svg>

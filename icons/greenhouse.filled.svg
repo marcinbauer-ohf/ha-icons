@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square">
-  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M2 11H22M12 12V22" fill="none" stroke="#000" stroke-width="2"/></mask>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="home:base">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M12 2V22M2 13H22" fill="none" stroke="#000" stroke-width="2"/></mask>
   <g mask="url(#c)">
     <polygon points="12,5 19,11 19,19 5,19 5,11" stroke="currentColor" stroke-width="4"/>
   </g>

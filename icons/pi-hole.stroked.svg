@@ -1,3 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait">
-  <path d="M12 7L9 4M12 7L15 4"/><polygon points="12,11 17,16 12,21 7,16" data-r="2"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/>
+  <path d="M12 9A4 4 0 0 1 8 5A4 4 0 0 1 12 9ZM12 9A3 3 0 0 1 15 6A3 3 0 0 1 12 9Z" fill="currentColor" stroke="currentColor" stroke-width="2"/><path d="M12 9V10"/><polygon points="12,10 17,15 12,20 7,15" data-r="2"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/>
 </svg>

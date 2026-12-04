@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><circle cx="10" cy="13" r="3" fill="#000"/></mask>
+  <g mask="url(#c)">
+    <circle cx="10" cy="13" r="7"/>
+    <rect x="10" y="6" width="10" height="6"/>
+    <rect x="19" y="4" width="2" height="10" rx="1"/>
+  </g>
+  <circle cx="10" cy="13" r="1"/>
+</svg>

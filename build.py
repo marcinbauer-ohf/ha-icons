@@ -319,6 +319,8 @@ def lint_source(root, variant):
         if t not in SHAPES | {"svg", "g", "mask"}:
             errs.append(f"<{t}> not allowed")
         in_mask = in_mask or t == "mask"
+        if t == "mask" and any("#fff" in (c.get("fill"), c.get("stroke")) for c in list(el)[1:]):
+            errs.append("white painted back into a mask is ignored by the build; draw that part as a shape after the masked group")
         for k, v in el.attrib.items():
             if k not in ATTRS:
                 errs.append(f"attribute {k} not allowed")

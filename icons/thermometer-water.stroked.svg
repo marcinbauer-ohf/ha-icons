@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-uses="thermometer:base water:badge">
+  <path d="M6 12V6A3 3 0 0 1 12 6V12A5 5 0 1 1 6 12Z"/><path d="M9 10V16"/><path d="M19 14L21 18A2 2 0 1 1 17 18Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+</svg>

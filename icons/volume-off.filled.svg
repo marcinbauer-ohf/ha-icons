@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape" data-uses="volume-high:base off:badge">
+  <mask id="mod-off"><rect width="24" height="24" fill="#fff"/><path d="M5 3L21 19" fill="none" stroke="#000" stroke-width="4"/></mask>
+  <g mask="url(#mod-off)">
+    <polygon points="4,9 8,9 12,5 12,19 8,15 4,15" stroke="currentColor" stroke-width="2"/>
+    <path d="M15 9A5 5 0 0 1 15 15M19 6A10 10 0 0 1 19 18" fill="none" stroke="currentColor" stroke-width="2"/>
+  </g>
+  <path d="M4 4L20 20" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

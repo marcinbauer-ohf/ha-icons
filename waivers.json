@@ -25,5 +25,11 @@
   },
   "water-percent-alert": {
     "gap": "The stroked drop is too small for a % sign with 1 px gaps. Pending review."
+  },
+  "cube-off": {
+    "gap": "The slash leaves a narrow pocket beside the cube's inner edges. Pending review."
+  },
+  "gift-off": {
+    "gap": "The slash leaves narrow pockets beside the ribbon and bow. Pending review."
   }
 }

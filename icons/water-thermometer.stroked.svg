@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="water:base thermometer:badge">
+  <path d="M9 4L13 12A5 5 0 1 1 5 12Z"/>
+  <rect x="19" y="4" width="2" height="14" rx="1" fill="currentColor" stroke="none"/><circle cx="20" cy="19" r="2" fill="currentColor" stroke="none"/>
+</svg>

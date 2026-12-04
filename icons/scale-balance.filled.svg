@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square">
-<path d="M12 3V20M8 20H16M4 6H20M3 14L6 6L9 14M15 14L18 6L21 14" fill="none" stroke="currentColor" stroke-width="2"/>
-  <path d="M3 14A3 3 0 0 0 9 14Z" stroke="currentColor" stroke-width="2"/>
-  <path d="M15 14A3 3 0 0 0 21 14Z" stroke="currentColor" stroke-width="2"/>
+<mask id="c"><rect width="24" height="24" fill="#fff"/><polygon points="6,9 4,13 8,13" fill="#000"/><polygon points="18,9 16,13 20,13" fill="#000"/></mask>
+  <path d="M12 3V20M8 20H16M4 6H20" fill="none" stroke="currentColor" stroke-width="2"/>
+  <g mask="url(#c)">
+    <path d="M6 6L3 14A3 3 0 0 0 9 14Z" stroke="currentColor" stroke-width="2"/>
+    <path d="M18 6L15 14A3 3 0 0 0 21 14Z" stroke="currentColor" stroke-width="2"/>
+  </g>
 </svg>

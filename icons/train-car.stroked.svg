@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="train:base">
+<mask id="c"><rect width="24" height="24" fill="#fff"/><polygon points="16,14 20,14 21,17 21,19 15,19 15,17" fill="#000" stroke="#000" stroke-width="6"/><path d="M16 20V21M20 20V21" fill="none" stroke="#000" stroke-width="6"/></mask>
+<g mask="url(#c)"><rect x="3" y="3" width="10" height="12" rx="2"/><path d="M3 9H13M5 15L4 18"/><circle cx="7" cy="12" r="1" fill="currentColor" stroke="none"/></g><mask id="h"><rect width="24" height="24" fill="#fff"/><path d="M17 16H19" fill="none" stroke="#000" stroke-width="2"/></mask><g mask="url(#h)"><polygon points="16,14 20,14 21,17 21,19 15,19 15,17" fill="currentColor" stroke="currentColor" stroke-width="2"/><path d="M16 20V21M20 20V21" fill="none" stroke="currentColor" stroke-width="2"/></g>
+</svg>

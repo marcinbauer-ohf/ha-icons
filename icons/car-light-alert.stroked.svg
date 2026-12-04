@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape" data-uses="car-light-high:base alert:badge" data-overflow="modifier badge">
+  <path d="M10 3H12A6 6 0 0 1 12 15H10Z"/>
+  <path d="M3 3H6M3 7H6M3 11H6M3 15H6"/>
+  <path d="M19 16V19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="22" r="1" fill="currentColor" stroke="none"/>
+</svg>

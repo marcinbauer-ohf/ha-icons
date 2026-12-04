@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait" data-uses="thermometer:base bluetooth:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M8 6V12" fill="none" stroke="#000" stroke-width="2"/></mask><g mask="url(#c)"><rect x="4" y="2" width="8" height="14" rx="4"/><circle cx="8" cy="16" r="6"/></g><path d="M15 6L21 12L18 15V3L21 6L15 12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 3L21 6L18 9L21 12L18 15Z" fill="currentColor" stroke="none"/>
+</svg>

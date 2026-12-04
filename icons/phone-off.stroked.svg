@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="phone:base off:badge">
+  <mask id="c"><rect width="24" height="24" fill="#fff"/><path d="M5 3L21 19" fill="none" stroke="#000" stroke-width="4"/></mask><g mask="url(#c)"><path d="M21 3H14V7H16A9 9 0 0 1 7 16V14H3V21H7A14 14 0 0 0 21 7Z"/></g><path d="M4 4L20 20" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

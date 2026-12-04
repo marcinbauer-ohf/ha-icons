@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="horse:base human:badge">
-  <path d="M7 12H12L16 5L21 10L19 13L17 11V17H7Z"/>
-  <path d="M8 17V20M16 17V20M7 12L3 16"/>
-  <circle cx="11" cy="4" r="2" fill="currentColor" stroke="none"/>
-  <path d="M11 9V11"/>
+  <path d="M5 14H13L16 8L17 12V17H5Z"/>
+  <path d="M16 8L21 12M6 17V20M16 17V20"/>
+  <circle cx="9" cy="4" r="2" fill="currentColor" stroke="none"/>
+  <path d="M9 8V13M9 9L11 10"/>
 </svg>

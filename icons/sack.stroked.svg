@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="portrait">
-<rect x="6" y="10" width="12" height="10" rx="4"/>
-  <path d="M9 4L11 7H13L15 4"/>
+  <path d="M10 8L6 15V18A2 2 0 0 0 8 20H16A2 2 0 0 0 18 18V15L14 8Z"/>
+  <polygon points="9,4 12,5 15,4 14,7 10,7" fill="currentColor"/>
 </svg>

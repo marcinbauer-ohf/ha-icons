@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" data-keyline="circle">
   <circle cx="12" cy="12" r="9"/>
   <path d="M9 9V10M15 9V10"/>
-  <path d="M9 14H15M10 16H14"/>
+  <polygon points="9,14 15,14 14,16 12,17 10,16" fill="currentColor"/>
 </svg>

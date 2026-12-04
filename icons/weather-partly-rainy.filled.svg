@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="square" data-uses="weather-partly-cloudy:base weather-rainy:base">
+  <mask id="s"><rect width="24" height="24" fill="#fff"/><circle cx="14" cy="11" r="5" fill="#000" stroke="#000" stroke-width="4"/><circle cx="9" cy="15" r="3" fill="#000" stroke="#000" stroke-width="4"/><circle cx="19" cy="15" r="3" fill="#000" stroke="#000" stroke-width="4"/><rect x="9" y="15" width="10" height="3" fill="#000" stroke="#000" stroke-width="4"/></mask>
+  <g mask="url(#s)"><circle cx="8" cy="8" r="2"/><path d="M8 3V4M3 8H4M4 4L5 5" fill="none" stroke="currentColor" stroke-width="2"/></g>
+  <circle cx="14" cy="11" r="5"/><circle cx="9" cy="15" r="3"/><circle cx="19" cy="15" r="3"/><rect x="9" y="15" width="10" height="3"/>
+  <path d="M10 20V21M14 20V21M18 20V21" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

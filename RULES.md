@@ -27,6 +27,7 @@ The rules this icon set follows today. Each rule says how it is enforced: **lint
 - Paths use only `M L H V A Z`, absolute. No Bezier commands. (lint)
 - `stroke-linejoin` and `stroke-linecap` are `round` on the root. (lint)
 - Colour is `currentColor`. Inside a `mask`, `#fff` and `#000` are allowed and nothing else. No gradients, opacity, filters or transforms. (lint)
+- A mask holds one white 24 x 24 rect and then only black shapes. White painted back over a cut is ignored by the build; draw the island as a normal shape after the masked group (the hub in `pump`). (lint)
 
 ## Corners
 
@@ -36,18 +37,23 @@ The rules this icon set follows today. Each rule says how it is enforced: **lint
 - A filled shape that is not a rectangle is drawn inset by the radius with a same-colour stroke of twice the radius. (build)
 - A stroked polygon gets rounded centreline corners from `data-r`. Plain joins only round the outside by 1 px. (build)
 - The radius is a build setting, 4 px by default: `uv run build.py --radius N` re-renders the whole set. Rectangles and filled shapes scale with it. A pointed or thin filled shape that would lose more than a tenth of its area keeps the 2 px radius it was drawn with, and 2 px lines cannot get rounder than fully round. (build)
+- A body under about 10 px on a side uses `rx="1"`: with `rx="2"` it ships as a pill or a circle (small screens, tiles, columns, a box that a ribbon cut splits). A box that must stay a box is clearly oblong, by 3 px or more. (by eye)
+- A solid triangle is at least 6 x 3 px in the authoring file and sawtooth detail at least 5 px deep, or the shipped radius turns them into dots and scallops. (by eye)
 
 ## Filled variant
 
 - Built from solid masses. Detail is cut out as negative space, not drawn as extra lines. (by eye)
 - A cut-out is never smaller than 2 x 2 px. (lint)
 - Avoid large blobs and avoid slivers thinner than 2 px. (by eye)
+- Two cut-outs that should read as two things keep a 2 px wall between them. Two small round cut-outs side by side read as eyes: make paired windows 5 x 5 px or larger, or one wide band. (by eye)
 - A large, plain, rounded mass may carry one glint: a short 2 px dash cut out near its edge, about 3 px long and angled to follow the curve (the bulb, the water drop, the shield). It goes bottom left by default (the water drop, the shield). It goes top right only when bottom left would run into the off slash (the bulb). It never goes bottom right, where a badge would cut it away, and it is left out when it would crowd other detail, as in `shield-check`. The stroked variant draws the arc as a line only where it keeps a clear gap to the outline; the stroked water drop is too small for one. (by eye)
 
 ## Stroked variant
 
 - Same skeleton and proportions as the filled variant, `fill="none"` on the root, 2 px strokes. (lint for the attributes, by eye for the proportions)
 - An icon that is just strokes (close, plus, check, chevrons, arrows, reload, chart-line, wifi, snowflake, sleep) is the same drawing in both variants: 2 px lines, with nothing to fill. It has one authoring file, `icons/<name>.stroked.svg`, and the build uses it for the filled set too. (build)
+- A part that is a cut-out in the filled variant is an outlined compartment or a line in the stroked variant, and it means the same thing in both (the cut in a thermometer is the mercury in both). A closed stroked shape keeps an interior of 2 px or more in both directions; if it cannot, enlarge the part in both variants or draw it solid. (by eye)
+- When a filled drawing built from masses and its stroked drawing built from lines disagree, ship the line drawing as a strokes-only icon. (by eye)
 
 ## Spacing
 
@@ -62,6 +68,8 @@ The rules this icon set follows today. Each rule says how it is enforced: **lint
 - Optical, not geometric, centring for asymmetric shapes. (by eye)
 - Face forward and flat; no perspective. (by eye)
 - Two icons never differ by a 1 px detail only. (by eye)
+- Before drawing a name, look at the same concept already in the set (`export` and `logout`, `feather` and `leaf`, `beer` and `cup`), and check a level, phase or signal series side by side. Two names must not ship the same drawing. (by eye)
+- Check for accidental faces and symbols: a ring over an arc or two dots in a rounded body is a face, a centred diagonal through a circle is "prohibited", a disc with a hole and a thin arm is a turntable, a symmetric arch on a box is a padlock. Add a mount, move the part off-centre, or keep one asymmetric feature of the real object. (by eye)
 - Judge at 24 px, light and dark, next to neighbours. (by eye)
 
 ## Modifiers (plus, minus, check, alert, lock, off)
@@ -79,11 +87,13 @@ The rules this icon set follows today. Each rule says how it is enforced: **lint
 - A suffix is only a modifier when it means one. `toggle-switch-off` is a state, so it is drawn by hand. (by eye)
 - The badge keeps its corner. When it would cover the part that identifies the icon (the handle of the magnifier in `magnify-plus`), that part is moved or mirrored in a hand-drawn version so both stay visible. (by eye)
 - When a line of the icon runs parallel to the off slash and would vanish into it (the arrowhead in `download-off`), the icon is redrawn by hand with that part clear of the slash. (by eye)
+- The same goes for an arrowhead in the bottom right quadrant, a main stroke that runs top left to bottom right (the phone handset), and short parallel lines right of a body (airflow): the derived `-off` loses them, so it is drawn by hand. (by eye)
 - When the build cannot make a derived icon work, draw it by hand: add `icons/<name>.filled.svg` and `icons/<name>.stroked.svg`. A hand-drawn file always wins. (build)
 
 ## Reuse
 
 - An icon that reuses another icon records it. Derived icons record their base and modifier automatically; hand-drawn ones list them in `data-uses="name:role"`, with roles `base`, `badge` or `cutout`. The relationships are written to `dist/relations.json`. (build)
+- A second element that is not a modifier (clock, cog, search, remove, ...) uses the one shared glyph, size and cut for that element across the set, and a badged icon copies the shrunk base its siblings already use (`car-clock`, `car-cog`). A glyph shown on a screen (`monitor-*`, `television-*`) sits centred in the screen as a cut-out instead. (by eye)
 
 ## Motion (experiment)
 
@@ -100,7 +110,7 @@ The rules this icon set follows today. Each rule says how it is enforced: **lint
 
 - A rule can be knowingly switched off for one icon after it has been reviewed. The waiver goes in `waivers.json` as icon, rule and reason. A waived rule no longer fails the build; it shows on the icon as a note, in the preview's Issues view under "Waived", and as the filter "A rule is waived for this icon". (build)
 - Rules that can be waived: `gap` (a gap or cut-out under 1 px), `small` (a cut-out or fragment under 2 x 2 px), `bounds` (paint outside the live area), `nick` (a badge cut that only nicks the base), `filled-cutout` (a cut-out lost to a badge).
-- Current waivers: `flash-off`, `star-off`, `lightbulb-off` and `lock-off` for `gap`, where the off slash leaves a narrow pocket; `map-marker-minus` for `nick`. Pending review: `robot-off` and `account-voice-off` for `gap` (off slash), `water-percent` and `water-percent-alert` for `gap` (the stroked % sign).
+- Current waivers: `flash-off`, `star-off`, `lightbulb-off` and `lock-off` for `gap`, where the off slash leaves a narrow pocket; `map-marker-minus` for `nick`. Pending review: `robot-off`, `account-voice-off`, `cube-off` and `gift-off` for `gap` (off slash), `water-percent` and `water-percent-alert` for `gap` (the stroked % sign).
 
 ## Pictogrammers metadata
 

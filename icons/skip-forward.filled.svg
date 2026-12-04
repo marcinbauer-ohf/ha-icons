@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" data-keyline="landscape">
 <path d="M21 7V17" fill="none" stroke="currentColor" stroke-width="2"/>
-<polygon points="13,8 13,16 16,12" stroke="currentColor" stroke-width="4"/>
-<polygon points="4,8 4,16 7,12" stroke="currentColor" stroke-width="4"/>
+<polygon points="12,7 12,17 17,12" stroke="currentColor" stroke-width="2"/>
+<polygon points="3,7 3,17 8,12" stroke="currentColor" stroke-width="2"/>
 </svg>
