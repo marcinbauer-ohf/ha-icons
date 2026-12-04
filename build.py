@@ -599,6 +599,17 @@ def markdown(text):
     return "".join(out) + ("</ul>" if in_list else "")
 
 
+def material(name, aliases=()):
+    """Google's Material Symbols Rounded counterpart of an MDI name, for the preview's comparison:
+    <symbol>s for its outline (stroked) and fill (filled) styles, matched on the name or a Pictogrammers alias."""
+    for n in (name, *aliases):
+        f = ROOT / "vendor" / "material-symbols" / "rounded" / f"{n.replace('-', '_')}.svg"
+        if f.exists():
+            d = {v: re.search(r' d="([^"]*)"', p.read_text())[1] for v, p in (("stroked", f), ("filled", f.with_name(f.stem + "-fill.svg")))}
+            return n.replace("-", "_"), "".join(f'<symbol id="{name}-ms-{v}" viewBox="0 -960 960 960"><path d="{p}"/></symbol>' for v, p in d.items())
+    return "", ""
+
+
 def main():
     global K
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -681,6 +692,8 @@ def main():
         # each path is written once as a <symbol>; the sheet's script reuses it at every size
         defs.append("".join(f'<symbol id="{name}-{k}" viewBox="0 0 24 24"><path d="{d}"/></symbol>'
                             for k, d in (("filled", cells[0]), ("stroked", cells[1]), ("mdi", mdi)) if d))
+        ms, sym = material(name, upstream.get(name, {}).get("aliases", ()))
+        defs.append(sym)
         if up := upstream.get(name):
             metadata[name] = {"categories": up["tags"], "aliases": up["aliases"], "author": up["author"],
                               "version": up["version"], "codepoint": up["codepoint"], "deprecated": up["deprecated"]}
@@ -690,7 +703,7 @@ def main():
                 ha[k] = sorted(set(ha.get(k, [])) | set(v)) if isinstance(v, list) else max(ha.get(k, 0), v)
         if ha:
             metadata.setdefault(name, {})["home_assistant"] = ha
-        meta.append({"n": name, "h": ha, "g": metadata.get(name) if name in upstream else None, "d": name in drawn, "b": name.rpartition("-")[0], "m": bool(mdi), "e": any(n.startswith("ERROR") for n in notes),
+        meta.append({"n": name, "h": ha, "g": metadata.get(name) if name in upstream else None, "d": name in drawn, "b": name.rpartition("-")[0], "m": bool(mdi), "ms": ms, "e": any(n.startswith("ERROR") for n in notes),
                      "k": ET.fromstring(source(name, "filled")).get("data-keyline", "?"), "u": uses(name, drawn), "p": name in proposed,
                      "r": [r for r in RULE_LABELS if r in rules],
                      "s": [len(cells[0]), len(cells[1]), len(mdi)], "t": notes})
@@ -724,7 +737,9 @@ def main():
         mdi = re.search(r' d="([^"]*)"', mdi_file.read_text()).group(1) if mdi_file.exists() else ""
         if mdi:  # the original, so the preview shows what is still to be drawn
             defs.append(f'<symbol id="{n}-mdi" viewBox="0 0 24 24"><path d="{mdi}"/></symbol>')
-        meta.append({"n": n, "x": True, "h": ha_tags.get(n, {}), "d": False, "b": "", "m": bool(mdi), "e": False, "k": "?",
+        ms, sym = material(n, up["aliases"])
+        defs.append(sym)
+        meta.append({"n": n, "x": True, "h": ha_tags.get(n, {}), "d": False, "b": "", "m": bool(mdi), "ms": ms, "e": False, "k": "?",
                      "u": [], "p": False, "r": [], "s": [0, 0, len(mdi)], "t": [],
                      "g": {"categories": up["tags"], "aliases": up["aliases"], "author": up["author"],
                            "version": up["version"], "codepoint": up["codepoint"], "deprecated": up["deprecated"]}})

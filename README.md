@@ -32,10 +32,14 @@ Every push to `main` publishes the built icons next to the preview, at `https://
 - **Variant by state.** Filled when the entity is active (on, open, playing), stroked when inactive. Colour comes from the host's state colour via `currentColor`.
 - **Animated only while running.** Use `animated/<name>.<variant>.svg` only while the device is actually doing the thing (a fan that is on, a bell that is ringing), if the file exists; otherwise the static icon. Inline the SVG if it needs the text colour.
 
-The preview compares against MDI when the originals are present. Fetch them once:
+The preview compares against MDI and against Google's [Material Symbols](https://fonts.google.com/icons) Rounded (filled or outline, following the variant) when the originals are present. A Material Symbol is matched on the MDI name or one of its Pictogrammers aliases, so only part of the set has one. Fetch them once:
 
 ```bash
 mkdir -p vendor/mdi && npm pack @mdi/svg --pack-destination vendor && tar -xzf vendor/mdi-svg-*.tgz -C vendor/mdi --strip-components=1
+```
+
+```bash
+mkdir -p vendor/material-symbols && npm pack @material-symbols/svg-400 --pack-destination vendor && tar -xzf vendor/material-symbols-svg-400-*.tgz -C vendor/material-symbols --strip-components=1
 ```
 
 Icon names and concepts come from [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0). The drawings are new.

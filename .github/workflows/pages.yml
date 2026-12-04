@@ -22,6 +22,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Fetch MDI originals for the comparison
         run: mkdir -p vendor/mdi && npm pack @mdi/svg --pack-destination vendor && tar -xzf vendor/mdi-svg-*.tgz -C vendor/mdi --strip-components=1
+      - name: Fetch Material Symbols for the comparison
+        run: mkdir -p vendor/material-symbols && npm pack @material-symbols/svg-400 --pack-destination vendor && tar -xzf vendor/material-symbols-svg-400-*.tgz -C vendor/material-symbols --strip-components=1
       - name: Build
         # Lint errors exit non-zero but still write the sheet, which shows them; publish anyway.
         run: uv run build.py || true
