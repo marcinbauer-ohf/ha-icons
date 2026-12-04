@@ -13,7 +13,7 @@ Run: uv run build.py [--radius 4]
   dist/metadata.json                  Pictogrammers categories, aliases, author and version for each name
   dist/relations.json                 {name: {uses: [{icon, role}], used_in: [names]}}
   dist/outline-aliases.json           {mdi -outline name: base name whose stroked variant replaces it}
-  dist/sheet.html                     contact sheet for visual review
+  dist/index.html                     contact sheet for visual review
 """
 import argparse, json, math, pathlib, re, sys
 import xml.etree.ElementTree as ET
@@ -593,7 +593,8 @@ def markdown(text):
             out.append(("" if in_list else "<ul>") + f"<li>{line[2:]}</li>")
             in_list = True
         elif m := re.match(r"(#+) (.*)", line):
-            out.append(f"<h{len(m[1])}>{m[2]}</h{len(m[1])}>")
+            anchor = f' id="rules-{re.sub(r"[^a-z]+", "-", m[2].lower()).strip("-")}"' if len(m[1]) == 2 else ""  # the parts the Rules view shows as tabs
+            out.append(f"<h{len(m[1])}{anchor}>{m[2]}</h{len(m[1])}>")
         elif line.strip():
             out.append(f"<p>{line}</p>")
     return "".join(out) + ("</ul>" if in_list else "")
@@ -745,9 +746,11 @@ def main():
                            "version": up["version"], "codepoint": up["codepoint"], "deprecated": up["deprecated"]}})
     page = (ROOT / "sheet.template.html").read_text()
     for k, v in (("defs", "".join(defs)), ("data", json.dumps(meta)), ("anim", json.dumps(anim)), ("rulelabels", json.dumps(RULE_LABELS)), ("radius", f"{radius:g}"),
-                 ("rules", markdown((ROOT / "RULES.md").read_text()))):
+                 ("rules", markdown((ROOT / "RULES.md").read_text())), ("devices", (ROOT / "devices.js").read_text())):
         page = page.replace("{{" + k + "}}", v)
-    (dist / "sheet.html").write_text(page)
+    (dist / "index.html").write_text(page)
+    if (ROOT / "avatar.png").exists():  # the person shown in the dashboard mock
+        (dist / "avatar.png").write_bytes((ROOT / "avatar.png").read_bytes())
     print(f"{len(names)} icons built ({len(drawn)} drawn, {len(names) - len(drawn)} derived), "
           f"{len(aliases)} outline names aliased to a stroked base, {len(wanted)} in the Home Assistant list, "
           f"{len(todo)} Pictogrammers names not drawn yet (placeholders), {failed} variant(s) with errors")

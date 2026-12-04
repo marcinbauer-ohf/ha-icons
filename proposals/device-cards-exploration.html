@@ -5,24 +5,24 @@
 <title>Device artwork</title>
 <style>
 :root{
-  --bg:#f3f2ee;--panel:#faf9f6;--ink:#1a1a18;--muted:#63625d;--line:#e0ded6;
+  --bg:#f2f2f2;--panel:#f9f9f9;--ink:#1a1a1a;--muted:#626262;--line:#dedede;
   /* Device materials. Physical objects keep their colour in dark mode, only a little dimmer. */
-  --a-body:#f7f6f2;--a-body-2:#dedad1;--a-trim:#c2bdb2;--a-dark:#2b2d31;--a-key:#4a4d54;
-  --a-screen:#1c1e22;--a-metal:#b9b5ac;--a-fabric:#62666f;--a-glass:#eef2f4;
-  --tile-base:#ffffff;--flat-base:#faf9f6;
+  --a-body:#f6f6f6;--a-body-2:#dadada;--a-trim:#c2bdb2;--a-dark:#2b2d31;--a-key:#4a4d54;
+  --a-screen:#1c1e22;--a-metal:#b5b5b5;--a-fabric:#62666f;--a-glass:#eef2f4;
+  --tile-base:#ffffff;--flat-base:#f9f9f9;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#151514;--panel:#1d1d1b;--ink:#ecebe6;--muted:#a3a29c;--line:#33332f;
-  --a-body:#d9d7d0;--a-body-2:#b4b0a6;--a-trim:#99958b;--a-dark:#232428;--a-key:#44474e;
-  --a-screen:#141518;--a-metal:#a29e95;--a-fabric:#52565e;--a-glass:#c9ced2;
-  --tile-base:#2a2a28;--flat-base:#55544f;color-scheme:dark;
+  --bg:#151515;--panel:#1d1d1d;--ink:#ebebeb;--muted:#a2a2a2;--line:#333333;
+  --a-body:#d7d7d7;--a-body-2:#b0b0b0;--a-trim:#959595;--a-dark:#232428;--a-key:#44474e;
+  --a-screen:#141518;--a-metal:#9e9e9e;--a-fabric:#52565e;--a-glass:#c9ced2;
+  --tile-base:#2a2a2a;--flat-base:#545454;color-scheme:dark;
 }}
 :root[data-theme=dark]{
-  --bg:#151514;--panel:#1d1d1b;--ink:#ecebe6;--muted:#a3a29c;--line:#33332f;
-  --a-body:#d9d7d0;--a-body-2:#b4b0a6;--a-trim:#99958b;--a-dark:#232428;--a-key:#44474e;
-  --a-screen:#141518;--a-metal:#a29e95;--a-fabric:#52565e;--a-glass:#c9ced2;
-  --tile-base:#2a2a28;--flat-base:#55544f;color-scheme:dark;
+  --bg:#151515;--panel:#1d1d1d;--ink:#ebebeb;--muted:#a2a2a2;--line:#333333;
+  --a-body:#d7d7d7;--a-body-2:#b0b0b0;--a-trim:#959595;--a-dark:#232428;--a-key:#44474e;
+  --a-screen:#141518;--a-metal:#9e9e9e;--a-fabric:#52565e;--a-glass:#c9ced2;
+  --tile-base:#2a2a2a;--flat-base:#545454;color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
@@ -212,7 +212,7 @@ td:first-child{white-space:nowrap}
 <li><b>Pictograms</b> (the 24&nbsp;px set) stay for entities, features and states: temperature, CO₂, battery, locked.</li>
 <li><b>Device artwork</b> (48&nbsp;px and up) is for the device itself, on the device card, in device lists and in onboarding.</li>
 </ul>
-<p>It continues the <a href="device-artwork.html">cover artwork test</a>: the same 48 grid, two layers and light from the top, now for the main device types.</p>
+<p>The same 48 grid, two layers and light from the top, for the main device types.</p>
 
 <h2>One device, four levels of fidelity</h2>
 <p>An air quality monitor. Pick its state; the colour runs through every level, the way Home Assistant's state colour does today.</p>
@@ -443,7 +443,7 @@ const DEVICES = {
 // Demo devices: [main trait, primary entity pictogram, primary entity name]. The trait is the accent part of the artwork.
 const DEMO = { fan:['Blades','fan','Fan'], thermostat:['Dial','thermostat','Climate'], plug:['Socket','power-plug','Switch'],
   air:['Display','molecule-co2','CO₂'], blind:['Slats','blinds-horizontal','Cover'], lock:['Thumb turn','lock','Lock'] };
-const OFF = '#9a9994';
+const OFF = '#999999';
 
 const LABEL = { 'fan-speed-2':'Speed', 'arrow-oscillating':'Oscillation', 'molecule-co2':'Carbon dioxide', thermometer:'Temperature', 'water-percent':'Humidity', blur:'PM2.5', 'battery-80':'Battery', 'battery-60':'Battery',
   thermostat:'Climate', fire:'Heating', 'power-plug':'Switch', flash:'Power', 'lightning-bolt':'Energy', 'current-ac':'Current', lightbulb:'Light', 'brightness-6':'Brightness',

@@ -51,4 +51,4 @@ Rebuild and push.
 
 Anyone signed in can comment. Changing the status means changing labels, which needs **triage** access or higher on the repo. Without it, GitHub also opens new issues without their labels, so the issue won't show up in the preview. Give reviewers triage access under Settings → Collaborators.
 
-The worker only redirects to the pages listed in `PAGES` in `index.js`: the Pages site and `http://localhost:8765/sheet.html` for local testing (`cd dist && python3 -m http.server 8765`).
+The worker only redirects to the pages listed in `PAGES` in `index.js`: the Pages site and `http://localhost:8765/` for local testing (`cd dist && python3 -m http.server 8765`).

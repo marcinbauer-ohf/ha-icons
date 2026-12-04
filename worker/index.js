@@ -1,7 +1,7 @@
 // Sign-in for the preview. GitHub's token endpoint needs the app's client secret and has no CORS,
 // so this worker swaps the login code for a user token and hands it back to the page in the URL fragment.
 // Only these pages can receive a token; never redirect anywhere taken from the request.
-const PAGES = ['https://marcinbauer-ohf.github.io/ha-icons/', 'http://localhost:8765/sheet.html']
+const PAGES = ['https://marcinbauer-ohf.github.io/ha-icons/', 'http://localhost:8765/']
 
 export default {
   async fetch(req, env) {

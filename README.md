@@ -10,7 +10,7 @@ A redrawn icon set for Home Assistant: every Material Design Icons concept, rebu
 uv run build.py
 ```
 
-Output goes to `dist/`: `filled.json` and `stroked.json` (name to path), `relations.json`, `outline-aliases.json`, and `sheet.html`, the preview.
+Output goes to `dist/`: `filled.json` and `stroked.json` (name to path), `relations.json`, `outline-aliases.json`, and `index.html`, the preview.
 
 ## Use the icons in another project
 

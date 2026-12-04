@@ -6,13 +6,13 @@
 <style>
 /* Spacing scale: 4 8 12 16 24 32 48. Preview swatches keep fixed colours so icons are judged the same in either app theme. */
 :root{
-  --bg:#f3f2ee;--panel:#faf9f6;--surface:#fff;--ink:#1a1a18;--muted:#63625d;--line:#e0ded6;
+  --bg:#f2f2f2;--panel:#f9f9f9;--surface:#fff;--ink:#1a1a1a;--muted:#626262;--line:#dedede;
   --accent:#1f5fd6;--accent-soft:#1f5fd618;--danger:#b3261e;--ghost:#d81b8c;
   --sw-light:#fff;--sw-light-ink:#1c1c1c;--sw-dark:#101010;--sw-dark-ink:#ececec;
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#131312;--panel:#1a1a18;--surface:#222220;--ink:#eceae4;--muted:#a3a199;--line:#30302c;
+  --bg:#131313;--panel:#1a1a1a;--surface:#222222;--ink:#eaeaea;--muted:#a1a1a1;--line:#303030;
   --accent:#86b0ff;--accent-soft:#86b0ff22;--danger:#ff8f85;--ghost:#ff6ec7;
   color-scheme:dark;
 }
@@ -42,6 +42,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .seg.nav button[aria-pressed=true]{background:none;box-shadow:none;color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .seg.nav b{font-weight:500;font-size:11px;min-width:18px;padding:0 5px;border-radius:999px;background:var(--line);color:var(--muted);text-align:center}
 .seg.nav b:empty{display:none}
+/* content views first; the views that check the set sit apart, after a rule */
+.navsep{flex:none;width:1px;margin:10px 8px;background:var(--line)}
 .seg.nav #issuecount{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
 .bar h1{font-size:15px;font-weight:650;letter-spacing:-.01em}
 .bar .meta{color:var(--muted)}
@@ -56,9 +58,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 
 /* workbench */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:0}
-.main{overflow:auto;padding:16px 24px 48px}
+.main{overflow:auto;padding:16px 24px 96px}
 .filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:16px}
-.hint{white-space:nowrap}
 .chip{padding:4px 10px;border-radius:999px;color:var(--muted);white-space:nowrap}
 .chip:hover{color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -80,10 +81,11 @@ h1,h2,h3,p,dl,dd{margin:0}
 .switch[aria-checked=true] i::after{transform:translateX(12px)}
 kbd{font:inherit;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
 
-.letter{margin-bottom:20px}
-.letter h3{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 8px}
 .fams{display:flex;flex-wrap:wrap;gap:8px}
-.fam{display:flex;flex-wrap:wrap;gap:8px;border-radius:12px;max-width:100%;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+/* cells off screen skip layout and paint, for when the grid is drawn far down (a deep link, a long scroll) */
+.fam,.grid>.cell{content-visibility:auto;contain-intrinsic-size:auto var(--cell,92px) 108px}
+/* a family that wraps is as wide as the whole columns that fit, so its box ends at its last column, not at the window edge */
+.fam{display:flex;flex-wrap:wrap;gap:8px;border-radius:12px;max-width:calc(round(down,100% + 8px,var(--cell,92px) + 8px) - 8px);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
 .fam .cell{width:var(--cell,92px)}
 .fam .cell:hover{background:var(--surface)}
 /* one column pitch everywhere: --cell wide plus an 8px gap, inside a family, between families and in A to Z */
@@ -102,7 +104,6 @@ svg.todo{color:var(--muted);opacity:.5}
 #main .picked .nm{color:var(--ink)}
 .cell .flag{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%}
 .cell .flag.err{background:var(--danger)}
-.cell .flag.pin{left:6px;right:auto;background:var(--accent)}
 .cell .flag.st{right:16px;background:var(--st)}
 .review{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 16px;color:var(--muted)}
 .review .st{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
@@ -112,7 +113,15 @@ a.tool.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 a.tool.primary:hover{filter:brightness(1.1)}
 .review .tool{margin-left:auto}
 button.tool.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.review select{font:inherit;color:var(--ink);padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+/* the bar of actions for a multi-selection, over the grid */
+.selbar{position:fixed;left:calc(50% - 220px);bottom:20px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;
+  border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px #0000002e;
+  transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility .2s}
+.selbar.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.selbar>b{font-weight:600;margin-right:8px;white-space:nowrap}
+.selbar>span{color:var(--muted);white-space:nowrap}
+.selbar .err{max-width:32ch}
+.review select,.selbar select{font:inherit;color:var(--ink);padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .review .err,.thread .err{color:var(--danger)}
 .thread{display:grid;gap:12px}
 .comment{padding:10px 12px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
@@ -127,19 +136,6 @@ button.tool.primary{background:var(--accent);border-color:var(--accent);color:#f
 .composer div{display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--muted)}
 .empty{padding:48px 0;color:var(--muted);max-width:44ch}
 .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-
-/* compare */
-.cmp{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(4,auto) auto;gap:8px 12px;justify-content:start;align-items:center}
-.cmp .rowlab{color:var(--muted);padding-right:8px}
-.cmp .colhead{display:flex;align-items:center;justify-content:space-between;gap:8px;width:148px;font-weight:600}
-.cmp .colhead button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
-.cmp .x{color:var(--muted);border-radius:6px;padding:2px}
-.cmp .x:hover{color:var(--ink);background:var(--line)}
-.cmp .stage{width:148px;height:148px;border-radius:14px}
-.cmp .stage svg{width:96px;height:96px}
-.cmp .real{display:flex;gap:4px;width:148px}
-.cmp .real .stage{flex:1;width:auto;height:48px;border-radius:10px}
-.cmp .real .stage svg{width:24px;height:24px}
 
 /* inspector */
 .ins{overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:24px 24px 48px}
@@ -177,6 +173,8 @@ button.tool.primary{background:var(--accent);border-color:var(--accent);color:#f
 .trio .stage{width:100%;aspect-ratio:1.4;border-radius:10px}
 .trio .stage svg{width:56px;height:56px}
 .trio .none{font-size:11px;opacity:.6}
+.trio.labs{margin-top:0;color:var(--muted);text-align:center}
+.cmpname{margin:12px 0 -8px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .ins[data-tab=preview] [data-t]:not([data-t=preview]),.ins[data-tab=details] [data-t]:not([data-t=details]),.ins[data-tab=issues] [data-t]:not([data-t=issues]),.ins[data-tab=review] [data-t]:not([data-t=review]){display:none}
 .tabs{height:36px;margin:0 0 20px;border-bottom:1px solid var(--line)}
@@ -252,45 +250,160 @@ dt{color:var(--muted)}
 .anim [data-anim=blink]{animation:blink 3.4s ease-in-out infinite}
 body.paused .anim [data-anim]{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.anim [data-anim]{animation:none}}
-.motion-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;max-width:72ch}
-.motion-head p{color:var(--muted);flex:1}
+/* the top of Motion and Devices: what this kind of drawing is for and the few ideas it is built on */
+.intro{margin-bottom:28px;max-width:1080px}
+.intro-top{display:flex;align-items:flex-start;gap:16px}
+.intro h2{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.25;color:var(--ink)}
+.poc{display:block;width:max-content;margin-bottom:8px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.intro .lead{margin:0;max-width:68ch;font-size:15px;line-height:1.55;color:var(--ink)}
+.intro .count{margin:8px 0 0;color:var(--muted)}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.principle{--panel:var(--surface);padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.principle figure{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 12px;color:var(--ink)}
+.principle b{display:block;margin-bottom:4px;font-size:14px;color:var(--ink)}
+.principle p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.artcard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:12px}
+.artcard dt{color:var(--muted)}
+.artcard dd{margin:0;color:var(--ink)}
 .motions{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px 16px}
 .motions button{display:flex;flex-direction:column;gap:12px;text-align:left;border-radius:20px;padding:4px 4px 12px}
 .motions button[aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
 .motions .stage{aspect-ratio:1.5;border-radius:16px}
 .motions .stage svg{width:96px;height:96px}
 .motions .real{display:flex;gap:4px}
+/* device artwork (devices.js): the artwork cuts its marks out in --panel, so each card sets it to its own surface */
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.artcard{--panel:var(--surface);display:grid;gap:8px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.arts-big,.arts-real{display:flex;gap:12px;align-items:flex-end}
+.artcard h3{margin:4px 0 0;font-size:14px}
+.artcard small{color:var(--muted)}
+.echips{display:flex;flex-wrap:wrap;gap:6px}
+.echip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:12px}
+.echip.main{background:var(--state);color:var(--surface)}
+.echip[aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
+@media (prefers-reduced-motion:no-preference){body:not(.paused) :is(.arts-big,.dcard) .art:not(.off) .spin{animation:spin 2.4s linear infinite}}
 .motions .real .stage{flex:1;aspect-ratio:auto;height:48px;border-radius:10px}
 .motions .real svg{width:24px;height:24px}
 .motions b{font-weight:600;padding:0 8px}
 .motions small{color:var(--muted);padding:0 8px;font-size:12px;line-height:1.4}
-/* dashboard: a mock Home Assistant overview, drawn with the set */
-.dashes{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start}
-.dash{--card:#fff;--page:#eef0f3;--txt:#1c1c1e;--sub:#6a6d75;--idle:#e9ebef;--idle-ink:#5b5f68;
-  background:var(--page);color:var(--txt);border-radius:28px;padding:24px;container-type:inline-size}
-:root[data-theme=dark] .dash{--card:#1d1e21;--page:#0c0c0d;--txt:#ececee;--sub:#a0a3ab;--idle:#2a2c30;--idle-ink:#b4b7bf}
-.dash-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
-.dash-top h2{font-size:28px;font-weight:650;letter-spacing:-.02em}
-.dash-top span{color:var(--sub)}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.badge{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--card);font-weight:550}
-.badge svg{color:var(--c,var(--idle-ink))}
-.dash-sections{display:grid;grid-template-columns:1fr;gap:28px 24px}
-@container (min-width:640px){.dash-sections{grid-template-columns:1fr 1fr}}
-@container (min-width:980px){.dash-sections{grid-template-columns:1fr 1fr 1fr}}
-.dash h3{font-size:15px;font-weight:650;margin-bottom:12px;color:var(--txt)}
-.dtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.dtile{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:0 12px;padding:8px;border-radius:20px;background:var(--card);
-  text-align:left;transition:transform .15s cubic-bezier(.2,.8,.2,1)}
-.dtile:hover{transform:translateY(-1px)}
-.dtile[aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
-.dtile i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--idle);color:var(--idle-ink)}
-.dtile.on i{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
-.dtile b{display:block;font-size:14px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dtile small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dtile .lvl{grid-column:1/-1;height:6px;border-radius:3px;margin:8px 4px 2px;background:var(--idle);overflow:hidden}
-.dtile .lvl::before{content:"";display:block;height:100%;width:var(--v);border-radius:3px;background:var(--c)}
-.dash-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+/* dashboard: a mock of the Home Assistant home summaries, one page at a time: Home, or the area picked on it */
+.dash{--rail:#ececec;--card:#fff;--page:#fafafa;--txt:#141414;--sub:#5e5e5e;--edge:rgba(0,0,0,.12);--well:rgba(33,33,33,.05);
+  background:var(--page);color:var(--txt);border-radius:28px;container-type:inline-size}
+.dash-page{--pad:24px;padding:var(--pad);min-width:0}
+/* more room around the content the wider the screen: 16 on a phone (below), 32 on a tablet, 48 on a laptop and up */
+@container (min-width:561px){.dash-page{--pad:32px}}
+@container (min-width:1024px){.dash-page{--pad:48px}}
+/* content stops growing like Home Assistant's sections view, in narrower columns: --cols columns of 400 px with 32 px gaps, centred.
+   Home allows 3; an area page as many as it has groups, 2 to 3. */
+.dash-page{box-sizing:border-box;width:100%;margin-inline:auto;max-width:calc(var(--cols,3) * 400px + (var(--cols,3) - 1) * 32px + 2 * var(--pad))}
+.dash{overflow:clip}
+/* frameless, the tab bar sticks to the bottom of the view: no padding under the dashboard to hold it up */
+.main:has(>.dash){padding-bottom:0}
+/* navigation: the same five places everywhere. Wide, a rail like a car's centre screen: clock on top, big
+   pictogram keys, the one you are on lit solid, the weather at the foot. Narrow, the tab bar at the bottom of a phone. */
+.shell{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100%}
+.rail{--key:var(--txt);display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;padding:20px 12px;background:var(--rail);border-right:1px solid var(--edge)}
+.device .rail{position:sticky;top:0;height:var(--h);align-self:start}
+.rail time{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.rail .navi{display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;padding:12px 0 8px;border-radius:22px;color:var(--sub);font-size:11px;font-weight:600;text-align:center}
+.rail .navi:hover{background:var(--well)}
+.rail .navi.on{background:var(--key);color:var(--rail)}
+.rail .navi svg{width:30px;height:30px}
+.rail .out{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;font-weight:600;color:var(--txt)}
+.rail .out small{font-size:11px;font-weight:500;color:var(--sub)}
+/* the chip a click on something the mock does not do anything with shows, at the top of the screen */
+.nd{position:fixed;z-index:20;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:13px;font-weight:600;
+  box-shadow:0 6px 20px #0003;pointer-events:none;animation:nd 1.8s both}
+:root[data-theme=dark] .nd{background:#f2f2f2;color:#141414}
+@keyframes nd{0%{opacity:0;translate:0 -6px}12%,80%{opacity:1;translate:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.nd{animation-name:none}}
+.rail .navs{display:flex;flex-direction:column;align-items:center;gap:8px}
+/* the signed-in person: avatar.png next to the page, or the account pictogram until there is one */
+.me{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-top:12px;border-radius:50%;background:var(--well);color:var(--sub);overflow:hidden;flex:none}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.back{display:flex;align-items:center;gap:6px;margin:-6px 0 8px -6px;padding:6px 10px 6px 6px;border-radius:999px;color:var(--sub)!important;font-size:14px}
+.back:hover,.acard[data-room]:hover,.dcard[data-power]:hover{background:var(--well)}
+.acard[data-room],.dcard[data-power]{cursor:pointer}
+.dash span[data-n]{display:flex;border-radius:8px}
+/* the screen a device frame shows: fixed CSS pixels, scaled as a whole to fit the view; the dashboard scrolls inside it */
+.fit{margin:0 auto}
+.device{position:relative;transform-origin:0 0;background:#1d1d1f;padding:14px;border-radius:28px;box-shadow:0 0 0 1px #0004,0 20px 50px #0003;width:max-content}
+.device .dash{border-radius:16px;overflow:auto;height:var(--h);width:var(--w);scrollbar-width:thin}
+.device:is(.phone,.tablet) .dash{scrollbar-width:none}
+.device.phone::after{content:"";position:absolute;left:50%;bottom:20px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--txt,#000);opacity:.85;z-index:2}
+.device.phone{--txt:#141414}:root[data-theme=dark] .device.phone{--txt:#e1e1e1}
+.device.phone{padding:12px;border-radius:56px}.device.phone .dash{border-radius:44px;padding-top:44px}
+.device.phone::before{content:"";position:absolute;left:50%;top:24px;width:110px;height:32px;margin-left:-55px;border-radius:20px;background:#000;z-index:1}
+.device.tablet{padding:20px;border-radius:44px}.device.tablet .dash{border-radius:24px}
+.device.laptop{border-radius:22px 22px 0 0;padding:16px 16px 22px}.device.laptop .dash{border-radius:4px}
+.device.laptop::after{content:"";position:absolute;left:-90px;right:-90px;bottom:-18px;height:18px;border-radius:0 0 24px 24px;background:linear-gradient(#c9c9cc,#a3a3a7)}
+:root[data-theme=dark] .dash{--rail:#000;--card:#1c1c1c;--page:#111;--txt:#e1e1e1;--sub:#9b9b9b;--edge:rgba(255,255,255,.12);--well:rgba(255,255,255,.06)}
+.dash button{color:var(--txt);text-align:left}
+.dash [aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
+.dash-page>small{display:block;font-size:16px;color:var(--sub)}
+.dash-page>h2{font-size:clamp(28px,6cqi,40px);font-weight:700;line-height:1.1;margin-bottom:16px}
+.dash h3{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:400;margin:24px 0 8px}
+.dash h3 svg{color:var(--sub)}
+.dash h3.grp{font-size:20px;font-weight:700}
+/* summary bar: one item per domain, its pictogram in the domain colour */
+.dsum{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 16px;border-radius:28px;border:1px solid var(--edge);background:var(--card)}
+.dsum button{display:grid;grid-template-columns:24px auto;gap:0 10px;align-items:center;border-radius:8px}
+.dsum svg{grid-row:span 2;color:var(--c,var(--sub))}
+.dsum b{font-size:14px;font-weight:500;line-height:18px}
+.dsum small{font-size:14px;color:var(--sub);line-height:18px}
+/* area card: name, climate, area pictogram; below, what is on, or the temperature when nothing is */
+/* areas per row: as many as fit at 180 px but never more than four on a laptop or desktop, three on a tablet, two on a phone (below) */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(180px,(100% - 3 * 8px) / 4),1fr));gap:8px}
+@container (min-width:561px) and (max-width:1023px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.acard{display:flex;flex-direction:column;justify-content:space-between;height:150px;padding:16px;border-radius:40px;border:1px solid var(--edge);background:var(--card)}
+.acard .top{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.acard .top svg{color:var(--sub);flex:none}
+.acard b{display:block;font-size:20px;font-weight:700;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard small{display:block;font-size:14px;color:var(--sub)}
+.acard .well{display:flex;gap:16px;align-items:center;height:56px;padding:0 14px;border-radius:24px;background:var(--well);font-size:14px;font-weight:600}
+.acard .well span{display:flex;align-items:center;gap:4px}
+.acard .well svg{color:var(--c,var(--sub))}
+.acard .big{font-size:30px;line-height:36px}
+/* device card: artwork top left, name and state below it, the main entity's control bottom right */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.dcard{--panel:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:0 12px;height:128px;padding:14px;border-radius:20px;border:1px solid var(--edge);background:var(--card)}
+.dcard .art{align-self:start}
+.dcard .txt{grid-row:2;min-width:0}
+.dcard .txt>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard b{font-size:16px;font-weight:500;line-height:22px}
+.dcard small{font-size:13px;color:var(--sub);line-height:18px}
+.dcard .sc{grid-row:2;grid-column:2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--state);background:color-mix(in srgb,var(--state) 20%,transparent)}
+/* narrow screens: two columns of areas and of device cards, as the app shows them on a phone */
+@container (max-width:560px){
+  .dash-page{--pad:16px}
+  .agrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acard{height:128px;padding:14px;border-radius:28px}
+  .acard b{font-size:16px;line-height:22px}.acard small{font-size:12px}
+  .acard .well{height:44px;gap:10px;padding:0 10px;border-radius:18px}
+  .acard .big{font-size:24px;line-height:30px}
+  .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dsum{gap:8px 16px;border-radius:20px}
+  .shell{display:flex;flex-direction:column}
+  .dash-page{flex:1}
+  /* a floating glass capsule, clear of the edges, the tab you are on lit by a smaller capsule inside it */
+  /* the avatar floats beside it in a glass circle of its own */
+  .rail{--key:#007aff;--glass:color-mix(in srgb,var(--card) 62%,transparent);--rim:inset 0 1px 0 #ffffff59;--drop:0 8px 28px #0000002e;
+    order:1;position:sticky;top:auto;bottom:16px;z-index:1;height:auto;width:auto;flex-direction:row;align-items:center;gap:8px;
+    margin:0 16px 16px;padding:0;border:0;background:none}
+  .rail .navs,.rail .me{border:1px solid color-mix(in srgb,var(--txt) 8%,transparent);background:var(--glass);box-shadow:var(--drop),var(--rim);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+  .rail .navs{flex:1;flex-direction:row;justify-content:space-around;gap:0;padding:4px;border-radius:999px}
+  .rail .me{width:58px;height:58px;margin:0}
+  .rail .me img{inset:5px;width:auto;height:auto;border-radius:50%}
+  .device .rail{position:sticky;height:auto;align-self:stretch}
+  .device.phone .rail{bottom:30px;margin-bottom:30px}
+  .rail time,.rail .out{display:none}
+  .rail .navi{flex:1;width:auto;padding:6px 0 5px;gap:1px;font-size:10px;font-weight:600;border-radius:999px;color:var(--txt)}
+  .rail .navi:hover{background:none}
+  .rail .navi.on{background:color-mix(in srgb,var(--txt) 9%,transparent);color:var(--key)}
+  .rail .navi svg{width:26px;height:26px}
+  :root[data-theme=dark] .rail{--key:#0a84ff;--drop:0 8px 28px #0008;--rim:inset 0 1px 0 #ffffff1f}
+}
 .rel{display:flex;flex-wrap:wrap;gap:6px}
 .relchip{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 button.relchip:hover{border-color:var(--muted)}
@@ -325,6 +438,10 @@ svg.marks *{vector-effect:non-scaling-stroke}
 .doc{font-size:14px;line-height:1.55;padding-bottom:48px}
 .doc h1{font-size:24px;font-weight:650;letter-spacing:-.02em;margin-bottom:8px;text-wrap:balance}
 .doc h2{font-size:16px;font-weight:650;margin:40px 0 8px}
+.doc.rules h3{font-size:16px;font-weight:650;margin:32px 0 8px}
+/* one tab per part of the rules, with how many rules it holds */
+.rtabs{margin:28px 0 16px}
+.rtabs.tabs b{background:var(--line);color:var(--muted)}
 .doc p{color:var(--muted);margin-bottom:8px}
 .doc ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 .doc li{display:block;padding:8px 0;border-top:1px solid var(--line)}
@@ -333,6 +450,7 @@ svg.marks *{vector-effect:non-scaling-stroke}
 .doc .how.lint{border-color:var(--accent);color:var(--accent)}
 .doc .how.build{border-color:var(--ink);color:var(--ink)}
 @media (max-width:980px){
+  .selbar{left:50%}
   body{overflow:auto;display:block}
   .work{display:block}
   .main,.ins{overflow:visible}
@@ -348,7 +466,7 @@ svg.marks *{vector-effect:non-scaling-stroke}
     <path class="house" d="M240 224.762a15 15 0 0 1-15 15H15a15 15 0 0 1-15-15v-90c0-8.25 4.77-19.769 10.61-25.609l98.78-98.7805c5.83-5.83 15.38-5.83 21.21 0l98.79 98.7895c5.83 5.83 10.61 17.36 10.61 25.61v90-.01Z"/>
     <path class="tree" d="m107.27 239.762-40.63-40.63c-2.09.72-4.32 1.13-6.64 1.13-11.3 0-20.5-9.2-20.5-20.5s9.2-20.5 20.5-20.5 20.5 9.2 20.5 20.5c0 2.33-.41 4.56-1.13 6.65l31.63 31.63v-115.88c-6.8-3.3395-11.5-10.3195-11.5-18.3895 0-11.3 9.2-20.5 20.5-20.5s20.5 9.2 20.5 20.5c0 8.07-4.7 15.05-11.5 18.3895v81.27l31.46-31.46c-.62-1.96-.96-4.04-.96-6.2 0-11.3 9.2-20.5 20.5-20.5s20.5 9.2 20.5 20.5-9.2 20.5-20.5 20.5c-2.5 0-4.88-.47-7.09-1.29L129 208.892v30.88z"/>
   </svg></button></h1>
-  <nav class="seg nav" data-key="mode" aria-label="Views"><button data-v="browse">Browse</button><button data-v="compare">Compare<b id="pincount"></b></button><button data-v="dash">Dashboard</button><button data-v="motion">Motion</button><button data-v="issues">Issues<b id="issuecount"></b></button><button data-v="rules">Rules</button></nav>
+  <nav class="seg nav" data-key="mode" aria-label="Views"><button data-v="browse">Pictograms</button><button data-v="motion">Motion</button><button data-v="artwork">Devices</button><i class="navsep" aria-hidden="true"></i><button data-v="dash">Dashboard</button><button data-v="issues">Issues<b id="issuecount"></b></button><button data-v="rules">Rules</button></nav>
   <input class="search" id="q" type="search" placeholder="Search icons" aria-label="Search icons">
 </header>
 
@@ -356,8 +474,10 @@ svg.marks *{vector-effect:non-scaling-stroke}
   <main class="main" id="main"></main>
   <aside class="ins" id="ins" aria-label="Selected icon"></aside>
 </div>
+<div class="selbar" id="selbar" role="toolbar" aria-label="Selected icons"></div>
 
 <template id="rules">{{rules}}</template>
+<script>{{devices}}</script>
 <script>
 const ICONS = {{data}}, RADIUS = "{{radius}}", ANIM = {{anim}}, RULE = {{rulelabels}}
 const ruleCount = id => ICONS.filter(i => i.r.includes(id)).length
@@ -367,8 +487,8 @@ const moving = (n, v, px) => !ANIM[n] || OLD[v] ? use(n, v, px) :
   ANIM[n][v].replaceAll(`${n}-${v}-`, `${n}-${v}-${++uid}-`).replace('<svg ', `<svg class="anim" width="${px}" height="${px}" aria-hidden="true" `)
 const byName = Object.fromEntries(ICONS.map(i => [i.n, i]))
 const S = {sel: ICONS[0].n, mode: 'browse', variant: 'filled', show: 'new', size: '24', theme: 'light',
-  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', pins: [], stageV: 'filled', stage: 'light', rules: false, ghost: false}
-// the logo goes back to this: Browse, every icon, no search or filter. Size, theme, variant and compare pins are kept.
+  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', stageV: 'filled', stage: 'light', rules: false, ghost: false, room: '', frame: 'none', rpart: 'rules-pictograms'}
+// the logo goes back to this: Pictograms, every icon, no search or filter. Size, theme and variant are kept.
 const FDEF = Object.fromEntries(['filter', 'q', 'uses', 'rule', 'cat', 'ha', 'st'].map(k => [k, S[k]]))
 const HOME = {...FDEF, mode: S.mode, group: S.group}
 try { Object.assign(S, JSON.parse(localStorage.getItem('ha-icons-sheet') || '{}')) } catch {}
@@ -392,14 +512,14 @@ try { token = localStorage.getItem('ha-icons-gh') || '' } catch {}
     history.replaceState(null, '', location.pathname + location.search)
   }
 }
-// #rules links to a view, #gate to an icon in Browse, #a,b,c to several, #dash/gate to both.
+// #rules links to a view, #gate to an icon in Pictograms, #a,b,c to several, #dash/gate to both.
 // render() keeps the hash in step. A bare word that is both a view and an icon (motion) is the view.
 const MODES = [...document.querySelectorAll('.nav[data-key=mode] button')].map(b => b.dataset.v)
 let touched = false  // an icon was picked or linked to in this visit; a remembered selection stays out of the URL
 function fromHash() {
   let h = ''
   try { h = decodeURIComponent(location.hash.slice(1)) } catch {}
-  const [a, b] = h.split('/')
+  const [a, b] = h.replace(/^compare\//, '').split('/')
   const [mode, list] = b !== undefined ? [a, b] : MODES.includes(a) ? [a, ''] : ['browse', a]
   const names = list.split(',').filter(n => byName[n])
   if (!h || !MODES.includes(mode) || (list && !names.length)) return false
@@ -418,7 +538,8 @@ function toHash() {
 }
 fromHash()
 if (!byName[S.sel]) S.sel = ICONS[0].n
-S.pins = S.pins.filter(n => byName[n])
+if (!MODES.includes(S.mode)) S.mode = 'browse'  // a view saved before it was removed
+delete S.pins
 
 const $ = id => document.getElementById(id)
 const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]))
@@ -432,8 +553,12 @@ const FILTERS = {all: () => true, drawn: i => i.d, derived: i => !i.d && !i.x, '
 const seg = (key, label, opts) => `<span class="opt">${label}<span class="seg" data-key="${key}" role="group" aria-label="${label}">${
   opts.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join('')}</span></span>`
 const MDIOPT = seg('show', 'Compare with', [['new', 'Nothing'], ['mdi', 'MDI'], ['ms', 'Material Rounded']])
-// variant and app theme sit in every view's options row
-const LOOK = seg('variant', 'Variant', [['filled', 'Filled'], ['stroked', 'Stroked']]) + seg('theme', 'Theme', [['light', 'Light'], ['dark', 'Dark']])
+// the dashboard draws one set at a time: the same choice, swapping the icons in place
+const DASHOPT = seg('show', 'Icons', [['new', 'This set'], ['mdi', 'MDI'], ['ms', 'Material Rounded']]) +
+  seg('frame', 'Device', [['none', 'Frameless'], ['laptop', 'Laptop'], ['tablet', 'Tablet'], ['phone', 'Phone']])
+// variant and app theme sit in every view's options row; device artwork has one duotone style, so Devices gets the theme only
+const THEME = seg('theme', 'Theme', [['light', 'Light'], ['dark', 'Dark']])
+const LOOK = seg('variant', 'Variant', [['filled', 'Filled'], ['stroked', 'Stroked']]) + THEME
 const NOCAT = 'Uncategorised'
 const catsOf = i => i.g ? (i.g.categories.length ? i.g.categories : [NOCAT]) : []
 const CATS = [...new Set(ICONS.flatMap(catsOf))].sort((a, b) => (a === NOCAT) - (b === NOCAT) || a.localeCompare(b))
@@ -568,9 +693,9 @@ function ordered() {
   const list = visible().sort((a, b) => a.n.localeCompare(b.n))
   return S.group === 'az' ? list : list.sort((a, b) => a.f.localeCompare(b.f) || (b.n === b.f) - (a.n === a.f) || a.n.localeCompare(b.n))
 }
-// one icon in a grid: Browse and Issues draw the same cell; v picks the variant, tip adds to the tooltip
-const iconCell = (i, px, v = S.variant, tip = '', mk = '') => `<button class="cell" data-n="${i.n}" aria-current="${i.n === S.sel}" title="${esc(i.n + (tip ? ' · ' + tip : ''))}">
-    ${i.e ? '<i class="flag err"></i>' : ''}${S.pins.includes(i.n) ? '<i class="flag pin" title="In compare"></i>' : ''}${stOf(i.n) ? `<i class="flag st" style="--st:${STATUS[stOf(i.n)][1]}" title="${STATUS[stOf(i.n)][0]}"></i>` : ''}
+// one icon in a grid: Pictograms and Issues draw the same cell; v picks the variant, tip adds to the tooltip
+const iconCell = (i, px, v = S.variant, tip = '', mk = '') => `<button class="cell${MULTI.has(i.n) ? ' picked' : ''}" data-n="${i.n}" aria-current="${i.n === S.sel}" title="${esc(i.n + (tip ? ' · ' + tip : ''))}">
+    ${i.e ? '<i class="flag err"></i>' : ''}${stOf(i.n) ? `<i class="flag st" style="--st:${STATUS[stOf(i.n)][1]}" title="${STATUS[stOf(i.n)][0]}"></i>` : ''}
     <span class="pair">${OLD[S.show] ? use(i.n, S.show, px, 'old') : ''}${mk ? `<span class="mk">${use(i.n, v, px)}${mk}</span>` : S.animate ? moving(i.n, v, px) : use(i.n, v, px)}</span>
     <span class="nm">${i.n}</span></button>`
 // where lint messages point, drawn over the icon: "at (x,y) is w x h" and "paint [x0, y0, x1, y1]" are boxes, any other "(x,y)" a spot
@@ -590,72 +715,60 @@ function renderBrowse() {
   const chips = Object.keys(FILTERS).map(k =>
     `<button class="chip" data-filter="${k}" aria-pressed="${S.filter === k}">${pretty(k)}<b>${ICONS.filter(FILTERS[k]).length}</b></button>`).join('')
   const cell = i => iconCell(i, px)
-  let body
-  if (S.group === 'az') body = `<div class="grid">${list.map(cell).join('')}</div>`
-  else {
-    const letters = new Map()
-    for (const i of list) {
-      const fams = letters.get(i.f[0]) || letters.set(i.f[0], new Map()).get(i.f[0])
-      ;(fams.get(i.f) || fams.set(i.f, []).get(i.f)).push(i)
-    }
-    body = [...letters].map(([letter, fams]) => `<section class="letter"><h3>${letter}</h3><div class="fams">${
-      [...fams.values()].map(m => `<div class="fam">${m.map(cell).join('')}</div>`).join('')}</div></section>`).join('')
-  }
+  // blocks of cells, drawn a chunk at a time as you scroll (see grow): single icons in A to Z, one family each in Families
+  const fams = new Map()
+  if (S.group !== 'az') for (const i of list) (fams.get(i.f) || fams.set(i.f, []).get(i.f)).push(i)
+  LAZY = S.group === 'az' ? {blocks: list.map(i => [i]), draw: b => cell(b[0])} : {blocks: [...fams.values()], draw: b => `<div class="fam">${b.map(cell).join('')}</div>`}
+  LAZY.at = 0
+  const body = `<div class="${S.group === 'az' ? 'grid' : 'fams'}" id="cells"></div><div id="more"></div>`
   $('main').style.setProperty('--cell', Math.max(92, (OLD[S.show] ? 2 * px + 10 : px) + 56) + 'px')
   const x = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg>'
   const active = (S.uses ? `<button class="chip on" data-clearuses title="Clear this filter">Uses ${S.uses}${x}</button>` : '') +
-    (S.rule ? `<button class="chip on" data-clearrule title="Clear this filter">Rule: ${RULE[S.rule]}${x}</button>` : '') +
-    (Object.keys(FDEF).some(k => S[k] !== FDEF[k]) ? `<button class="chip" data-reset title="Clear the search and every filter">Reset filters</button>` : '')
+    (S.rule ? `<button class="chip on" data-clearrule title="Clear this filter">Rule: ${RULE[S.rule]}${x}</button>` : '')
+  const reset = Object.keys(FDEF).some(k => S[k] !== FDEF[k]) ? `<button class="chip" data-reset title="Clear the search and every filter">Reset filters</button>` : ''
   $('main').innerHTML = `<div class="fbar"><div class="filters">${chips}${active}<select class="catsel" id="st" aria-label="Review status"><option value="">All review states</option>${Object.entries(STATUS).map(([k, [t]]) =>
       `<option value="${k || '-'}" ${(k || '-') === S.st ? 'selected' : ''}>${t} (${ICONS.filter(i => stOf(i.n) === k).length})</option>`).join('')}</select><select class="catsel" id="ha" aria-label="Home Assistant domain"><option value="">All HA domains</option>${HADOMAINS.map(d =>
       `<option ${d === S.ha ? 'selected' : ''} value="${d}">${d} (${ICONS.filter(i => inHa(i, d)).length})</option>`).join('')}</select><select class="catsel" id="cat" aria-label="Pictogrammers category"><option value="">All categories</option>${CATS.map(c =>
-      `<option value="${esc(c)}" ${c === S.cat ? 'selected' : ''}>${esc(c)} (${ICONS.filter(i => catsOf(i).includes(c)).length})</option>`).join('')}</select></div><div class="filters opts">${seg('size', 'Size', [20, 24, 32, 48].map(n => [n, n]))}${seg('group', 'Order', [['family', 'Families'], ['az', 'A to Z']])}${MDIOPT}${LOOK}<button class="switch" data-animate role="switch" aria-checked="${S.animate}" title="Play the moving parts of every icon that has them"><i></i>Play motion</button></div></div>` +
-    (list.length ? body + `<p class="hint"><kbd>←</kbd> <kbd>→</kbd> step through icons · <kbd>P</kbd> add to compare · alt-click also adds · ${MOD}-click or shift-click to select several, <kbd>${MOD}</kbd> <kbd>A</kbd> all shown · <kbd>/</kbd> search<br>${ICONS.filter(i => !i.x).length} icons, ${ICONS.filter(i => i.d).length} hand-drawn, ${ICONS.filter(i => i.x).length} Pictogrammers names not drawn yet. Corner radius ${RADIUS} px, set when the set is built.</p>` :
+      `<option value="${esc(c)}" ${c === S.cat ? 'selected' : ''}>${esc(c)} (${ICONS.filter(i => catsOf(i).includes(c)).length})</option>`).join('')}</select>${reset}</div><div class="filters opts">${seg('size', 'Size', [20, 24, 32, 48].map(n => [n, n]))}${seg('group', 'Order', [['family', 'Families'], ['az', 'A to Z']])}${MDIOPT}${LOOK}<button class="switch" data-animate role="switch" aria-checked="${S.animate}" title="Play the moving parts of every icon that has them"><i></i>Play motion</button></div></div>` +
+    (list.length ? body + `<p class="hint"><kbd>←</kbd> <kbd>→</kbd> step through icons · ${MOD}-click or shift-click to select several and compare them side by side, <kbd>${MOD}</kbd> <kbd>A</kbd> all shown · <kbd>/</kbd> search<br>${ICONS.filter(i => !i.x).length} icons, ${ICONS.filter(i => i.d).length} hand-drawn, ${ICONS.filter(i => i.x).length} Pictogrammers names not drawn yet. Corner radius ${RADIUS} px, set when the set is built.</p>` :
       `<div class="empty"><strong>No icons match.</strong>Nothing in “${esc(pretty(S.filter))}” matches${S.q ? ` “${esc(S.q)}”` : ''}${S.uses ? ` and uses ${S.uses}` : ''}${S.rule ? ` and follows “${RULE[S.rule]}”` : ''}${S.cat ? ` in ${esc(S.cat)}` : ''}${S.ha ? ` for the ${S.ha} domain` : ''}. Clear the search or pick another filter.</div>`)
 }
 
-function renderCompare() {
-  if (!S.pins.length) {
-    $('main').innerHTML = `<div class="empty"><strong>Nothing to compare yet.</strong>Add icons to line them up here and judge weight, size and style against each other. In Browse, select an icon and press <kbd>P</kbd>, or use Add to compare next to its name.</div>`
-    return
-  }
-  const dark = S.stage === 'dark' ? ' dark' : ''
-  const col = n => `<div class="colhead"><button data-n="${n}" title="Inspect ${n}">${n}</button>
-      <button class="x" data-unpin="${n}" aria-label="Remove ${n} from compare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>` +
-    ['mdi', 'ms', 'filled', 'stroked'].map(v => `<div class="stage${dark}">${use(n, v, 96)}</div>`).join('') +
-    `<div class="real"><span class="stage">${use(n, S.variant, 24)}</span><span class="stage dark">${use(n, S.variant, 24)}</span></div>`
-  $('main').innerHTML = `<div class="cmp"><span></span>${['MDI', `Material Rounded, ${LABEL[S.variant].toLowerCase()}`, 'Filled', 'Stroked', '24 px'].map(l => `<span class="rowlab">${l}</span>`).join('')}${S.pins.map(col).join('')}</div>`
-}
-
+// the four looks of one icon, the inspector's trio: MDI, Material Rounded, and the two new variants
+const VARS = ['mdi', 'ms', 'filled', 'stroked']
+const look = (n, k, dark) => `<span class="stage${dark}">${use(n, k, 56) || `<span class="none">Not in ${LABEL[k]}</span>`}</span>`
+const CMPMAX = 12  // more than this and the selection is a list, not a comparison
 const MOD = /Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl'
 // the inspector for a multi-selection: what is picked, its review states, and what can be done to all of it at once
 function renderBulk() {
-  const names = [...MULTI], allPinned = names.every(n => S.pins.includes(n))
+  const names = [...MULTI], dark = S.stage === 'dark' ? ' dark' : '', cmp = names.length <= CMPMAX
   const counts = Object.entries(STATUS).map(([k, [t, c]]) => [t, c, names.filter(n => stOf(n) === k).length]).filter(x => x[2])
-  const review = signedIn() ? `<div class="review" style="margin:0"><select id="setst" aria-label="Set the review status of all ${names.length}"><option value="">Set status of all…</option>${
-      Object.entries(STATUS).filter(([k]) => k).map(([k, [t]]) => `<option value="${k}">${t}</option>`).join('')}</select></div>
-    <div class="composer"><textarea id="draft" placeholder="Leave the same comment on all ${names.length}" aria-label="Comment on all selected">${esc(DRAFT['*'] || '')}</textarea>
-      <div><span>${busy}</span><button class="tool primary" data-post>Comment on ${names.length}</button></div></div>${reviewNote ? `<p class="err">${esc(reviewNote)}</p>` : ''}`
-    : AUTH.client ? `<div class="composer"><div><span>Sign in to change the status of all ${names.length} or comment on them.</span><button class="tool primary" data-signin>Sign in with GitHub</button></div></div>`
-    : `<p class="ok">Changing the status of several icons at once needs sign-in, which is not set up on this page yet. Copy the names to list them in a GitHub issue.</p>`
+  const x = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg>'
+  $('selbar').innerHTML = `<b>${names.length} selected</b>${signedIn() ? `<select id="setst" aria-label="Set the review status of all ${names.length}"><option value="">Set status…</option>${
+      Object.entries(STATUS).filter(([k]) => k).map(([k, [t]]) => `<option value="${k}">${t}</option>`).join('')}</select>`
+    : AUTH.client ? `<button class="tool primary" data-signin>Sign in to review</button>` : ''}
+    ${busy ? `<span>${busy}</span>` : ''}${reviewNote ? `<p class="err">${esc(reviewNote)}</p>` : ''}
+    <button class="tool" data-copynames>Copy names</button><button class="tool" data-clearmulti title="Clear the selection (Esc)" aria-label="Clear the selection">${x}</button>`
   $('ins').innerHTML = `
     <div class="ins-head">
       <div><h2>${names.length} icons selected</h2><p>${MOD}-click adds or removes one, shift-click picks a range, Esc clears</p></div>
-      <div class="tools"><button class="tool" data-clearmulti>Clear</button></div>
     </div>
     <div class="review">${counts.map(([t, c, k]) => `<span class="st" style="--st:${c}">${t} <span class="num">${k}</span></span>`).join('')}</div>
-    <section style="margin-top:16px"><h3>Review all ${names.length}</h3>${review}</section>
-    <section><h3>Actions</h3><div class="rel">
-      <button class="tool" data-pinall aria-pressed="${allPinned}">${allPinned ? 'Remove all from compare' : 'Add all to compare'}</button>
-      <button class="tool" data-copynames>Copy names</button></div></section>
-    <section><h3>Selected</h3><div class="rel">${names.slice(0, 200).map(n =>
+    ${cmp ? `<section style="margin-top:16px"><h3>Side by side · ${LABEL[S.variant]} at 24 px</h3><div class="strips">${['', 'dark'].map(c =>
+      `<div class="strip ${c}">${names.map(n => `<figure title="${n}">${use(n, S.variant, 24)}</figure>`).join('')}</div>`).join('')}</div></section>
+    <section><h3>Each look</h3><div class="trio labs">${VARS.map(k => `<span>${LABEL[k]}</span>`).join('')}</div>${names.map(n =>
+      `<p class="cmpname"><button data-n="${n}" title="Inspect ${n} on its own">${n}</button></p><div class="trio">${VARS.map(k => look(n, k, dark)).join('')}</div>`).join('')}</section>` : ''}
+    ${signedIn() ? `<section style="margin-top:16px"><h3>Comment on all ${names.length}</h3><div class="composer" style="margin:0"><textarea id="draft" placeholder="Leave the same comment on all ${names.length}" aria-label="Comment on all selected">${esc(DRAFT['*'] || '')}</textarea>
+      <div><span></span><button class="tool primary" data-post>Comment on ${names.length}</button></div></div></section>` : ''}
+    ${cmp ? '' : `<section><h3>Selected</h3><p class="ok" style="margin-bottom:8px">Pick ${CMPMAX} or fewer to see them side by side.</p><div class="rel">${names.slice(0, 200).map(n =>
       `<button class="relchip" data-n="${n}" title="Inspect ${n} on its own; ${MOD}-click to drop it">${use(n, S.variant, 20)}<span>${n}</span></button>`).join('')}</div>
-      ${names.length > 200 ? `<p class="ok" style="margin-top:8px">and ${names.length - 200} more</p>` : ''}</section>`
+      ${names.length > 200 ? `<p class="ok" style="margin-top:8px">and ${names.length - 200} more</p>` : ''}</section>`}`
 }
 function renderInspector() {
+  $('selbar').classList.toggle('on', MULTI.size > 1)
   if (MULTI.size > 1) return renderBulk()
   const i = byName[S.sel], v = OLD[S.stageV] && !OLD[S.stageV](i) ? 'filled' : S.stageV
-  const dark = S.stage === 'dark' ? ' dark' : '', pinned = S.pins.includes(i.n), used = usedIn(i.n)
+  const dark = S.stage === 'dark' ? ' dark' : '', used = usedIn(i.n)
   const probs = i.t.filter(isProblem), notes = i.t.filter(t => !isProblem(t))
   const chev = d => `<svg width="16" height="16" viewBox="0 0 24 24"><path d="${d}"/></svg>`
   const strip = cls => `<div class="strip ${cls}">${[16, 20, 24, 32, 48].map(px =>
@@ -668,7 +781,6 @@ function renderInspector() {
         <button class="tool" data-step="1" aria-label="Next icon">${chev('M9 6L15 12L9 18')}</button>
       </div>
       <div class="tools">
-        <button class="tool" data-pin aria-pressed="${pinned}">${pinned ? 'In compare' : 'Add to compare'}</button>
         ${i.x ? '' : `<button class="tool" data-download="${OLD[v] ? 'filled' : v}" title="Download the flattened ${OLD[v] ? 'filled' : v} SVG, as shipped" aria-label="Download flattened SVG">${chev('M12 4V15M7 10L12 15L17 10M5 20H19')}</button>
         <a class="tool" href="svg/${i.n}.${OLD[v] ? 'filled' : v}.svg" download title="Download the editable ${OLD[v] ? 'filled' : v} source SVG, with live strokes (drawn at 2 px corner radius)" aria-label="Download editable SVG">${chev('M4 20L8 19L19 8L16 5L5 16Z M14 7L17 10')}</a>`}
       </div>
@@ -683,8 +795,8 @@ function renderInspector() {
       <label><input type="checkbox" data-toggle="rules" ${S.rules ? 'checked' : ''}>Pixel grid</label>
       <label><input type="checkbox" data-toggle="ghost" ${S.ghost ? 'checked' : ''} ${i.m ? '' : 'disabled'}>MDI overlay</label>
     </div>
-    <div data-t="preview" class="trio">${['mdi', 'ms', 'filled', 'stroked'].map(k => `<button data-stagev="${k}" aria-pressed="${k === v}" ${OLD[k] && !OLD[k](i) ? 'disabled' : ''} ${k === 'ms' && i.ms ? `title="Material Symbols Rounded: ${i.ms}"` : ''}>
-      <span class="stage${dark}">${use(i.n, k, 56) || `<span class="none">Not in ${LABEL[k]}</span>`}</span>${LABEL[k]}</button>`).join('')}</div>
+    <div data-t="preview" class="trio">${VARS.map(k => `<button data-stagev="${k}" aria-pressed="${k === v}" ${OLD[k] && !OLD[k](i) ? 'disabled' : ''} ${k === 'ms' && i.ms ? `title="Material Symbols Rounded: ${i.ms}"` : ''}>
+      ${look(i.n, k, dark)}${LABEL[k]}</button>`).join('')}</div>
     <section data-t="preview"><h3>Real size · ${LABEL[v]}</h3><div class="strips">${strip('')}${strip('dark')}</div></section>
     <section data-t="preview"><h3>In a tile card</h3><div class="tiles">${tile('')}${tile('dark')}</div></section>
     ${i.a ? `<section data-t="preview"><h3>Motion</h3><div class="strips"><div class="strip${dark}"><figure>${moving(i.n, OLD[v] ? 'filled' : v, 64)}</figure></div></div>
@@ -752,49 +864,190 @@ function reviewTab(n) {
   return `<section data-t="review"><div class="thread">${thread}</div>${composer}${x ? `<p class="ok" style="margin-top:12px"><a class="link" href="${x.url}" target="_blank" rel="noopener">Open the issue on GitHub</a></p>` : ''}</section>`
 }
 
-// [icon, name, state, tone, level%] - tone decides the colour; no tone means idle
-const TONE = {light: '#f5a524', heat: '#f76b15', cool: '#2b9af9', media: '#8e5cf7', cover: '#12a594', ok: '#2f9e44', warn: '#e5484d', power: '#e9a100'}
+// Domain colours, as in the summary bar
+const TONE = {light: '#f5a524', heat: '#f76b15', cool: '#2b9af9', media: '#2b9af9', cover: '#926bc7', ok: '#2f9e44', warn: '#e5484d', power: '#e9a100'}
+// Modelled on the home summaries dashboard: a Home page of areas by floor, and an area page of device cards by kind.
+// Summary: [icon, label, value, tone]. Area: {i: icon, n: name, s: climate line, on: [[icon, count, tone]]} or {…, t: temperature, h: humidity} when nothing is on.
+// Device card: [artwork key, name, state, on, pictogram of the control the main entity lends it (none = it only reports)]
 const DASH = {
-  badges: [['lightbulb', '3 lights on', 'light'], ['thermometer', '21.5 °C', 'heat'], ['lock', 'Locked', 'ok'], ['motion-sensor', 'Motion in hallway', 'warn'], ['flash', '1.4 kW', 'power']],
-  sections: [
-    ['Favourites', [['lightbulb', 'Living room lights', 'On · 80%', 'light', 80], ['thermostat', 'Thermostat', 'Heating · 21.5 °C', 'heat'],
-      ['lock', 'Front door', 'Locked', 'ok'], ['shield-check', 'Alarm', 'Armed home', 'ok']]],
-    ['Living room', [['lightbulb', 'Ceiling', 'On · 80%', 'light', 80], ['lightbulb', 'Floor lamp', 'Off'], ['television', 'TV', 'Playing', 'media'],
-      ['speaker', 'Speaker', 'Idle'], ['blinds', 'Blinds', 'Open · 60%', 'cover', 60], ['motion-sensor', 'Motion', 'Clear']]],
-    ['Kitchen', [['lightbulb', 'Worktop', 'On · 45%', 'light', 45], ['power-socket', 'Coffee machine', 'On · 1.2 kW', 'power'], ['thermometer', 'Temperature', '22.1 °C'],
-      ['water', 'Humidity', '48%'], ['fan', 'Extractor', 'Off'], ['window-closed', 'Window', 'Closed']]],
-    ['Bedroom', [['lightbulb', 'Bedside', 'Off'], ['fan', 'Ceiling fan', 'On · Low', 'cool'], ['blinds', 'Blinds', 'Closed'],
-      ['thermometer', 'Temperature', '19.4 °C'], ['door', 'Door', 'Closed'], ['robot-vacuum', 'Vacuum', 'Docked']]],
-    ['Security', [['lock', 'Front door', 'Locked', 'ok'], ['lock-open', 'Garage', 'Unlocked', 'warn'], ['cctv', 'Driveway', 'Recording', 'media'],
-      ['motion-sensor', 'Hallway', 'Detected', 'warn'], ['door', 'Back door', 'Open', 'warn'], ['bell', 'Doorbell', 'Idle']]],
-    ['Energy and system', [['flash', 'Power now', '1.4 kW', 'power'], ['battery', 'Home battery', '76%', 'ok', 76], ['white-balance-sunny', 'Solar', '3.1 kW', 'light'],
-      ['wifi', 'Network', 'Online', 'ok'], ['harddisk', 'Storage', '62% used'], ['download', 'Updates', '2 available', 'cool']]],
+  summary: [['lightbulb', 'Lights', '12 on', 'light'], ['thermostat', 'Climate', '13.6 – 41.7 °', 'heat'], ['shield-check', 'Security', '5 open', 'ok'],
+    ['speaker', 'Media players', '6 playing', 'media'], ['wrench', 'Maintenance', '3 problems'], ['flash', 'Energy', '1.51 kW now', 'power']],
+  floors: [
+    ['home-floor-0', 'Ground floor', [
+      {i: 'sofa', n: 'Living room', s: '25.9 ° · 63 %', on: [['lightbulb', 1, 'light'], ['speaker', 2, 'media']]},
+      {i: 'silverware-fork-knife', n: 'Kitchen', s: '27.6 ° · 56 %', on: [['lightbulb', 2, 'light']]},
+      {i: 'table-chair', n: 'Dining room', s: '25.5 ° · 61 %', on: [['lightbulb', 1, 'light'], ['speaker', 1, 'media']]},
+      {i: 'door', n: 'Hallway', s: '26.8 ° · 57 %', on: [['door-open', 2, 'cool']]},
+      {i: 'washing-machine', n: 'Laundry', s: '29.2 ° · 61 %', on: [['lightbulb', 1, 'light']]},
+      {i: 'garage', n: 'Garage', s: '22.3 ° · 71 %', on: [['wrench', 2]]},
+      {i: 'umbrella', n: 'Terrace', t: '13.6°', h: '47 %'},
+      {i: 'flower', n: 'Garden', s: '41.7 ° · 38 %', on: [['wrench', 1]]}]],
+    ['home-floor-1', 'First floor', [
+      {i: 'bed', n: 'Bedroom', t: '28.2°', h: '72 %'},
+      {i: 'teddy-bear', n: 'Kids room', s: '39 %', on: [['lightbulb', 1, 'light'], ['door-open', 1, 'cool']]},
+      {i: 'bathtub', n: 'Bathroom', t: '19.8°', h: '60 %'},
+      {i: 'desk', n: 'Office', t: '21°', h: '45 %'},
+      {i: 'hanger', n: 'Walk-in closet', t: '23.3°', h: '53 %'}]],
+    ['home-floor-negative-1', 'Basement', [
+      {i: 'tools', n: 'Workshop', s: '24.6 ° · 33 %', on: [['lightbulb', 1, 'light']]},
+      {i: 'server', n: 'Server room', t: '16.6°', h: '54 %'},
+      {i: 'dumbbell', n: 'Home gym', s: '25.1 ° · 41 %', on: [['speaker', 1, 'media']]}]],
   ],
+  // the areas you can open from Home, by name: their device cards by kind. The summary bar and the area card's counts come from these.
+  rooms: {
+    'Living room': [
+      ['Lights', [['lamp', 'Floor lamp', 'On · 80 %', true, 'lightbulb'], ['pendant', 'Ceiling pendant', 'On · 45 %', true, 'lightbulb'], ['bulb', 'Reading light', 'Off', false, 'lightbulb']]],
+      ['Climate', [['thermostat', 'Thermostat', 'Heating · 20.5 °C', true, 'fire'], ['fan', 'Fan', 'On · Low', true, 'fan'], ['purifier', 'Air purifier', 'Off', false, 'air-purifier']]],
+      ['Media', [['tv', 'TV', 'Playing', true, 'pause'], ['speaker', 'Soundbar', 'Playing', true, 'pause']]],
+      ['Covers and locks', [['blind', 'Blinds', 'Open', true, 'blinds-horizontal'], ['lock', 'Patio door', 'Locked', true, 'lock']]],
+      ['Switches and plugs', [['plug', 'Lamp plug', 'On · 8 W', true, 'power-plug'], ['vacuum', 'Robot vacuum', 'Docked', false, 'play']]],
+      ['Sensors', [['air', 'Air quality', 'PM2.5 · 8 µg/m³', true], ['motion', 'Motion', 'Clear', true], ['smoke', 'Smoke alarm', 'Clear', true]]]],
+    'Kitchen': [
+      ['Lights', [['pendant', 'Island pendant', 'On · 60 %', true, 'lightbulb'], ['bulb', 'Ceiling light', 'On · 100 %', true, 'lightbulb']]],
+      ['Media', [['speaker', 'Kitchen speaker', 'Off', false, 'play']]],
+      ['Switches and plugs', [['plug', 'Coffee maker', 'Off · 0 W', false, 'coffee-maker']]],
+      ['Sensors', [['smoke', 'Smoke alarm', 'Clear', true], ['air', 'Air quality', 'CO₂ · 640 ppm', true]]]],
+    'Hallway': [
+      ['Security', [['lock', 'Front door', 'Unlocked', true, 'lock'], ['doorbell', 'Doorbell', 'Idle', true], ['camera', 'Porch camera', 'Recording', true, 'cctv'], ['motion', 'Motion', 'Detected', true]]],
+      ['Lights', [['bulb', 'Hall light', 'Off', false, 'lightbulb']]]],
+    'Laundry': [
+      ['Lights', [['bulb', 'Ceiling light', 'On · 100 %', true, 'lightbulb']]],
+      ['Appliances', [['washer', 'Washing machine', 'Running · 42 min left', true, 'pause'], ['plug', 'Dryer plug', 'Off · 0 W', false, 'power-plug']]],
+      ['Sensors', [['meter', 'Energy meter', '1.2 kW', true]]]],
+    'Bedroom': [
+      ['Lights', [['lamp', 'Bedside lamp', 'Off', false, 'lightbulb'], ['pendant', 'Ceiling light', 'Off', false, 'lightbulb']]],
+      ['Climate', [['thermostat', 'Thermostat', 'Idle · 18 °C', true, 'thermostat'], ['purifier', 'Air purifier', 'On · Sleep', true, 'air-purifier']]],
+      ['Covers and locks', [['blind', 'Blinds', 'Closed', false, 'blinds-horizontal']]]],
+    'Office': [
+      ['Lights', [['lamp', 'Desk lamp', 'Off', false, 'lightbulb']]],
+      ['Climate', [['fan', 'Fan', 'Off', false, 'fan']]],
+      ['Switches and plugs', [['plug', 'Monitor plug', 'On · 34 W', true, 'power-plug']]],
+      ['Network', [['hub', 'Hub', 'Online', true]]]],
+  },
 }
-function dashboard(v, label) {
-  const tile = ([n, name, state, tone, lvl]) => !byName[n] || byName[n].x ? '' :
-    `<button class="dtile${tone ? ' on' : ''}" data-n="${n}" aria-current="${n === S.sel}" style="--c:${TONE[tone] || ''}${lvl ? `;--v:${lvl}%` : ''}" title="${n}">
-      <i>${tone ? moving(n, v, 32) : use(n, v, 32)}</i><span><b>${name}</b><small>${state}</small></span>${lvl ? '<span class="lvl"></span>' : ''}</button>`
-  return `<div><p class="dash-label">${label}</p><div class="dash">
-    <div class="dash-top"><h2>Home</h2><span>Wednesday, 25 November</span></div>
-    <div class="badges">${DASH.badges.filter(b => byName[b[0]] && !byName[b[0]].x).map(([n, text, tone]) =>
-      `<span class="badge" style="--c:${TONE[tone]}">${use(n, v, 20)}${text}</span>`).join('')}</div>
-    <div class="dash-sections">${DASH.sections.map(([title, tiles]) =>
-      `<section><h3>${title}</h3><div class="dtiles">${tiles.map(tile).join('')}</div></section>`).join('')}</div>
-  </div></div>`
+// the dashboard rings the selected icon until you click it again; the inspector keeps showing it. Not saved.
+let DESEL = false
+const cur = n => !DESEL && n === S.sel
+// device cards switched on or off in this visit, by room and name. Not saved.
+const FLIPPED = new Set()
+const cardOn = (room, c) => c[3] !== FLIPPED.has(room + '/' + c[1])
+const onIn = (room, group) => (DASH.rooms[room].find(g => g[0] === group)?.[1] || []).filter(c => cardOn(room, c)).length
+// the device frames: the CSS pixels of their screen
+const FRAMES = {laptop: [1280, 800], tablet: [820, 1180], phone: [390, 844]}
+// the places the dashboard's navigation offers, the same on the rail and the tab bar. Only Home has pages; the others pick their pictogram.
+const NAV = [['home', 'Home'], ['thermostat', 'Climate'], ['flash', 'Energy'], ['play-circle', 'Media'], ['shield-home', 'Security']]
+function dashboard(v) {
+  const ok = n => byName[n] && !byName[n].x
+  const nav = `<nav class="rail" aria-label="Dashboard"><time>14:32</time><span class="navs">${NAV.filter(([n]) => ok(n)).map(([n, l]) =>
+      `<button class="navi${n === 'home' ? ' on' : ''}" data-n="${n}" ${n === 'home' ? 'data-room=""' : ''} aria-current="${cur(n)}" title="${n}">${use(n, v, 30)}${l}</button>`).join('')}</span>
+    <span class="out">${ok('weather-partly-cloudy') ? use('weather-partly-cloudy', v, 26) : ''}13.6°<small>Outside</small></span>
+    <span class="me" title="Profile">${ok('account') ? use('account', v, 24) : ''}<img src="avatar.png" alt="Profile" onerror="this.remove()"></span></nav>`
+  const pick = (n, cls) => `<button class="${cls}" data-n="${n}" aria-current="${cur(n)}" title="${n}"`
+  const summary = items => `<div class="dsum">${items.filter(i => ok(i[0])).map(([n, l, val, tone]) =>
+    `${pick(n, 'sumi')} style="--c:${TONE[tone] || ''}">${use(n, v, 24)}<b>${l}</b><small>${val}</small></button>`).join('')}</div>`
+  const icon = (n, px) => ok(n) ? `<span data-n="${n}" aria-current="${cur(n)}" title="${n}">${use(n, v, px)}</span>` : ''
+  // an area with a page opens it; its counts are live. Elsewhere the card is only a picture, and its pictogram picks the icon.
+  const area = a => {
+    const R = DASH.rooms[a.n], [t, h] = a.t ? [a.t, a.h] : a.s.split(' · ')
+    const on = R ? [['lightbulb', onIn(a.n, 'Lights'), 'light'], ['speaker', onIn(a.n, 'Media'), 'media']].filter(o => o[1]) : a.on
+    return `<${R ? `button data-room="${a.n}"` : 'div'} class="acard"><span class="top"><span style="min-width:0"><b>${a.n}</b>${a.s ? `<small>${a.s}</small>` : ''}</span>${icon(a.i, 28)}</span>
+    ${on?.length ? `<span class="well">${on.filter(o => ok(o[0])).map(([n, c, tone]) => `<span style="--c:${TONE[tone] || ''}">${use(n, v, 20)}${c}</span>`).join('')}</span>`
+      : `<span><span class="big">${t}</span>${h ? `<small>Humidity ${h}</small>` : ''}</span>`}</${R ? 'button' : 'div'}>`
+  }
+  // The device card: artwork, name, state, and the main entity's control. Artwork and control share the state colour.
+  // A card with a control switches on and off; the control itself picks its pictogram.
+  const card = room => c => {
+    const [k, name, state, , n] = c, on = cardOn(room, c)
+    return `<div class="dcard" ${n ? `data-power="${room}/${name}" role="switch" aria-checked="${on}" tabindex="0"` : ''} style="--state:${on ? DEVICES[k].state : OFF}">
+      ${art(k, 48, {off: !on})}<div class="txt"><b>${name}</b><small>${on === c[3] ? state : on ? 'On' : 'Off'}</small></div>
+      ${n && ok(n) ? `${pick(n, 'sc')}>${use(n, v, 24)}</button>` : ''}</div>`
+  }
+  const room = S.room
+  if (DASH.rooms[room]) {
+    const [, fn, areas] = DASH.floors.find(f => f[2].some(a => a.n === room)), a = areas.find(a => a.n === room), groups = DASH.rooms[room], has = g => groups.some(x => x[0] === g)
+    const lights = onIn(room, 'Lights'), media = onIn(room, 'Media')
+    return `<div class="shell">${nav}<div class="dash-page" style="--cols:${Math.min(3, Math.max(2, groups.length))}"><button class="back" data-back>${ok('arrow-left') ? use('arrow-left', v, 20) : '‹'}${fn}</button><h2>${room}</h2>${summary([
+      has('Lights') && ['lightbulb', 'Lights', lights ? `${lights} on` : 'All off', 'light'],
+      ['thermostat', 'Climate', a.s || `${a.t} · ${a.h}`, 'heat'],
+      (has('Security') || has('Covers and locks')) && ['shield-check', 'Security', 'All secure', 'ok'],
+      has('Media') && ['speaker', 'Media players', media ? `${media} playing` : 'Off', 'media']].filter(Boolean))}
+      ${groups.map(([g, cards]) => `<h3 class="grp">${g}</h3><div class="dgrid">${cards.map(card(room)).join('')}</div>`).join('')}</div></div>`
+  }
+  return `<div class="shell">${nav}<div class="dash-page"><small>Good afternoon</small><h2>Home</h2>${summary(DASH.summary)}
+      ${DASH.floors.map(([fi, fn, areas]) => `<h3>${ok(fi) ? use(fi, v, 18) : ''}${fn}</h3><div class="agrid">${areas.map(area).join('')}</div>`).join('')}</div></div>`
 }
 function renderDash() {
-  $('main').innerHTML = `<div class="dashes">${dashboard(S.variant, LABEL[S.variant] + ' set')}${OLD[S.show] ? dashboard(S.show, S.show === 'mdi' ? 'Material Design Icons' : 'Material Symbols Rounded') : ''}</div>`
+  const page = `<div class="dash">${dashboard(OLD[S.show] ? S.show : S.variant)}</div>`, F = FRAMES[S.frame]
+  const top = document.querySelector('.device .dash')?.scrollTop  // the screen keeps its scroll when a card is switched
+  $('main').innerHTML = F ? `<div class="fit"><div class="device ${S.frame}" style="--w:${F[0]}px;--h:${F[1]}px">${page}</div></div>` : page
+  const screen = document.querySelector('.device .dash')
+  if (top && screen) screen.scrollTop = top
+}
+// a device frame is drawn at its real size and scaled down as a whole until it fits the view
+function fitFrame() {
+  const f = document.querySelector('.fit'), d = f?.firstElementChild
+  if (!d) return
+  const main = $('main'), H = (scroller() === main ? main.clientHeight : innerHeight) - (main.querySelector('.fbar')?.offsetHeight || 0) - 48
+  const W = d.offsetWidth + (S.frame === 'laptop' ? 180 : 0), cs = getComputedStyle(main), k = Math.min(1, (main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / W, H / (d.offsetHeight + 18))
+  d.style.transform = `scale(${k})`
+  d.style.marginLeft = S.frame === 'laptop' ? 90 * k + 'px' : ''
+  Object.assign(f.style, {width: W * k + 'px', height: (d.offsetHeight + 18) * k + 'px'})
+}
+addEventListener('resize', fitFrame)
+// a card, key or summary in the mock that leads nowhere says so instead of doing nothing
+function notDesigned() {
+  document.querySelector('.nd')?.remove()
+  const screen = (document.querySelector('.device .dash') || document.querySelector('.dash')).getBoundingClientRect()
+  const bar = $('main').querySelector('.fbar')?.getBoundingClientRect().bottom || 0
+  const chip = Object.assign(document.createElement('div'), {className: 'nd', textContent: 'Not designed yet', role: 'status'})
+  chip.style.left = screen.left + screen.width / 2 + 'px'
+  chip.style.top = Math.max(screen.top, bar) + (S.frame === 'phone' ? 56 * screen.width / 390 : 0) + 12 + 'px'
+  document.body.append(chip)
+  chip.addEventListener('animationend', () => chip.remove())
+  setTimeout(() => chip.remove(), 2000)  // when reduced motion leaves no animation to end
 }
 
+// the header of Motion and Devices: a title, why the drawings exist, then principles as [figure, title, text]
+const intro = (title, lead, count, items, aside = '') => `<header class="intro"><div class="intro-top"><div style="flex:1"><h2>${title}</h2><p class="lead">${lead}</p><p class="count">${count}</p></div>${aside}</div>
+  <div class="principles">${items.map(([fig, t, p]) => `<div class="principle">${fig ? `<figure>${fig}</figure>` : ''}<b>${t}</b><p>${p}</p></div>`).join('')}</div></header>`
+
 function renderMotion() {
-  const v = S.variant, list = ICONS.filter(i => i.a)
-  $('main').innerHTML = `<div class="motion-head"><p>${list.length} icons with moving parts. The body of each icon stays put; only the part that explains what the thing does moves.</p>
-      <button class="tool" data-pause aria-pressed="${document.body.classList.contains('paused')}">Pause</button></div>
+  const v = S.variant, list = ICONS.filter(i => i.a), ex = n => byName[n]?.a ? n : list[0].n
+  $('main').innerHTML = intro('Motion shows that something is running',
+      'A few icons can move while what they stand for is active: a fan that is on, a bell that is ringing, a vacuum that is cleaning, a download in progress. The movement is a status you can read from across the room, not decoration.',
+      `${list.length} icons with moving parts. Pick one to open it.`, [
+      [moving(ex('fan'), v, 40), 'Only while it runs', 'Motion is for an active state. Anything idle or off shows the still icon.'],
+      [moving(ex('bell-ring'), v, 40), 'Only the part that does the job', 'Blades spin, waves light up, a bell swings. The body never fades, slides or scales.'],
+      [use(ex('fan'), v, 40), 'Complete when still', 'The static icon carries the full meaning on its own; motion only adds to it.'],
+      ['', 'Calm on request', 'Every animation stops when the viewer has asked for reduced motion.']],
+      `<button class="tool" data-pause aria-pressed="${document.body.classList.contains('paused')}">Pause</button>`) + `
     <div class="motions">${list.map(i => `<button data-n="${i.n}" aria-current="${i.n === S.sel}">
       <span class="stage${S.stage === 'dark' ? ' dark' : ''}">${moving(i.n, v, 96)}</span>
       <span class="real"><span class="stage">${moving(i.n, v, 24)}</span><span class="stage dark">${moving(i.n, v, 24)}</span></span>
       <b>${i.n}</b><small>${esc(i.a)}</small></button>`).join('')}</div>`
+}
+
+// a pictogram inside a device drawing: the same built path the icon cells use
+const glyph = (n, x, y, s, cls = 'mark thin', variant = 0) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24"><path class="${cls}" d="${
+  document.getElementById(`${n}-${variant ? 'stroked' : 'filled'}`).querySelector('path').getAttribute('d')}"/></svg>`
+// Device artwork for the device card: each device on and off, its sizes, and the pictograms of its entities
+function renderDevices() {
+  const q = S.q.trim().toLowerCase()
+  const list = Object.entries(DEVICES).filter(([k, d]) => !q || [k, d.name, d.trait, d.main[0], ...d.ents.map(e => e[0])].some(t => t.toLowerCase().includes(q)))
+  const chip = ([n, l], main) => byName[n] ? `<button class="echip${main ? ' main' : ''}" data-n="${n}" aria-current="${n === S.sel}" title="${n}">${use(n, main ? 'filled' : 'stroked', 16)}${l}</button>` : ''
+  const ex = k => art(k, 48) + art(k, 48, {off: true})
+  $('main').innerHTML = intro(`<span class="poc">Proof of concept</span>Devices are drawn as the thing you own`,
+      `A pictogram stands for an idea: a feature, a reading, a state. A device is a physical object you bought and put somewhere, so its card shows what it looks like. You spot your fan, your lock or your TV before you read a word. These drawings test the idea on ${Object.keys(DEVICES).length} common devices; they are not part of the icon set yet.`,
+      `${list.length} devices. The chips under each one are the pictograms of its entities, the primary one first; pick one to open it.`, [
+      [art('plug', 48), 'Two tints of one colour', 'A line in the state colour and a light tint for the body. The colour comes from the primary entity: amber for lights and power, blue for media, orange for heating.'],
+      [ex('fan'), 'One trait carries the state', 'The part that says what the device does is solid colour: the fan’s blades, the thermostat’s dial, the lock’s thumb turn. When the device turns off it empties.'],
+      [ex('lock'), 'It matches the pictogram', 'The trait shows the same thing as the primary entity’s pictogram, and that entity is solid in lists too, so drawing and list point at the same part.'],
+      [art('tv', 32) + art('tv', 48), 'Readable small, richer large', 'Drawn on a 48 grid for the device card. Fine detail lines appear only from 72 px, in a device page header.']]) + `
+    <div class="arts">${list.map(([k, d]) => `<article class="artcard" style="--state:${d.state}">
+      <div class="arts-big">${art(k, 96)}${art(k, 96, {off: true})}</div>
+      <div class="arts-real" title="32 and 48 px, off, unavailable">${[32, 48].map(z => art(k, z)).join('')}${art(k, 48, {off: true})}${art(k, 48, {off: true, unavail: true})}</div>
+      <h3>${d.name}</h3><dl><dt>Main trait</dt><dd>${d.trait}</dd><dt>Used when</dt><dd>${d.rule}</dd></dl>
+      <div class="echips">${chip(d.main, true)}${d.ents.map(e => chip(e)).join('')}</div></article>`).join('')}</div>`
 }
 
 // what counts as a problem to fix, in the order the worklist shows it, with the colour that marks it on the icon; everything else in the lint notes is a note
@@ -832,26 +1085,52 @@ function renderIssues() {
         <p>Listed in <code>waivers.json</code>. These do not fail the build. Hover an icon for the reason.</p>${issueGrid(waivedIcons, isWaived)}</section>` : ''}</div>`
 }
 
+// RULES.md in three parts, one tab each: the intro stays on top, the tab shows one part. The rules the build can see in use sit under Pictograms.
 function renderRules() {
-  const used = Object.keys(RULE).filter(ruleCount)
-  $('main').innerHTML = `<article class="doc"><h2 style="margin-top:0">Rules in use</h2>
-    <p>What the build can see each icon doing. Pick one to list the icons that use it.</p>
-    <div class="rulelist wide">${used.map(id => `<button data-rule="${id}"><span>${RULE[id]}</span><small class="num">${ruleCount(id)}</small></button>`).join('')}</div>
-    <div style="height:48px"></div>${$('rules').innerHTML}</article>`
+  const used = Object.keys(RULE).filter(ruleCount), intro = [], parts = []
+  for (const el of $('rules').content.children) el.tagName === 'H2' ? parts.push({id: el.id, name: el.textContent, els: []}) : (parts.at(-1)?.els || intro).push(el.outerHTML)
+  const part = parts.find(p => p.id === S.rpart) || parts[0]
+  const inUse = `<h3>Rules in use</h3><p>What the build can see each icon doing. Pick one to list the icons that use it.</p>
+    <div class="rulelist wide">${used.map(id => `<button data-rule="${id}"><span>${RULE[id]}</span><small class="num">${ruleCount(id)}</small></button>`).join('')}</div>`
+  const count = p => (p.els.join('').match(/<li>/g) || []).length
+  $('main').innerHTML = `<article class="doc rules">${intro.join('')}
+    <div class="seg nav tabs rtabs" data-key="rpart" role="tablist" aria-label="Rules">${parts.map(p => `<button data-v="${p.id}" role="tab" aria-selected="${p === part}">${p.name}<b>${count(p)}</b></button>`).join('')}</div>
+    ${part.els[0]}${part.id === 'rules-pictograms' ? inUse : ''}${part.els.slice(1).join('')}</article>`
 }
 
 function sync() {
   document.querySelectorAll('.seg[data-key]').forEach(g => g.querySelectorAll('button').forEach(b =>
     b.setAttribute('aria-pressed', String(S[g.dataset.key]) === b.dataset.v)))
 }
+// Pictograms draws its grid a chunk at a time: laying out all 5,000 cells at once takes seconds
+let LAZY = null  // {blocks: groups of icons, draw: block -> html, at: next block to draw}
+const scroller = () => getComputedStyle($('main')).overflowY === 'auto' ? $('main') : document.scrollingElement
+function grow() {
+  if (!LAZY || LAZY.at >= LAZY.blocks.length) return false
+  let html = '', k = 0
+  while (k < 240 && LAZY.at < LAZY.blocks.length) { const b = LAZY.blocks[LAZY.at++]; k += b.length; html += LAZY.draw(b) }
+  $('cells').insertAdjacentHTML('beforeend', html)
+  return true
+}
+// draw until the grid runs a screen past the window's bottom, or until icon n is drawn; top puts back the scroll a redraw found
+function fill(top, n) {
+  if (n && !LAZY?.blocks.some(b => b.some(i => i.n === n))) return  // not in this view: drawing it all would not find it
+  const sc = scroller()
+  do if (top !== undefined) sc.scrollTop = top
+  while ((n ? !document.querySelector(`#cells [data-n="${n}"]`) : sc.scrollTop < top || $('more')?.getBoundingClientRect().top < 2 * innerHeight) && grow())
+}
+document.addEventListener('scroll', () => fill(), {capture: true, passive: true})
 function render(what = 'all') {
   document.documentElement.dataset.theme = S.theme
-  $('pincount').textContent = S.pins.length || ''
   $('issuecount').textContent = problemIcons().length || ''
   if (what !== 'ins') {
-    ;({compare: renderCompare, rules: renderRules, dash: renderDash, motion: renderMotion, issues: renderIssues}[S.mode] || renderBrowse)()
-    // Browse builds its own options row; the other views get one with just the shared options
-    if (S.mode !== 'browse') $('main').insertAdjacentHTML('afterbegin', `<div class="fbar"><div class="filters opts">${S.mode === 'dash' ? MDIOPT : ''}${LOOK}</div></div>`)
+    const top = scroller().scrollTop
+    LAZY = null
+    ;({rules: renderRules, dash: renderDash, motion: renderMotion, artwork: renderDevices, issues: renderIssues}[S.mode] || renderBrowse)()
+    // Pictograms builds its own options row; the other views get one with just the shared options
+    if (S.mode !== 'browse') $('main').insertAdjacentHTML('afterbegin', `<div class="fbar"><div class="filters opts">${S.mode === 'dash' ? DASHOPT : ''}${S.mode === 'artwork' ? THEME : LOOK}</div></div>`)
+    fill(top)
+    fitFrame()
     paint()
   }
   renderInspector()
@@ -862,7 +1141,8 @@ function render(what = 'all') {
 
 // mark the multi-selection in whatever view is showing, without redrawing it
 const paint = () => document.querySelectorAll('#main [data-n]').forEach(c => c.classList.toggle('picked', MULTI.has(c.dataset.n)))
-const shown = () => [...new Set([...document.querySelectorAll('#main [data-n]')].map(c => c.dataset.n))]
+// every icon the view shows, in its order, drawn yet or not
+const shown = () => LAZY ? ordered().map(i => i.n) : [...new Set([...document.querySelectorAll('#main [data-n]')].map(c => c.dataset.n))]
 function pick(names) {
   touched = true
   MULTI.clear()
@@ -882,22 +1162,18 @@ const rangeMulti = n => {
   if (b < 0) return toggleMulti(n)  // not in the view, e.g. a chip in the inspector
   pick(list.slice(Math.min(a, b), Math.max(a, b) + 1))
 }
-function pinAll() {
-  const all = [...MULTI].every(n => S.pins.includes(n))
-  S.pins = all ? S.pins.filter(p => !MULTI.has(p)) : [...new Set([...S.pins, ...MULTI])]
-  render()
-}
 function select(n, scroll) {
   touched = true
+  DESEL = false
   S.sel = n
   MULTI.clear()
   paint()
-  document.querySelectorAll('.cell,.dtile,.motions button').forEach(c => c.setAttribute('aria-current', c.dataset.n === n))
-  if (scroll) document.querySelector(`.cell[data-n="${n}"]`)?.scrollIntoView({block: 'nearest'})
+  document.querySelectorAll('.cell,.motions button,.echip,.dash [data-n]').forEach(c => c.setAttribute('aria-current', c.dataset.n === n))
+  if (scroll) { fill(undefined, n); document.querySelector(`.cell[data-n="${n}"]`)?.scrollIntoView({block: 'nearest'}) }
   render('ins')
 }
 function step(by) {
-  const list = S.mode === 'compare' ? S.pins.map(n => byName[n]) : ordered()
+  const list = ordered()
   if (!list.length) return
   const at = list.findIndex(i => i.n === S.sel)
   select(list[(at + by + list.length) % list.length].n, true)
@@ -911,13 +1187,10 @@ function download(n, v) {
   a.click()
   URL.revokeObjectURL(a.href)
 }
-function togglePin(n) {
-  S.pins = S.pins.includes(n) ? S.pins.filter(p => p !== n) : [...S.pins, n]
-  render()
-}
-
 document.addEventListener('click', e => {
-  const t = e.target.closest('button,[data-n]')
+  const inert = e.target.closest('.dash :is(.acard,.dcard,.sumi,.navi,.me,.out,time)')
+  if (inert && !inert.matches('[data-room],[data-power]')) notDesigned()
+  let t = e.target.closest('button,[data-n],[data-power]')
   if (!t) return
   const seg = t.closest('.seg[data-key]')
   if (seg) {
@@ -931,7 +1204,6 @@ document.addEventListener('click', e => {
   if ('signout' in t.dataset) return signOut()
   if ('post' in t.dataset) return postComment(targets(), draftKey())
   if ('clearmulti' in t.dataset) return pick([])
-  if ('pinall' in t.dataset) return pinAll()
   if ('copynames' in t.dataset) return navigator.clipboard.writeText([...MULTI].join('\n')).then(() => { t.textContent = 'Copied' }, () => { t.textContent = 'Could not copy' })
   if (t.dataset.filter) { S.filter = t.dataset.filter; return render() }
   if (t.dataset.uses) { Object.assign(S, {uses: t.dataset.uses, mode: 'browse', filter: 'all', q: ''}); $('q').value = ''; return render() }
@@ -941,14 +1213,22 @@ document.addEventListener('click', e => {
   if ('reset' in t.dataset) { Object.assign(S, FDEF); $('q').value = ''; return render() }
   if (t.dataset.cat) { Object.assign(S, {cat: t.dataset.cat, uses: '', rule: '', mode: 'browse', filter: 'all', q: ''}); $('q').value = ''; return render() }
   if ('animate' in t.dataset) { S.animate = !S.animate; return render() }
-  if (t.dataset.unpin) return togglePin(t.dataset.unpin)
   if ('pause' in t.dataset) { t.setAttribute('aria-pressed', document.body.classList.toggle('paused')); return }
   if (t.dataset.step) return step(+t.dataset.step)
-  if ('pin' in t.dataset) return togglePin(S.sel)
   if (t.dataset.download) return download(S.sel, t.dataset.download)
   if (t.dataset.stagev) { S.stageV = t.dataset.stagev; return render('ins') }
-  if (t.dataset.n) return e.metaKey || e.ctrlKey ? toggleMulti(t.dataset.n) : e.shiftKey ? rangeMulti(t.dataset.n)
-    : e.altKey ? togglePin(t.dataset.n) : select(t.dataset.n, true)
+  if (t.dataset.room !== undefined || 'back' in t.dataset) {
+    S.room = t.dataset.room || ''
+    render()
+    return document.querySelector('.device .dash, #main')?.scrollTo(0, 0)
+  }
+  // in the dashboard, a second plain click on the ringed icon takes the ring off
+  const again = t.dataset.n && t.closest('.dash') && !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) && t.dataset.n === S.sel && t.getAttribute('aria-current') === 'true'
+  if (t.dataset.n && t.closest('.dash')) DESEL = again
+  if (again && !t.matches('.sc')) return document.querySelectorAll('.dash [aria-current=true]').forEach(c => c.setAttribute('aria-current', false))
+  if (t.matches('.sc') && t.closest('[data-power]')) { touched = true; S.sel = t.dataset.n; MULTI.clear(); t = t.closest('[data-power]') }  // the control switches its card too
+  if (t.dataset.power) { FLIPPED.has(t.dataset.power) ? FLIPPED.delete(t.dataset.power) : FLIPPED.add(t.dataset.power); return render() }
+  if (t.dataset.n) return e.metaKey || e.ctrlKey || e.altKey ? toggleMulti(t.dataset.n) : e.shiftKey ? rangeMulti(t.dataset.n) : select(t.dataset.n, true)
 })
 document.addEventListener('change', e => {
   if (e.target.dataset.toggle) { S[e.target.dataset.toggle] = e.target.checked; render('ins') }
@@ -963,15 +1243,15 @@ document.addEventListener('input', e => { if (e.target.id === 'draft') DRAFT[dra
 document.addEventListener('keydown', e => {
   if (e.target.id === 'draft' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) return postComment(targets(), draftKey())
   if (e.target.matches('input[type=search],textarea,select')) { if (e.key === 'Escape') e.target.blur(); return }
+  if (e.target.dataset.power && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return e.target.click() }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); return pick(shown()) }
   if (e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === 'Escape' && MULTI.size) return pick([])
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) }
-  else if (e.key.toLowerCase() === 'p') MULTI.size > 1 ? pinAll() : togglePin(S.sel)
   else if (e.key === '/') { e.preventDefault(); $('q').focus() }
 })
 render()
-const reveal = () => document.querySelector(`.cell[data-n="${S.sel}"]`)?.scrollIntoView({block: 'center'})
+const reveal = () => (fill(undefined, S.sel), document.querySelector(`.cell[data-n="${S.sel}"]`)?.scrollIntoView({block: 'center'}))
 reveal()
 addEventListener('hashchange', () => { if (fromHash()) { render(); reveal() } })  // a link pasted into the open tab
 loadReviews()
