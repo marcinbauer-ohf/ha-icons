@@ -209,6 +209,21 @@ dt{color:var(--muted)}
 /* motion: only parts move, the body of the icon is always there (RULES.md, Motion) */
 .anim [data-anim]{transform-box:view-box;transform-origin:12px 12px}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* the prototype's interactions ease in: the dialog rises and fades, its content fades when the entity or tab changes,
+   a control that was just pressed settles back, a card that was switched fades into its new colour */
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes settle{from{opacity:.55;transform:scale(.94)}}
+@media (prefers-reduced-motion:no-preference){
+  .mi.in{animation:fade .2s ease-out}
+  .mi.in .mi-sheet{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
+  .mi.out{pointer-events:none;animation:fade .18s ease-in reverse forwards}
+  .mi.out .mi-sheet{animation:rise .18s ease-in reverse forwards}
+  .mi-body.swap>*{animation:fade .24s ease-out}
+  .settle{animation:settle .28s cubic-bezier(.2,.8,.2,1)}
+  .dcard.settle{animation:none}
+  .dcard.settle :is(.art,.sc){animation:fade .36s ease-out}
+}
 @keyframes ring{0%,45%,100%{transform:rotate(0)}6%{transform:rotate(14deg)}16%{transform:rotate(-12deg)}26%{transform:rotate(8deg)}35%{transform:rotate(-4deg)}}
 @keyframes clap{0%,45%,100%{transform:translateX(0)}6%{transform:translateX(-3px)}16%{transform:translateX(3px)}26%{transform:translateX(-2px)}35%{transform:translateX(1px)}}
 @keyframes wave1{0%{opacity:.25}20%,100%{opacity:1}}
@@ -1237,14 +1252,23 @@ function openMI(card) {
   const target = +(c[2].match(/([\d.]+) °C/)?.[1] ?? 20)  // a heating thermostat's room is a little below its target, an idle one above
   MI = {room, name, ent: 0, tab: 'control', target, cur: !c[2].includes('°C') ? null : /Heating/.test(c[2]) ? target - .9 : target + 1.4, lv: {}, sub: {}}
   render()
+  ease('.mi', 'in')
   document.querySelector('.mi-sheet')?.focus()
 }
+// the dialog fades out first, unless another one opened meanwhile
 function closeMI() {
-  const key = MI.room + '/' + MI.name
-  MI = null
-  render()
-  document.querySelector(`[data-card="${key}"]`)?.focus()
+  const mi = MI, key = MI.room + '/' + MI.name, shut = () => {
+    if (MI !== mi) return
+    MI = null
+    render()
+    document.querySelector(`[data-card="${key}"]`)?.focus()
+  }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return shut()
+  ease('.mi', 'out')
+  setTimeout(shut, 180)
 }
+// plays one of the easing classes on an element that was just drawn
+const ease = (sel, cls = 'settle') => document.querySelector(sel)?.classList.add(cls)
 // a device frame is drawn at its real size and scaled down as a whole until it fits the view
 function fitFrame() {
   const f = document.querySelector('.fit'), d = f?.firstElementChild
@@ -1485,13 +1509,15 @@ document.addEventListener('click', e => {
     if ('miclose' in t.dataset) return closeMI()
     if ('nd' in t.dataset) return notDesigned()
     const sel = ['ent', 'tab', 'target', 'sub', 'power'].filter(k => k in t.dataset).map(k => `[data-${k}="${t.dataset[k]}"]`)[0]
-    if (t.dataset.ent) { MI.ent = +t.dataset.ent; miSwap() }
-    else if (t.dataset.tab) { MI.tab = t.dataset.tab; miSwap() }
+    if (t.dataset.ent) { MI.ent = +t.dataset.ent; miSwap(); ease('.mi-body', 'swap') }
+    else if (t.dataset.tab) { MI.tab = t.dataset.tab; miSwap(); ease('.mi-body', 'swap') }
     else if (t.dataset.target) { MI.target = Math.min(30, Math.max(10, MI.target + +t.dataset.target)); miSwap() }
     else if (t.dataset.sub) { MI.sub[t.dataset.sub] = t.getAttribute('aria-checked') !== 'true'; miSwap() }
     else if (t.dataset.power) { FLIPPED.has(t.dataset.power) ? FLIPPED.delete(t.dataset.power) : FLIPPED.add(t.dataset.power); render() }  // the card behind changes too
     else return
-    return miFocus(sel)
+    miFocus(sel)
+    if (!t.dataset.ent && !t.dataset.tab) ease('.mi ' + sel)
+    return
   }
   if (t.dataset.card) return openMI(t.dataset.card)
   const seg = t.closest('.seg[data-key]')
@@ -1529,7 +1555,7 @@ document.addEventListener('click', e => {
   if (t.dataset.n && t.closest('.dash')) DESEL = again
   if (again && !t.matches('.sc')) return document.querySelectorAll('.dash [aria-current=true]').forEach(c => c.setAttribute('aria-current', false))
   if (t.matches('.sc') && t.dataset.power) { touched = true; S.sel = t.dataset.n; MULTI.clear() }  // the control also picks its pictogram
-  if (t.dataset.power) { FLIPPED.has(t.dataset.power) ? FLIPPED.delete(t.dataset.power) : FLIPPED.add(t.dataset.power); return render() }
+  if (t.dataset.power) { FLIPPED.has(t.dataset.power) ? FLIPPED.delete(t.dataset.power) : FLIPPED.add(t.dataset.power); render(); return ease(`.dash [data-card="${t.dataset.power}"]`) }
   if (t.dataset.n) return e.metaKey || e.ctrlKey || e.altKey ? toggleMulti(t.dataset.n) : e.shiftKey ? rangeMulti(t.dataset.n) : select(t.dataset.n, true)
 })
 document.addEventListener('change', e => {
