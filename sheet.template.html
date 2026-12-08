@@ -229,10 +229,10 @@ dt{color:var(--muted)}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}}
 @keyframes settle{from{opacity:.55;transform:scale(.94)}}
 @media (prefers-reduced-motion:no-preference){
-  .mi.in{animation:fade .2s ease-out}
-  .mi.in .mi-sheet{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
-  .mi.out{pointer-events:none;animation:fade .18s ease-in reverse forwards}
-  .mi.out .mi-sheet{animation:rise .18s ease-in reverse forwards}
+  :is(.mi,.kd).in{animation:fade .2s ease-out}
+  :is(.mi,.kd).in :is(.mi-sheet,.kd-sheet){animation:rise .32s cubic-bezier(.2,.8,.2,1)}
+  :is(.mi,.kd).out{pointer-events:none;animation:fade .18s ease-in reverse forwards}
+  :is(.mi,.kd).out :is(.mi-sheet,.kd-sheet){animation:rise .18s ease-in reverse forwards}
   .mi-body.swap>*{animation:fade .24s ease-out}
   .settle{animation:settle .28s cubic-bezier(.2,.8,.2,1)}
   .dcard.settle{animation:none}
@@ -361,7 +361,7 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .motions b{font-weight:600;padding:0 8px}
 .motions small{color:var(--muted);padding:0 8px;font-size:12px;line-height:1.4}
 /* dashboard: a mock of the Home Assistant home summaries, one page at a time: Home, or the area picked on it */
-:is(.dash,.mi){--rail:#ececec;--card:#fff;--page:#fafafa;--txt:#141414;--sub:#5e5e5e;--edge:rgba(0,0,0,.12);--well:rgba(33,33,33,.05)}
+:is(.dash,.mi,.kd){--rail:#ececec;--card:#fff;--page:#fafafa;--txt:#141414;--sub:#5e5e5e;--edge:rgba(0,0,0,.12);--well:rgba(33,33,33,.05)}
 .dash{background:var(--page);color:var(--txt);border-radius:28px;container-type:inline-size}
 .dash-page{--pad:24px;padding:var(--pad);min-width:0}
 /* more room around the content the wider the screen: 16 on a phone (below), 32 on a tablet, 48 on a laptop and up */
@@ -412,7 +412,7 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .device.laptop{border-radius:22px 22px 0 0;padding:16px 16px 22px}.device.laptop .dash{border-radius:4px}
 .device.laptop::after{content:"";position:absolute;left:-90px;right:-90px;bottom:-18px;height:18px;border-radius:0 0 24px 24px;background:linear-gradient(#c9c9cc,#a3a3a7)}
 /* dark: the sidebar is dark grey on a black page, the cards the same grey as the sidebar */
-:root[data-theme=dark] :is(.dash,.mi){--rail:#1c1c1c;--card:#1c1c1c;--page:#000;--txt:#e1e1e1;--sub:#9b9b9b;--edge:rgba(255,255,255,.12);--well:rgba(255,255,255,.06)}
+:root[data-theme=dark] :is(.dash,.mi,.kd){--rail:#1c1c1c;--card:#1c1c1c;--page:#000;--txt:#e1e1e1;--sub:#9b9b9b;--edge:rgba(255,255,255,.12);--well:rgba(255,255,255,.06)}
 .dash button{color:var(--txt);text-align:left}
 .dash [aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
 .dash-page>small{display:block;font-size:16px;color:var(--sub)}
@@ -422,6 +422,10 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .dash h3{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:400;margin:24px 0 8px;padding-inline:var(--card-r)}
 .dash h3 svg{color:var(--sub)}
 .dash h3.grp{font-size:20px;font-weight:700}
+/* a heading that opens a page: the area, or the kind of device in every area */
+.dash h3 .hl{display:flex;align-items:center;gap:6px;margin-inline:-8px;padding:2px 4px 2px 8px;border-radius:10px;font:inherit}
+.dash h3 .hl:hover,.acard .well .kl:hover{background:var(--well)}
+.acard .well .kl{margin:-6px -8px;padding:6px 8px;border-radius:12px;cursor:pointer}
 /* summary bar: one item per domain, its pictogram in the domain colour */
 .dsum{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 16px;border-radius:28px;border:1px solid var(--edge);background:var(--card)}
 .dsum button{display:grid;grid-template-columns:24px auto;gap:0 10px;align-items:center;border-radius:8px}
@@ -453,15 +457,29 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .dcard .sc{grid-row:2;grid-column:2;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;color:var(--state);background:color-mix(in srgb,var(--state) 20%,transparent)}
 /* more info: the dialog a device card opens. A scrim over the screen (the device frame's screen, or the whole view
    frameless), a sheet of fixed size on it: header, entity chips, body, view tabs. Only the body scrolls. */
-.mi{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#0007;overflow:hidden}
-.device .mi{position:absolute;inset:14px;border-radius:16px}
-.device.phone .mi{inset:12px;border-radius:44px;place-items:end stretch}
-.device.tablet .mi{inset:20px;border-radius:24px}
-.device.laptop .mi{inset:16px 16px 22px;border-radius:4px}
-.mi-sheet{--panel:var(--card);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;width:min(440px,calc(100% - 32px));height:min(720px,calc(100% - 48px));
+:is(.mi,.kd){position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#0007;overflow:hidden}
+.device :is(.mi,.kd){position:absolute;inset:14px;border-radius:16px}
+.device.phone :is(.mi,.kd){inset:12px;border-radius:44px;place-items:end stretch}
+.device.tablet :is(.mi,.kd){inset:20px;border-radius:24px}
+.device.laptop :is(.mi,.kd){inset:16px 16px 22px;border-radius:4px}
+:is(.mi-sheet,.kd-sheet){--panel:var(--card);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;width:min(440px,calc(100% - 32px));height:min(720px,calc(100% - 48px));
   background:var(--card);color:var(--txt);border-radius:28px;box-shadow:0 24px 64px #0006;outline:none;overflow:hidden}
-.device.phone .mi-sheet{width:100%;height:88%;border-radius:28px 28px 0 0}
-@media (max-width:600px){.main>.mi{place-items:end stretch}.main>.mi .mi-sheet{width:100%;height:90%;border-radius:28px 28px 0 0}}
+.device.phone :is(.mi-sheet,.kd-sheet){width:100%;height:88%;border-radius:28px 28px 0 0}
+@media (max-width:600px){.main>:is(.mi,.kd){place-items:end stretch}.main>:is(.mi,.kd) :is(.mi-sheet,.kd-sheet){width:100%;height:90%;border-radius:28px 28px 0 0}}
+/* the kind dialog: wider than more info, a header and a scrolling list of areas and their cards */
+.kd-sheet{grid-template-rows:auto minmax(0,1fr) auto;width:min(880px,calc(100% - 32px));height:auto;max-height:min(720px,calc(100% - 48px))}
+.kd-body{overflow:auto;padding:0 20px 20px;scrollbar-width:thin}
+.kd h3{display:flex;margin:16px 0 8px;padding-inline:var(--card-r,20px);font-size:18px;font-weight:700}
+.kd h3 .hl{display:flex;align-items:center;gap:6px;margin-inline:-8px;padding:2px 4px 2px 8px;border-radius:10px;font:inherit;color:var(--txt)}
+.kd h3 .hl svg{color:var(--sub)}
+.kd h3 .hl:hover{background:var(--well)}
+.kd .dcard[data-card]{cursor:pointer}
+.kd-foot{display:flex;align-items:center;gap:8px;padding:12px 16px 16px 24px;border-top:1px solid var(--edge)}
+.kd-foot span{margin-right:auto;font-size:14px;color:var(--sub)}
+.kd-foot .mi-btn{height:48px;border-radius:16px}
+.kd-foot .mi-btn:disabled{opacity:.4;cursor:default}
+.device.phone .kd-foot{padding-bottom:36px}
+.kd .dcard[data-card]:hover{background:var(--well)}
 .mi-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px;padding:16px 12px 4px 24px}
 .mi-head h2{margin:0;font-size:18px;font-weight:600;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mi-head small{font-size:13px;color:var(--sub)}
@@ -666,7 +684,7 @@ const moving = (n, v, px) => !ANIM[n] || OLD[v] ? use(n, v, px) :
   ANIM[n][v].replaceAll(`${n}-${v}-`, `${n}-${v}-${++uid}-`).replace('<svg ', `<svg class="anim" width="${px}" height="${px}" aria-hidden="true" `)
 const byName = Object.fromEntries(ICONS.map(i => [i.n, i]))
 const S = {sel: ICONS[0].n, mode: 'browse', variant: 'filled', show: 'new', size: '24', theme: 'light',
-  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', stageV: 'filled', stage: 'light', rules: false, ghost: false, room: '', frame: 'none', rpart: 'rules-pictograms', ei: '24', dev: 'fan', dsize: '48', dview: 'grid', dstyle: ''}
+  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', stageV: 'filled', stage: 'light', rules: false, ghost: false, room: '', kind: '', karea: '', frame: 'none', rpart: 'rules-pictograms', ei: '24', dev: 'fan', dsize: '48', dview: 'grid', dstyle: ''}
 // the logo goes back to this: Pictograms, every icon, no search or filter. Size, theme and variant are kept.
 const FDEF = Object.fromEntries(['filter', 'q', 'uses', 'rule', 'cat', 'ha', 'st'].map(k => [k, S[k]]))
 const HOME = {...FDEF, mode: S.mode, group: S.group}
@@ -1137,61 +1155,118 @@ const cur = n => !DESEL && n === S.sel
 // device cards switched on or off in this visit, by room and name. Not saved.
 const FLIPPED = new Set()
 const cardOn = (room, c) => c[3] !== FLIPPED.has(room + '/' + c[1])
-const cardState = (room, c) => cardOn(room, c) === c[3] ? c[2] : c[0] === 'lock' ? (c[2] === 'Locked' ? 'Unlocked' : 'Locked') : cardOn(room, c) ? 'On' : 'Off'
+const cardState = (room, c) => cardOn(room, c) === c[3] ? c[2] : c[0] === 'lock' ? (c[2] === 'Locked' ? 'Unlocked' : 'Locked')
+  : DEVICES[c[0]].domain === 'media_player' ? (cardOn(room, c) ? 'Playing' : 'Paused') : cardOn(room, c) ? 'On' : 'Off'
+// a kind of device: the cards under the room headings of that name. The home summary's names map onto them.
+const GROUPS = {'Media players': ['Media'], Security: ['Security', 'Covers and locks']}
+const groupsOf = kind => GROUPS[kind] || [kind]
 const onIn = (room, group) => (DASH.rooms[room].find(g => g[0] === group)?.[1] || []).filter(c => cardOn(room, c)).length
 // the device frames: the CSS pixels of their screen
 const FRAMES = {laptop: [1280, 800], tablet: [820, 1180], phone: [390, 844]}
 // the places the dashboard's navigation offers, the same on the rail and the tab bar. Only Home has pages; the others pick their pictogram.
 const NAV = [['home', 'Home'], ['thermostat', 'Climate'], ['flash', 'Energy'], ['play-circle', 'Media'], ['shield-home', 'Security']]
+const okIcon = n => byName[n] && !byName[n].x
+const pickBtn = (n, cls) => `<button class="${cls}" data-n="${n}" aria-current="${cur(n)}" title="${n}"`
+// The device card: artwork, name, state, and the main entity's control. Artwork and control share the state colour.
+// The card opens the device's more info dialog; the control switches the device on and off and picks its pictogram.
+const dcard = (v, room) => c => {
+  const [k, name, state, , n] = c, on = cardOn(room, c)
+  return `<div class="dcard" data-card="${room}/${name}" role="button" tabindex="0" aria-haspopup="dialog" style="--state:${on ? tone(k) : OFF}">
+    ${art(k, 48, {off: !on})}<div class="txt"><b>${name}</b><small>${cardState(room, c)}</small></div>
+    ${n && okIcon(n) ? `${pickBtn(n, 'sc')} data-power="${room}/${name}" role="switch" aria-checked="${on}" aria-label="${name}">${use(n, v, 24)}</button>` : ''}</div>`
+}
+// a kind of device in every area, or in one: the areas that have it, then under each area's name (a link to it) its cards
+const kindRooms = (kind, karea) => Object.keys(DASH.rooms).filter(r => (!karea || r === karea) && DASH.rooms[r].some(g => groupsOf(kind).includes(g[0])))
+const kindList = (v, kind, karea) => kindRooms(kind, karea).map(r => {
+  const i = DASH.floors.flatMap(f => f[2]).find(a => a.n === r).i
+  return `<h3 class="grp"><button class="hl" data-room="${r}">${okIcon(i) ? use(i, v, 20) : ''}${r}${okIcon('chevron-right') ? use('chevron-right', v, 20) : '›'}</button></h3>
+    <div class="dgrid">${DASH.rooms[r].filter(g => groupsOf(kind).includes(g[0])).flatMap(g => g[1]).map(dcard(v, r)).join('')}</div>`
+}).join('')
 function dashboard(v) {
-  const ok = n => byName[n] && !byName[n].x
+  const ok = okIcon
   const nav = `<nav class="rail" aria-label="Dashboard"><time>14:32</time><span class="navs">${NAV.filter(([n]) => ok(n)).map(([n, l]) =>
       `<button class="navi${n === 'home' ? ' on' : ''}" data-n="${n}" ${n === 'home' ? 'data-room=""' : ''} aria-current="${cur(n)}" title="${n}">${use(n, v, 30)}${l}</button>`).join('')}</span>
     <span class="out">${ok('weather-partly-cloudy') ? use('weather-partly-cloudy', v, 26) : ''}13.6°<small>Outside</small></span>
     <span class="me" title="Profile">${ok('account') ? use('account', v, 24) : ''}<img src="avatar.png" alt="Profile" onerror="this.remove()"></span></nav>`
-  const pick = (n, cls) => `<button class="${cls}" data-n="${n}" aria-current="${cur(n)}" title="${n}"`
-  const summary = items => `<div class="dsum">${items.filter(i => ok(i[0])).map(([n, l, val, tone]) =>
-    `${pick(n, 'sumi')} style="--c:${TONE[tone] || ''}">${use(n, v, 24)}<b>${l}</b><small>${val}</small></button>`).join('')}</div>`
+  const pick = pickBtn
+  const summary = (items, karea = '') => `<div class="dsum">${items.filter(i => ok(i[0])).map(([n, l, val, tone]) =>
+    `${pick(n, 'sumi')}${kindRooms(l, karea).length ? ` data-kind="${l}" data-karea="${karea}" data-dialog` : ''} style="--c:${TONE[tone] || ''}">${use(n, v, 24)}<b>${l}</b><small>${val}</small></button>`).join('')}</div>`
   const icon = (n, px) => ok(n) ? `<span data-n="${n}" aria-current="${cur(n)}" title="${n}">${use(n, v, px)}</span>` : ''
   // an area with a page opens it; its counts are live. Elsewhere the card is only a picture, and its pictogram picks the icon.
   const area = a => {
     const R = DASH.rooms[a.n], [t, h] = a.t ? [a.t, a.h] : a.s.split(' · ')
-    const on = R ? [['lightbulb', onIn(a.n, 'Lights'), 'light'], ['speaker', onIn(a.n, 'Media'), 'media']].filter(o => o[1]) : a.on
+    const on = R ? [['lightbulb', onIn(a.n, 'Lights'), 'light', 'Lights'], ['speaker', onIn(a.n, 'Media'), 'media', 'Media players']].filter(o => o[1]) : a.on
     return `<${R ? `button data-room="${a.n}"` : 'div'} class="acard"><span class="top"><span style="min-width:0"><b>${a.n}</b>${a.s ? `<small>${a.s}</small>` : ''}</span>${icon(a.i, 28)}</span>
-    ${on?.length ? `<span class="well">${on.filter(o => ok(o[0])).map(([n, c, tone]) => `<span style="--c:${TONE[tone] || ''}">${use(n, v, 20)}${c}</span>`).join('')}</span>`
+    ${on?.length ? `<span class="well">${on.filter(o => ok(o[0])).map(([n, c, tone, kind]) => `<span${kind ? ` class="kl" data-kind="${kind}" data-karea="${a.n}" data-dialog title="${kind} in ${a.n}"` : ''} style="--c:${TONE[tone] || ''}">${use(n, v, 20)}${c}</span>`).join('')}</span>`
       : `<span><span class="big">${t}</span>${h ? `<small>Humidity ${h}</small>` : ''}</span>`}</${R ? 'button' : 'div'}>`
   }
-  // The device card: artwork, name, state, and the main entity's control. Artwork and control share the state colour.
-  // The card opens the device's more info dialog; the control switches the device on and off and picks its pictogram.
-  const card = room => c => {
-    const [k, name, state, , n] = c, on = cardOn(room, c)
-    return `<div class="dcard" data-card="${room}/${name}" role="button" tabindex="0" aria-haspopup="dialog" style="--state:${on ? tone(k) : OFF}">
-      ${art(k, 48, {off: !on})}<div class="txt"><b>${name}</b><small>${cardState(room, c)}</small></div>
-      ${n && ok(n) ? `${pick(n, 'sc')} data-power="${room}/${name}" role="switch" aria-checked="${on}" aria-label="${name}">${use(n, v, 24)}</button>` : ''}</div>`
-  }
+  const card = room => dcard(v, room)
+  const chev = ok('chevron-right') ? use('chevron-right', v, 20) : '›'
+  const back = to => `<button class="back" data-back>${ok('arrow-left') ? use('arrow-left', v, 20) : '‹'}${to}</button>`
+  // a kind's page, opened from a room's heading: its cards in every area
+  if (S.kind && kindRooms(S.kind, S.karea).length)
+    return `<div class="shell">${nav}<div class="dash-page">${back(S.room || 'Home')}${S.karea ? `<small>${S.karea}</small>` : ''}<h2>${S.kind}</h2>${kindList(v, S.kind, S.karea)}</div></div>`
   const room = S.room
   if (DASH.rooms[room]) {
     const [, fn, areas] = DASH.floors.find(f => f[2].some(a => a.n === room)), a = areas.find(a => a.n === room), groups = DASH.rooms[room], has = g => groups.some(x => x[0] === g)
     const lights = onIn(room, 'Lights'), media = onIn(room, 'Media')
-    return `<div class="shell">${nav}<div class="dash-page" style="--cols:${Math.min(3, Math.max(2, groups.length))}"><button class="back" data-back>${ok('arrow-left') ? use('arrow-left', v, 20) : '‹'}${fn}</button><h2>${room}</h2>${summary([
+    return `<div class="shell">${nav}<div class="dash-page" style="--cols:${Math.min(3, Math.max(2, groups.length))}">${back(fn)}<h2>${room}</h2>${summary([
       has('Lights') && ['lightbulb', 'Lights', lights ? `${lights} on` : 'All off', 'light'],
       ['thermostat', 'Climate', a.s || `${a.t} · ${a.h}`, 'heat'],
       (has('Security') || has('Covers and locks')) && ['shield-check', 'Security', 'All secure', 'ok'],
-      has('Media') && ['speaker', 'Media players', media ? `${media} playing` : 'Off', 'media']].filter(Boolean))}
-      ${groups.map(([g, cards]) => `<h3 class="grp">${g}</h3><div class="dgrid">${cards.map(card(room)).join('')}</div>`).join('')}</div></div>`
+      has('Media') && ['speaker', 'Media players', media ? `${media} playing` : 'Off', 'media']].filter(Boolean), room)}
+      ${groups.map(([g, cards]) => `<h3 class="grp"><button class="hl" data-kind="${g}" data-karea="">${g}${chev}</button></h3><div class="dgrid">${cards.map(card(room)).join('')}</div>`).join('')}</div></div>`
   }
   return `<div class="shell">${nav}<div class="dash-page"><small>Good afternoon</small><h2>Home</h2>${summary(DASH.summary)}
       ${DASH.floors.map(([fi, fn, areas]) => `<h3>${ok(fi) ? use(fi, v, 18) : ''}${fn}</h3><div class="agrid">${areas.map(area).join('')}</div>`).join('')}</div></div>`
 }
+// A summary's pictogram (the summary bar, an area card's counts) opens its kind in a dialog: a small dashboard of those
+// cards, in every area or in one. A card in it opens its more info dialog on top. Not saved.
+let KD = null  // {kind, karea}
+function kindDialog(v, sx) {
+  return `<div class="kd${sx}" style="--ei:${S.ei}px"${MI ? ' inert' : ''}><div class="kd-sheet" role="dialog" aria-modal="true" aria-labelledby="kd-t" tabindex="-1">
+    <header class="mi-head"><span style="min-width:0"><h2 id="kd-t">${KD.kind}</h2><small>${KD.karea || 'All areas'}</small></span><span></span>
+      <button class="mi-ib" data-kdclose aria-label="Close">${okIcon('close') ? use('close', v, 24) : '×'}</button></header>
+    <div class="kd-body">${kindList(v, KD.kind, KD.karea)}</div>${kdFoot(v)}</div></div>`
+}
+// The kind dialog's actions: what you would do to all of them at once. [pictogram, label, on to set, or 'lock'].
+// They act on the cards in the dialog that have a control; one that would change nothing is greyed out.
+const KD_ACT = {Lights: [['lightbulb-off', 'Turn all off', false], ['lightbulb-on', 'Turn all on', true]],
+  'Media players': [['pause', 'Pause all', false], ['play', 'Play all', true]], Media: [['pause', 'Pause all', false], ['play', 'Play all', true]],
+  Security: [['lock', 'Lock all', 'lock']]}
+const kdCards = () => kindRooms(KD.kind, KD.karea).flatMap(r => DASH.rooms[r].filter(g => groupsOf(KD.kind).includes(g[0])).flatMap(g => g[1]).filter(c => c[4]).map(c => [r, c]))
+const kdFlips = to => kdCards().filter(([r, c]) => to === 'lock' ? c[0] === 'lock' && cardState(r, c) === 'Unlocked' : cardOn(r, c) !== to).map(([r, c]) => r + '/' + c[1])
+function kdFoot(v) {
+  const cards = kdCards(), on = cards.filter(([r, c]) => cardOn(r, c)).length, open = kdFlips('lock').length
+  const acts = KD_ACT[KD.kind] || [['power', 'Turn all off', false], ['power', 'Turn all on', true]]
+  if (!cards.length) return ''
+  return `<footer class="kd-foot"><span>${KD.kind === 'Security' ? (open ? `${open} unlocked` : 'All locked') : `${on} of ${cards.length} ${/Media/.test(KD.kind) ? 'playing' : 'on'}`}</span>
+    ${acts.map(([n, l, to]) => `<button class="mi-btn wide" data-kdact="${to}"${kdFlips(to).length ? '' : ' disabled'}>${okIcon(n) ? use(n, v, 20) : ''}${l}</button>`).join('')}</footer>`
+}
+function openKD(kind, karea) {
+  KD = {kind, karea}
+  render()
+  ease('.kd', 'in')
+  document.querySelector('.kd-sheet')?.focus()
+}
+function closeKD() {
+  const kd = KD, shut = () => { if (KD === kd) { KD = null; render() } }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return shut()
+  ease('.kd', 'out')
+  setTimeout(shut, 180)
+}
 function renderDash() {
-  const v = OLD[S.show] ? S.show : S.variant, page = `<div class="dash${S.dstyle ? ' sx-' + S.dstyle.split(' ').join(' sx-') : ''}" style="--ei:${S.ei}px"${MI ? ' inert' : ''}>${dashboard(v)}</div>${MI ? moreInfo(v) : ''}`, F = FRAMES[S.frame]
+  const v = OLD[S.show] ? S.show : S.variant, sx = S.dstyle ? ' sx-' + S.dstyle.split(' ').join(' sx-') : ''
+  const page = `<div class="dash${sx}" style="--ei:${S.ei}px"${MI || KD ? ' inert' : ''}>${dashboard(v)}</div>${KD ? kindDialog(v, sx) : ''}${MI ? moreInfo(v) : ''}`, F = FRAMES[S.frame]
   const top = document.querySelector('.device .dash')?.scrollTop  // the screen keeps its scroll when a card is switched
+  const kdTop = document.querySelector('.kd-body')?.scrollTop      // and the kind dialog its list
   const left = document.querySelector('.mi-chips')?.scrollLeft    // and the dialog its chip row
   $('main').innerHTML = F ? `<div class="fit"><div class="device ${S.frame}" style="--w:${F[0]}px;--h:${F[1]}px">${page}</div></div>` : page
   const screen = document.querySelector('.device .dash')
   if (top && screen) screen.scrollTop = top
   const chips = document.querySelector('.mi-chips')
   if (left && chips) chips.scrollLeft = left
+  if (kdTop) document.querySelector('.kd-body').scrollTop = kdTop
 }
 // ---------- more info: the dialog a device card opens ----------
 // Home Assistant's more info dialog, for a device. The header names the device; under it a row of chips, one per entity,
@@ -1335,7 +1410,7 @@ function closeMI() {
     if (MI !== mi) return
     MI = null
     render()
-    document.querySelector(`[data-card="${key}"]`)?.focus()
+    ;(document.querySelector(`.kd [data-card="${key}"]`) || document.querySelector(`[data-card="${key}"]`))?.focus()
   }
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return shut()
   ease('.mi', 'out')
@@ -1575,6 +1650,7 @@ function render(what = 'all') {
     ;({rules: renderRules, dash: renderDash, motion: renderMotion, artwork: renderDevices, issues: renderIssues}[S.mode] || renderBrowse)()
     // Pictograms builds its own options row; the other views get one with just the shared options
     if (S.mode !== 'browse') $('main').insertAdjacentHTML('afterbegin', `<div class="fbar"><div class="filters opts">${S.mode === 'dash' ? DASHOPT : ''}${S.mode === 'artwork' ? seg('dview', 'View', [['grid', 'Devices'], ['styles', 'Style experiments']]) + seg('dsize', 'Size', [['48', '48'], ['72', '72'], ['96', '96']]) + THEME : LOOK}</div></div>`)
+    sync()  // mark the picked options before anything below reads the layout, or they fade in again on every redraw
     fill(top)
     fitFrame()
     paint()
@@ -1635,10 +1711,22 @@ function download(n, v) {
 }
 document.addEventListener('click', e => {
   const inert = e.target.closest('.dash :is(.acard,.dcard,.sumi,.navi,.me,.out,time)')
-  if (inert && !inert.matches('[data-room],[data-power],[data-card]')) notDesigned()
+  if (inert && !inert.matches('[data-room],[data-power],[data-card],[data-kind]')) notDesigned()
   if (e.target.matches('.mi')) return closeMI()  // a click on the scrim, outside the sheet
-  let t = e.target.closest('button,[data-n],[data-power],[data-card]')
+  if (e.target.matches('.kd')) return closeKD()
+  let t = e.target.closest('button,[data-n],[data-power],[data-card],[data-kind]')
   if (!t) return
+  if (t.closest('.kd')) {
+    if ('kdclose' in t.dataset) return closeKD()
+    if (t.dataset.kdact) {
+      const keys = kdFlips(t.dataset.kdact === 'lock' ? 'lock' : t.dataset.kdact === 'true')
+      keys.forEach(k => FLIPPED.has(k) ? FLIPPED.delete(k) : FLIPPED.add(k))
+      render()
+      return keys.forEach(k => document.querySelector(`.kd [data-card="${k}"]`)?.classList.add('settle'))
+    }
+    if (t.dataset.room) KD = null  // an area's name leaves the dialog for the area's page
+  }
+  if (t.dataset.kind && 'dialog' in t.dataset) return openKD(t.dataset.kind, t.dataset.karea)
   if (t.closest('.mi')) {
     if ('miclose' in t.dataset) return closeMI()
     if ('nd' in t.dataset) return notDesigned()
@@ -1682,14 +1770,16 @@ document.addEventListener('click', e => {
   if (t.dataset.step) return step(+t.dataset.step)
   if (t.dataset.download) return download(S.sel, t.dataset.download)
   if (t.dataset.stagev) { S.stageV = t.dataset.stagev; return render('ins') }
-  if (t.dataset.room !== undefined || 'back' in t.dataset) {
-    const room = t.dataset.room || '', go = () => {
-      S.room = room
+  // the dashboard's pages: Home, an area, a kind of device in all areas or in one. Back from a kind returns to where it was opened.
+  if (t.dataset.room !== undefined || 'back' in t.dataset || t.dataset.kind) {
+    const next = t.dataset.kind ? {kind: t.dataset.kind, karea: t.dataset.karea} : 'back' in t.dataset && S.kind ? {kind: '', karea: ''} : {room: t.dataset.room || '', kind: '', karea: ''}
+    const go = () => {
+      Object.assign(S, next)
       render()
       document.querySelector('.device .dash, #main')?.scrollTo(0, 0)
       ease('.dash-page', 'in')
     }
-    if (room === S.room) return document.querySelector('.device .dash, #main')?.scrollTo(0, 0)
+    if (Object.keys(next).every(k => next[k] === S[k])) return document.querySelector('.device .dash, #main')?.scrollTo(0, 0)
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return go()
     ease('.dash-page', 'out')
     return setTimeout(go, 140)
@@ -1726,6 +1816,7 @@ document.addEventListener('input', e => {
 })
 document.addEventListener('keydown', e => {
   if (MI && e.key === 'Escape') return closeMI()
+  if (KD && !MI && e.key === 'Escape') return closeKD()
   if (MI) return  // while the dialog is open its keys are its own: a level's arrows must not step the inspector
   if (e.target.id === 'draft' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) return postComment(targets(), draftKey())
   if (e.target.matches('input[type=search],textarea,select')) { if (e.key === 'Escape') e.target.blur(); return }
