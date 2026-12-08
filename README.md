@@ -2,7 +2,7 @@
 
 A redrawn icon set for Home Assistant: every Material Design Icons concept, rebuilt on a 24 px grid in a filled and a stroked variant. The rules are in [RULES.md](RULES.md).
 
-- `icons/` holds the hand-drawn authoring SVGs. `template.svg` has the drawing guides.
+- `icons/` holds the authoring SVGs: generated, unless the root carries `data-made="hand"` because a person drew or edited it. `template.svg` has the drawing guides.
 - `build.py` lints them, derives modifier variants (plus, minus, check, alert, lock, off), and flattens everything to single paths.
 - `worker/` signs reviewers in with GitHub so they can comment and set an icon's status from the preview. Setup is in [worker/README.md](worker/README.md).
 

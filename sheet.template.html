@@ -58,6 +58,10 @@ h1,h2,h3,p,dl,dd{margin:0}
 
 /* workbench */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:0}
+/* ?solo: the dashboard on its own, with only its options row */
+body.solo :is(.bar,.ins,.selbar,.solo-link){display:none}
+body.solo .work{grid-template-columns:minmax(0,1fr)}
+.solo-link{align-self:center;color:var(--muted);font-size:12px}
 .main{overflow:auto;padding:16px 24px 96px}
 .filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:16px}
 .chip{padding:4px 10px;border-radius:999px;color:var(--muted);white-space:nowrap}
@@ -123,6 +127,15 @@ button.tool.primary{background:var(--accent);border-color:var(--accent);color:#f
 .selbar .err{max-width:32ch}
 .review select,.selbar select{font:inherit;color:var(--ink);padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .review .err,.thread .err{color:var(--danger)}
+/* progress at the top of Pictograms, Motion and Devices: per kind of stage a stacked bar, with a chip per stage under it */
+.progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:24px;max-width:1080px}
+.progress section{padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.progress h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink)}
+.progress h3 small{font-weight:400;color:var(--muted)}
+.sbar{display:flex;gap:2px;height:8px;margin-bottom:10px;border-radius:4px;overflow:hidden;background:var(--line)}
+.sbar i{background:var(--st)}
+.progress .review{margin:0;gap:6px}
+.progress .note{margin:0;color:var(--muted)}
 .thread{display:grid;gap:12px}
 .comment{padding:10px 12px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .comment header{display:flex;align-items:center;gap:8px;color:var(--muted);margin-bottom:6px}
@@ -278,6 +291,11 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .intro .count{margin:8px 0 0;color:var(--muted)}
 /* Devices: one drawing with leader lines naming its parts */
 .intro-top{flex-wrap:wrap}
+.dprinciples{--panel:var(--surface);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.dprinciples>div{padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.dprinciples .dex{display:flex;gap:8px;margin-bottom:8px}
+.dprinciples p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.rules .anatomies{margin-bottom:24px}
 .anatomies{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
 .anatomy{--panel:var(--surface);margin:0;padding:12px 8px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .anatomy svg{display:block;width:100%;height:auto}
@@ -291,9 +309,6 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .principle figure{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 12px;color:var(--ink)}
 .principle b{display:block;margin-bottom:4px;font-size:14px;color:var(--ink)}
 .principle p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
-.artcard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:12px}
-.artcard dt{color:var(--muted)}
-.artcard dd{margin:0;color:var(--ink)}
 .motions{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px 16px}
 .motions button{display:flex;flex-direction:column;gap:12px;text-align:left;border-radius:20px;padding:4px 4px 12px}
 .motions button[aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
@@ -301,16 +316,45 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 .motions .stage svg{width:96px;height:96px}
 .motions .real{display:flex;gap:4px}
 /* device artwork (devices.js): the artwork cuts its marks out in --panel, so each card sets it to its own surface */
-.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.artcard{--panel:var(--surface);display:grid;gap:8px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
-.arts-big,.arts-real{display:flex;gap:12px;align-items:flex-end}
-.artcard h3{margin:4px 0 0;font-size:14px}
-.artcard small{color:var(--muted)}
+.sxv{max-width:1100px}
+.sxv h2{margin:4px 0 8px;font-size:22px}
+.sxv>p{max-width:75ch;color:var(--muted)}
+.sxhead,.sxrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.sxhead{position:sticky;top:0;z-index:1;margin:20px 0 8px;padding:8px 12px;background:var(--bg);font-size:12px;color:var(--muted);text-align:center}
+.sxdir{margin:0 0 20px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.sxdir h3{margin:0;font-size:16px}
+.sxdir>p{margin:4px 0 12px;color:var(--muted);font-size:13px}
+.sxrow{--panel:var(--surface);padding:10px 12px;border-radius:12px}
+.sxrow.sxdark{--panel:var(--sw-dark);--ink:var(--sw-dark-ink);background:var(--sw-dark);margin-top:6px}
+.sxcol{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}  /* on and off stack when the size is large */
+.sxbox{display:inline-grid;place-items:center}
+.sxrules{display:grid;grid-template-columns:1.2fr 1.4fr .9fr;gap:16px;margin-top:14px;font-size:13px}
+.sxrules ul{margin:4px 0 0;padding-left:18px}
+.sxrules p{margin:2px 0 8px;color:var(--muted)}
+.sxrules dl{display:grid;grid-template-columns:auto auto;gap:4px 10px;margin:0;align-content:start}
+.sxrules dt{color:var(--muted)}
+.sxrules dd{margin:0}
+.dlegend{display:flex;align-items:center;gap:6px;margin:0 0 12px;color:var(--muted);font-size:13px}
+.dbadge{display:inline-grid;place-items:center;color:var(--muted)}
+.dcell .dbadges{position:absolute;top:6px;right:6px;display:flex;gap:2px}
+.dcell{--panel:var(--bg)}
+.dcell:hover,.dcell[aria-current=true]{--panel:var(--surface)}
+.dstage{--panel:var(--sw-light);--ink:var(--sw-light-ink)}
+.dstage.dark,.dstrip.dark{--panel:var(--sw-dark);--ink:var(--sw-dark-ink)}
+.dstrip{--panel:var(--sw-light);--ink:var(--sw-light-ink)}
+.dstage>svg.art{position:absolute;inset:12%;width:76%;height:76%}
+.dstrip figcaption{font-size:11px;color:inherit;opacity:.7}
+.dpos{display:flex;align-items:center;gap:12px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.dpos input{flex:1}
+.dfacts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}
+.dfacts dt{color:var(--muted)}
+.dfacts dd{margin:0;display:flex;align-items:center;gap:6px}
+.dfacts .sw{width:10px;height:10px;border-radius:50%}
 .echips{display:flex;flex-wrap:wrap;gap:6px}
 .echip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:12px}
 .echip.main{background:var(--state);color:var(--surface)}
 .echip[aria-current=true]{box-shadow:0 0 0 2px var(--accent)}
-@media (prefers-reduced-motion:no-preference){body:not(.paused) :is(.arts-big,.dcard,.anatomy,.mi) .art:not(.off) .spin{animation:spin 2.4s linear infinite}
+@media (prefers-reduced-motion:no-preference){body:not(.paused) :is(.dstage,.dcard,.anatomy,.mi,.sxdir) .art:not(.off) .spin{animation:spin 2.4s linear infinite}
   body:not(.paused) .mi-hero .art:not(.off) .spin{animation-duration:calc(3.2s - var(--p) * 2.8s)}}  /* faster with the fan's speed */
 .motions .real .stage{flex:1;aspect-ratio:auto;height:48px;border-radius:10px}
 .motions .real svg{width:24px;height:24px}
@@ -465,10 +509,10 @@ body.paused .anim [data-anim]{animation-play-state:paused}
 /* the hero: the device drawn on a tinted square on the left, its controls on the right. The square fills from the
    bottom to the level, or fully when on. */
 .mi-hero{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:224px;flex:none}
-.mi-side{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;min-width:96px;height:100%}
+.mi-side{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;min-width:96px;max-width:156px;height:100%}  /* wider would run into the drawing */
 .mi-side .pill{width:96px;height:100%}
 .mi-side .mi-switch{width:96px;height:100%}
-.mi-side .mi-big{text-align:center;font-size:36px}
+.mi-side .mi-big{text-align:center;font-size:36px;text-wrap:balance;line-height:1.1}
 .mi-note{font-size:13px;color:var(--sub);text-align:center}
 /* the drawing: grey and faint, past the dialog's left edge, ending 80 px left of the middle so the widest controls clear it */
 .mi-stage{position:absolute;left:calc(50% - 320px);top:50%;width:240px;height:240px;margin-top:-120px;pointer-events:none;filter:grayscale(1);opacity:.2}
@@ -601,7 +645,7 @@ svg.marks *{vector-effect:non-scaling-stroke}
     <path class="house" d="M240 224.762a15 15 0 0 1-15 15H15a15 15 0 0 1-15-15v-90c0-8.25 4.77-19.769 10.61-25.609l98.78-98.7805c5.83-5.83 15.38-5.83 21.21 0l98.79 98.7895c5.83 5.83 10.61 17.36 10.61 25.61v90-.01Z"/>
     <path class="tree" d="m107.27 239.762-40.63-40.63c-2.09.72-4.32 1.13-6.64 1.13-11.3 0-20.5-9.2-20.5-20.5s9.2-20.5 20.5-20.5 20.5 9.2 20.5 20.5c0 2.33-.41 4.56-1.13 6.65l31.63 31.63v-115.88c-6.8-3.3395-11.5-10.3195-11.5-18.3895 0-11.3 9.2-20.5 20.5-20.5s20.5 9.2 20.5 20.5c0 8.07-4.7 15.05-11.5 18.3895v81.27l31.46-31.46c-.62-1.96-.96-4.04-.96-6.2 0-11.3 9.2-20.5 20.5-20.5s20.5 9.2 20.5 20.5-9.2 20.5-20.5 20.5c-2.5 0-4.88-.47-7.09-1.29L129 208.892v30.88z"/>
   </svg></button></h1>
-  <nav class="seg nav" data-key="mode" aria-label="Views"><button data-v="browse">Pictograms</button><button data-v="motion">Motion</button><button data-v="artwork">Devices</button><i class="navsep" aria-hidden="true"></i><button data-v="dash">Dashboard</button><button data-v="issues">Issues<b id="issuecount"></b></button><button data-v="rules">Rules</button></nav>
+  <nav class="seg nav" data-key="mode" aria-label="Views"><button data-v="browse">Pictograms</button><button data-v="motion">Motion</button><button data-v="artwork">Devices</button><i class="navsep" aria-hidden="true"></i><button data-v="dash">Benchmark</button><button data-v="issues">Issues<b id="issuecount"></b></button><button data-v="rules">Rules</button></nav>
   <input class="search" id="q" type="search" placeholder="Search icons" aria-label="Search icons">
 </header>
 
@@ -622,7 +666,7 @@ const moving = (n, v, px) => !ANIM[n] || OLD[v] ? use(n, v, px) :
   ANIM[n][v].replaceAll(`${n}-${v}-`, `${n}-${v}-${++uid}-`).replace('<svg ', `<svg class="anim" width="${px}" height="${px}" aria-hidden="true" `)
 const byName = Object.fromEntries(ICONS.map(i => [i.n, i]))
 const S = {sel: ICONS[0].n, mode: 'browse', variant: 'filled', show: 'new', size: '24', theme: 'light',
-  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', stageV: 'filled', stage: 'light', rules: false, ghost: false, room: '', frame: 'none', rpart: 'rules-pictograms', ei: '24'}
+  filter: 'all', q: '', uses: '', rule: '', cat: '', ha: '', st: '', animate: false, group: 'family', tab: 'preview', stageV: 'filled', stage: 'light', rules: false, ghost: false, room: '', frame: 'none', rpart: 'rules-pictograms', ei: '24', dev: 'fan', dsize: '48', dview: 'grid', dstyle: ''}
 // the logo goes back to this: Pictograms, every icon, no search or filter. Size, theme and variant are kept.
 const FDEF = Object.fromEntries(['filter', 'q', 'uses', 'rule', 'cat', 'ha', 'st'].map(k => [k, S[k]]))
 const HOME = {...FDEF, mode: S.mode, group: S.group}
@@ -651,6 +695,9 @@ try { token = localStorage.getItem('ha-icons-gh') || '' } catch {}
 // render() keeps the hash in step. A bare word that is both a view and an icon (motion) is the view.
 const MODES = [...document.querySelectorAll('.nav[data-key=mode] button')].map(b => b.dataset.v)
 let touched = false  // an icon was picked or linked to in this visit; a remembered selection stays out of the URL
+if (!['', 'line'].includes(S.dstyle)) S.dstyle = ''  // a saved style that has since been dropped
+const SOLO = new URLSearchParams(location.search).has('solo')
+document.body.classList.toggle('solo', SOLO)
 function fromHash() {
   let h = ''
   try { h = decodeURIComponent(location.hash.slice(1)) } catch {}
@@ -672,6 +719,7 @@ function toHash() {
   return S.mode === 'browse' && !MODES.includes(sel) ? sel : S.mode + (sel && '/' + sel)
 }
 fromHash()
+if (SOLO) S.mode = 'dash'
 if (!byName[S.sel]) S.sel = ICONS[0].n
 if (!MODES.includes(S.mode)) S.mode = 'browse'  // a view saved before it was removed
 delete S.pins
@@ -684,14 +732,19 @@ const OLD = {mdi: i => i.m, ms: i => i.ms}
 const use = (n, v, px, cls = '') => OLD[v] && !OLD[v](byName[n]) ? '' :
   `<svg class="${byName[n].x && !OLD[v] ? 'todo ' : ''}${cls}" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${byName[n].x && !OLD[v] ? 'todo' : v === 'ms' ? n + '-ms-' + S.variant : n + '-' + v}"/></svg>`
 const LABEL = {mdi: 'MDI', ms: 'Material', filled: 'Filled', stroked: 'Stroked'}
-const FILTERS = {all: () => true, drawn: i => i.d, derived: i => !i.d && !i.x, 'not-drawn': i => i.x, animated: i => i.a, proposals: i => i.p, issues: i => i.t.some(isProblem)}
+// generated: drawn by a model; hand-drawn: drawn or edited by a person, marked data-made="hand" in its file
+const FILTERS = {all: () => true, generated: i => i.d && !i.hd, 'hand-drawn': i => i.hd, derived: i => !i.d && !i.x, 'not-drawn': i => i.x, animated: i => i.a, proposals: i => i.p, issues: i => i.t.some(isProblem)}
+if (!FILTERS[S.filter]) S.filter = 'all'  // a filter saved under an older name
 const seg = (key, label, opts) => `<span class="opt">${label}<span class="seg" data-key="${key}" role="group" aria-label="${label}">${
   opts.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join('')}</span></span>`
 const MDIOPT = seg('show', 'Compare with', [['new', 'Nothing'], ['mdi', 'MDI'], ['ms', 'Material Rounded']])
 // the dashboard draws one set at a time: the same choice, swapping the icons in place
 const DASHOPT = seg('show', 'Icons', [['new', 'This set'], ['mdi', 'MDI'], ['ms', 'Material Rounded']]) +
   seg('frame', 'Device', [['none', 'Frameless'], ['laptop', 'Laptop'], ['tablet', 'Tablet'], ['phone', 'Phone']]) +
-  seg('ei', 'Entity icons', [['24', '24 px'], ['32', '32 px']])
+  seg('ei', 'Entity icons', [['24', '24 px'], ['32', '32 px']]) +
+  // the device artwork styles from Devices › Style experiments
+  seg('dstyle', 'Device art', [['', 'Two tints'], ['line', 'Monoline']]) +
+  `<a class="solo-link" href="?solo#dash">Open on its own</a>`
 // variant and app theme sit in every view's options row; device artwork has one duotone style, so Devices gets the theme only
 const THEME = seg('theme', 'Theme', [['light', 'Light'], ['dark', 'Dark']])
 const LOOK = seg('variant', 'Variant', [['filled', 'Filled'], ['stroked', 'Stroked']]) + THEME
@@ -714,7 +767,7 @@ const visible = () => ICONS.filter(i => FILTERS[S.filter](i) && matches(i, S.q.t
 const REPO = 'marcinbauer-ohf/ha-icons', SITE = 'https://marcinbauer-ohf.github.io/ha-icons/'
 const STATUS = {'': ['Not reviewed', ''], draft: ['Draft', '#8b8d94'], 'in progress': ['In progress', '#2b9af9'],
   'needs changes': ['Needs changes', '#f76b15'], approved: ['Approved', '#2f9e44'], shipped: ['Shipped', '#8e5cf7']}
-let REVIEW = {}, reviewError = '', reviewedAt = 0, reviewNote = '', busy = ''
+let REVIEW = {}, reviewsLoaded = false, reviewError = '', reviewedAt = 0, reviewNote = '', busy = ''
 const COMMENTS = {}, DRAFT = {}  // issue number -> comments (or 'loading' / Error); icon -> unsent comment
 const stOf = n => REVIEW[n]?.status || ''
 // GitHub REST, signed in when there is a token (5000 requests an hour instead of 60); bodies come back as GitHub's sanitised HTML
@@ -808,13 +861,24 @@ async function loadReviews() {
       }
       if (list.length < 100) break
     }
-    REVIEW = got; reviewError = ''
+    REVIEW = got; reviewError = ''; reviewsLoaded = true
     for (const k in COMMENTS) delete COMMENTS[k]  // refetched when the Review tab is next open
   } catch (e) { reviewError = e.message }
   render()
 }
 const newIssue = n => `https://github.com/${REPO}/issues/new?` + new URLSearchParams({title: n, labels: 'icon,status: draft',
   body: `Review of **${n}**: ${SITE}#${n}\n\nStatus is the \`status: …\` label (draft, in progress, needs changes, approved, shipped).`})
+// how far a kind of drawing has come: [label, colour, count] per stage, as a stacked bar and a chip each. A note replaces both.
+const stages = (title, total, rows, note = '') => {
+  rows = rows.filter(r => r[2])
+  return `<section><h3>${title}<small class="num">${total}</small></h3>${note ? `<p class="note">${note}</p>` : `
+    <span class="sbar">${rows.map(([t, c, k]) => `<i style="--st:${c};flex:${k}" title="${t}: ${k}"></i>`).join('')}</span>
+    <div class="review">${rows.map(([t, c, k]) => `<span class="st" style="--st:${c}">${t} <span class="num">${k}</span></span>`).join('')}</div>`}</section>`
+}
+// review stages of these icons. Until GitHub answers every icon would read "Not reviewed", so that says it is loading instead.
+const reviewStages = (title, names) => stages(title, names.length, Object.entries(STATUS).map(([k, [t, c]]) => [t, c || 'var(--line)', names.filter(n => stOf(n) === k).length]),
+  reviewsLoaded ? '' : reviewError ? `Review states could not be loaded: ${esc(reviewError)}` : 'Loading review states…')
+const HAND = 'var(--accent)', DRAWN = 'var(--ink)', DERIVED = 'color-mix(in srgb,var(--ink) 40%,var(--line))', UNDRAWN = 'var(--line)'
 const usedIn = n => ICONS.filter(i => i.u.some(u => u[0] === n))
 const ROLE = {base: 'base', badge: 'small badge', cutout: 'cut-out', part: 'part'}
 const pretty = n => n.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase())
@@ -865,8 +929,10 @@ function renderBrowse() {
   $('main').innerHTML = `<div class="fbar"><div class="filters">${chips}${active}<select class="catsel" id="st" aria-label="Review status"><option value="">All review states</option>${Object.entries(STATUS).map(([k, [t]]) =>
       `<option value="${k || '-'}" ${(k || '-') === S.st ? 'selected' : ''}>${t} (${ICONS.filter(i => stOf(i.n) === k).length})</option>`).join('')}</select><select class="catsel" id="ha" aria-label="Home Assistant domain"><option value="">All HA domains</option>${HADOMAINS.map(d =>
       `<option ${d === S.ha ? 'selected' : ''} value="${d}">${d} (${ICONS.filter(i => inHa(i, d)).length})</option>`).join('')}</select><select class="catsel" id="cat" aria-label="Pictogrammers category"><option value="">All categories</option>${CATS.map(c =>
-      `<option value="${esc(c)}" ${c === S.cat ? 'selected' : ''}>${esc(c)} (${ICONS.filter(i => catsOf(i).includes(c)).length})</option>`).join('')}</select>${reset}</div><div class="filters opts">${seg('size', 'Size', [20, 24, 32, 48].map(n => [n, n]))}${seg('group', 'Order', [['family', 'Families'], ['az', 'A to Z']])}${MDIOPT}${LOOK}<button class="switch" data-animate role="switch" aria-checked="${S.animate}" title="Play the moving parts of every icon that has them"><i></i>Play motion</button></div></div>` +
-    (list.length ? body + `<p class="hint"><kbd>←</kbd> <kbd>→</kbd> step through icons · ${MOD}-click or shift-click to select several and compare them side by side, <kbd>${MOD}</kbd> <kbd>A</kbd> all shown · <kbd>/</kbd> search<br>${ICONS.filter(i => !i.x).length} icons, ${ICONS.filter(i => i.d).length} hand-drawn, ${ICONS.filter(i => i.x).length} Pictogrammers names not drawn yet. Corner radius ${RADIUS} px, set when the set is built.</p>` :
+      `<option value="${esc(c)}" ${c === S.cat ? 'selected' : ''}>${esc(c)} (${ICONS.filter(i => catsOf(i).includes(c)).length})</option>`).join('')}</select>${reset}</div><div class="filters opts">${seg('size', 'Size', [20, 24, 32, 48].map(n => [n, n]))}${seg('group', 'Order', [['family', 'Families'], ['az', 'A to Z']])}${MDIOPT}${LOOK}<button class="switch" data-animate role="switch" aria-checked="${S.animate}" title="Play the moving parts of every icon that has them"><i></i>Play motion</button></div></div>` + `<div class="progress">${stages('Drawing', ICONS.length, [['Hand-drawn', HAND, ICONS.filter(i => i.hd).length], ['Generated', DRAWN, ICONS.filter(i => i.d && !i.hd).length],
+      ['Derived', DERIVED, ICONS.filter(i => !i.d && !i.x).length], ['Not drawn yet', UNDRAWN, ICONS.filter(i => i.x).length]])}${
+      reviewStages('Review of the drawn icons', ICONS.filter(i => !i.x).map(i => i.n))}</div>` +
+    (list.length ? body + `<p class="hint"><kbd>←</kbd> <kbd>→</kbd> step through icons · ${MOD}-click or shift-click to select several and compare them side by side, <kbd>${MOD}</kbd> <kbd>A</kbd> all shown · <kbd>/</kbd> search<br>Corner radius ${RADIUS} px, set when the set is built.</p>` :
       `<div class="empty"><strong>No icons match.</strong>Nothing in “${esc(pretty(S.filter))}” matches${S.q ? ` “${esc(S.q)}”` : ''}${S.uses ? ` and uses ${S.uses}` : ''}${S.rule ? ` and follows “${RULE[S.rule]}”` : ''}${S.cat ? ` in ${esc(S.cat)}` : ''}${S.ha ? ` for the ${S.ha} domain` : ''}. Clear the search or pick another filter.</div>`)
 }
 
@@ -901,6 +967,7 @@ function renderBulk() {
       ${names.length > 200 ? `<p class="ok" style="margin-top:8px">and ${names.length - 200} more</p>` : ''}</section>`}`
 }
 function renderInspector() {
+  if (S.mode === 'artwork') return renderDevice()
   $('selbar').classList.toggle('on', MULTI.size > 1)
   if (MULTI.size > 1) return renderBulk()
   const i = byName[S.sel], v = OLD[S.stageV] && !OLD[S.stageV](i) ? 'filled' : S.stageV
@@ -921,7 +988,7 @@ function renderInspector() {
         <a class="tool" href="svg/${i.n}.${OLD[v] ? 'filled' : v}.svg" download title="Download the editable ${OLD[v] ? 'filled' : v} source SVG, with live strokes (drawn at 2 px corner radius)" aria-label="Download editable SVG">${chev('M4 20L8 19L19 8L16 5L5 16Z M14 7L17 10')}</a>`}
       </div>
     </div>
-    <div class="ins-title"><h2 title="${i.n}">${i.n}</h2><p>${i.x ? 'Not drawn yet' : i.p ? 'Proposal, not in the set' : i.d ? 'Hand-drawn' : 'Derived from ' + i.b} · keyline ${i.k}</p></div>
+    <div class="ins-title"><h2 title="${i.n}">${i.n}</h2><p>${i.x ? 'Not drawn yet' : i.p ? 'Proposal, not in the set' : i.hd ? 'Hand-drawn' : i.d ? 'Generated' : 'Derived from ' + i.b} · keyline ${i.k}</p></div>
     <div class="review">${reviewRow(i.n)}</div>
     <div class="seg nav tabs" data-key="tab" role="tablist"><button data-v="preview">Preview</button><button data-v="details">Details</button><button data-v="issues">Issues<b>${probs.length || ''}</b></button><button data-v="review">Review<b>${REVIEW[i.n]?.comments || ''}</b></button></div>
     ${reviewTab(i.n)}
@@ -1039,25 +1106,28 @@ const DASH = {
       ['Switches and plugs', [['plug', 'Lamp plug', 'On · 8 W', true, 'power-plug'], ['vacuum', 'Robot vacuum', 'Docked', false, 'play']]],
       ['Sensors', [['air', 'Air quality', 'PM2.5 · 8 µg/m³', true], ['motion', 'Motion', 'Clear', true], ['smoke', 'Smoke alarm', 'Clear', true]]]],
     'Kitchen': [
-      ['Lights', [['pendant', 'Island pendant', 'On · 60 %', true, 'lightbulb'], ['bulb', 'Ceiling light', 'On · 100 %', true, 'lightbulb']]],
+      ['Lights', [['pendant', 'Island pendant', 'On · 60 %', true, 'lightbulb'], ['bulb', 'Ceiling light', 'On · 100 %', true, 'lightbulb'], ['strip', 'Cabinet strip', 'On · 60 %', true, 'led-strip-variant']]],
       ['Media', [['speaker', 'Kitchen speaker', 'Off', false, 'play']]],
-      ['Switches and plugs', [['plug', 'Coffee maker', 'Off · 0 W', false, 'coffee-maker']]],
+      ['Switches and plugs', [['plug', 'Coffee maker', 'Off · 0 W', false, 'coffee-maker'], ['wallswitch', 'Wall switch', 'On', true, 'light-switch']]],
       ['Sensors', [['smoke', 'Smoke alarm', 'Clear', true], ['air', 'Air quality', 'CO₂ · 640 ppm', true]]]],
     'Hallway': [
-      ['Security', [['lock', 'Front door', 'Unlocked', true, 'lock'], ['doorbell', 'Doorbell', 'Idle', true], ['camera', 'Porch camera', 'Recording', true, 'cctv'], ['motion', 'Motion', 'Detected', true]]],
-      ['Lights', [['bulb', 'Hall light', 'Off', false, 'lightbulb']]]],
+      ['Security', [['lock', 'Front door', 'Unlocked', true, 'lock'], ['doorbell', 'Doorbell', 'Idle', true], ['camera', 'Porch camera', 'Recording', true, 'cctv'], ['motion', 'Motion', 'Detected', true], ['contact', 'Door sensor', 'Closed', false]]],
+      ['Lights', [['bulb', 'Hall light', 'Off', false, 'lightbulb'], ['ceiling', 'Ceiling light', 'On · 70 %', true, 'lightbulb']]],
+      ['Covers', [['garage', 'Garage door', 'Closed', false, 'garage']]]],
     'Laundry': [
       ['Lights', [['bulb', 'Ceiling light', 'On · 100 %', true, 'lightbulb']]],
       ['Appliances', [['washer', 'Washing machine', 'Running · 42 min left', true, 'pause'], ['plug', 'Dryer plug', 'Off · 0 W', false, 'power-plug']]],
-      ['Sensors', [['meter', 'Energy meter', '1.2 kW', true]]]],
+      ['Sensors', [['meter', 'Energy meter', '1.2 kW', true], ['leak', 'Leak sensor', 'Dry', false]]]],
     'Bedroom': [
-      ['Lights', [['lamp', 'Bedside lamp', 'Off', false, 'lightbulb'], ['pendant', 'Ceiling light', 'Off', false, 'lightbulb']]],
-      ['Climate', [['thermostat', 'Thermostat', 'Idle · 18 °C', true, 'thermostat'], ['purifier', 'Air purifier', 'On · Sleep', true, 'air-purifier']]],
-      ['Covers and locks', [['blind', 'Blinds', 'Closed', false, 'blinds-horizontal']]]],
+      ['Lights', [['lamp', 'Bedside lamp', 'Off', false, 'lightbulb'], ['pendant', 'Ceiling light', 'Off', false, 'lightbulb'], ['dimmer', 'Wall dimmer', 'On · 40 %', true, 'lightbulb']]],
+      ['Climate', [['thermostat', 'Thermostat', 'Idle · 18 °C', true, 'thermostat'], ['purifier', 'Air purifier', 'On · Sleep', true, 'air-purifier'], ['thermo', 'Temperature', 'Temperature · 18.4 °C', true]]],
+      ['Covers and locks', [['blind', 'Blinds', 'Closed', false, 'blinds-horizontal'], ['curtain', 'Curtains', 'Open', true, 'curtains']]],
+      ['Buttons', [['remote', 'Bedside remote', 'Single press', true]]]],
     'Office': [
       ['Lights', [['lamp', 'Desk lamp', 'Off', false, 'lightbulb']]],
-      ['Climate', [['fan', 'Fan', 'Off', false, 'fan']]],
+      ['Climate', [['fan', 'Fan', 'Off', false, 'fan'], ['trv', 'Radiator', 'Heating · 21 °C', true, 'radiator']]],
       ['Switches and plugs', [['plug', 'Monitor plug', 'On · 34 W', true, 'power-plug']]],
+      ['Sensors', [['presence', 'Presence', 'Detected', true]]],
       ['Network', [['hub', 'Hub', 'Online', true]]]],
   },
 }
@@ -1114,7 +1184,7 @@ function dashboard(v) {
       ${DASH.floors.map(([fi, fn, areas]) => `<h3>${ok(fi) ? use(fi, v, 18) : ''}${fn}</h3><div class="agrid">${areas.map(area).join('')}</div>`).join('')}</div></div>`
 }
 function renderDash() {
-  const v = OLD[S.show] ? S.show : S.variant, page = `<div class="dash" style="--ei:${S.ei}px"${MI ? ' inert' : ''}>${dashboard(v)}</div>${MI ? moreInfo(v) : ''}`, F = FRAMES[S.frame]
+  const v = OLD[S.show] ? S.show : S.variant, page = `<div class="dash${S.dstyle ? ' sx-' + S.dstyle.split(' ').join(' sx-') : ''}" style="--ei:${S.ei}px"${MI ? ' inert' : ''}>${dashboard(v)}</div>${MI ? moreInfo(v) : ''}`, F = FRAMES[S.frame]
   const top = document.querySelector('.device .dash')?.scrollTop  // the screen keeps its scroll when a card is switched
   const left = document.querySelector('.mi-chips')?.scrollLeft    // and the dialog its chip row
   $('main').innerHTML = F ? `<div class="fit"><div class="device ${S.frame}" style="--w:${F[0]}px;--h:${F[1]}px">${page}</div></div>` : page
@@ -1134,7 +1204,7 @@ const EVAL = {Temperature: '21.4 °C', Humidity: '48 %', 'PM2.5': '8 µg/m³', '
   Current: '0.04 A', Voltage: '231 V', Speed: '33 %', Oscillation: 'Off', Filter: '72 % left', Heating: 'Active', Colour: 'Warm white',
   Signal: '−61 dBm', Illuminance: '120 lx', Door: 'Closed', Jammed: 'No', Volume: '35 %', Remote: 'Idle', 'Time left': '42 min',
   'Door lock': 'Locked', 'Mop intensity': 'Medium', Motion: 'Clear', Person: 'Clear', Recording: 'On', Camera: 'Idle', Zigbee: '24 devices',
-  Network: 'Connected', Firmware: 'Up to date', Fault: 'None'}
+  Network: 'Connected', Firmware: 'Up to date', Fault: 'None', Valve: '45 %', Obstruction: 'Clear', People: '2'}
 // the control a main entity gets, by its domain; anything else shows its reading
 const KIND = {light: 'level', fan: 'level', cover: 'level', switch: 'toggle', climate: 'dial', lock: 'lock', media_player: 'media',
   vacuum: 'actions', 'sensor.program': 'actions', camera: 'camera', 'event.doorbell': 'camera'}
@@ -1179,13 +1249,13 @@ function moreInfo(v) {
   const CTL = {
     level: x => !x.main ? level(x) : (() => { const p = lv(x), off = !on
       return `<div class="mi-state"><p class="mi-big"><b>${off ? 'Off' : p}</b>${off ? '' : ' %'}</p><small>${x.l} · changed ${ago} min ago</small></div>
-        ${hero(still({pos: p}), `<input class="pill" type="range" min="0" max="100" value="${p}" data-lv="${x.l}" ${k === 'blind' ? `data-redraw="${k}"` : ''} aria-label="${x.dom === 'cover' ? 'Position' : x.dom === 'fan' ? 'Speed' : 'Brightness'}">`, off ? 0 : p, true)}
+        ${hero(still({pos: p}), `<input class="pill" type="range" min="0" max="100" value="${p}" data-lv="${x.l}" ${DEVICES[k].pos ? `data-redraw="${k}"` : ''} aria-label="${x.dom === 'cover' ? 'Position' : x.dom === 'fan' ? 'Speed' : 'Brightness'}">`, off ? 0 : p, true)}
         <div class="mi-row">${(ROW[x.dom] || []).join('')}</div>` })(),
     toggle: x => x.main ? `${head(on ? 'On' : 'Off')}${hero(still(), `<button class="mi-switch" role="switch" aria-checked="${on}" data-power="${key}" aria-label="${x.l}"><span></span></button>`, on ? 100 : 0)}`
       : `${head(subOn(x) ? 'On' : 'Off')}<button class="mi-switch" role="switch" aria-checked="${subOn(x)}" data-sub="${x.l}" aria-label="${x.l}"><span></span></button>`,
     dial: () => {
       const t = MI.target, f = Math.round(Math.max(0, Math.min(1, (t - 10) / 20)) * 100)
-      return `${head(climate(c), `Room ${MI.cur.toFixed(1)} °C · target ${t.toFixed(1)} °C`)}${hero(still({t: t.toFixed(1), f}),
+      return `${head(climate(c), `Room ${MI.cur.toFixed(1)} °C · target ${t.toFixed(1)} °C`)}${hero(still({f}),
         `<button class="mi-btn" data-target="0.5" aria-label="Raise target">${ic('plus', 24)}</button><p class="mi-big"><b>${t.toFixed(1)}</b></p><button class="mi-btn" data-target="-0.5" aria-label="Lower target">${ic('minus', 24)}</button>`, on ? 100 : 0)}
         <div class="mi-row"><button class="mi-btn t" ${on ? '' : `data-power="${key}"`} aria-pressed="${on}">Heat</button><button class="mi-btn t" data-nd>Auto</button><button class="mi-btn t" ${on ? `data-power="${key}"` : ''} aria-pressed="${!on}">Off</button></div>`
     },
@@ -1231,7 +1301,7 @@ function moreInfo(v) {
       <div class="row"><span>Area<small>${MI.room}, from the device</small></span><button class="mi-btn t" data-nd>Change</button></div>
       <label class="row"><span>Visible<small>Shown on dashboards</small></span><input class="mi-sw" type="checkbox" role="switch" checked></label>
       <label class="row"><span>Enabled<small>Home Assistant keeps it up to date</small></span><input class="mi-sw" type="checkbox" role="switch" checked></label>
-      <button class="row mi-link" data-nd>${art(k, 40, {off: !on})}<span>${name}<small>Device settings: name, area, all its entities</small></span>${ic('chevron-right', 20)}</button></div>`
+      <button class="row mi-link" data-nd>${art(k, 48, {off: !on})}<span>${name}<small>Device settings: name, area, all its entities</small></span>${ic('chevron-right', 20)}</button></div>`
   }
   const read = !['level', 'toggle', 'dial', 'lock', 'media', 'actions'].includes(e.kind), tab = MI.tab
   const TABS = [['control', read ? (e.kind === 'camera' ? 'Live' : 'Reading') : 'Control', read ? 'eye' : 'tune-variant'], ['history', 'History', 'chart-line'], ['settings', 'Settings', 'cog']]
@@ -1303,7 +1373,8 @@ const intro = (title, lead, count, items, aside = '') => `<header class="intro">
 
 function renderMotion() {
   const v = S.variant, list = ICONS.filter(i => i.a), ex = n => byName[n]?.a ? n : list[0].n
-  $('main').innerHTML = intro('Motion shows that something is running',
+  $('main').innerHTML = `<div class="progress">${reviewStages('Review of the icons with motion', list.map(i => i.n))}${
+      stages('Motion', list.length, [], 'Reviewed with its icon: the icon’s review state covers its motion.')}</div>` + intro('Motion shows that something is running',
       'A few icons can move while what they stand for is active: a fan that is on, a bell that is ringing, a vacuum that is cleaning, a download in progress. The movement is a status you can read from across the room, not decoration.',
       `${list.length} icons with moving parts. Pick one to open it.`, [
       [moving(ex('fan'), v, 40), 'Only while it runs', 'Motion is for an active state. Anything idle or off shows the still icon.'],
@@ -1346,24 +1417,75 @@ function anatomy(k) {
     ${art(k, 192).replace('<svg ', '<svg x="184" y="20" ')}${parts.map(label).join('')}</svg>
     <figcaption>${DEVICES[k].name}. ${caption}</figcaption></figure>`
 }
-// Device artwork for the device card: each device on and off, its sizes, and the pictograms of its entities
+// Devices: a grid of the drawings like the pictograms' grid, the picked one in the inspector. How they are drawn is in Rules.
+const moves = k => art(k).includes('class="spin"')  // a part that turns while the device is on
+const devList = () => { const q = S.q.trim().toLowerCase()
+  return Object.entries(DEVICES).filter(([k, d]) => !q || [k, d.name, d.trait, d.main[0], ...d.ents.map(e => e[0])].some(t => t.toLowerCase().includes(q))) }
+const badge = (n, t) => `<i class="dbadge" title="${t}" aria-label="${t}">${use(n, 'filled', 14)}</i>`
 function renderDevices() {
-  const q = S.q.trim().toLowerCase()
-  const list = Object.entries(DEVICES).filter(([k, d]) => !q || [k, d.name, d.trait, d.main[0], ...d.ents.map(e => e[0])].some(t => t.toLowerCase().includes(q)))
-  const chip = ([n, l], main) => byName[n] ? `<button class="echip${main ? ' main' : ''}" data-n="${n}" aria-current="${n === S.sel}" title="${n}">${use(n, main ? 'filled' : 'stroked', 16)}${l}</button>` : ''
-  const ex = k => art(k, 48) + art(k, 48, {off: true})
-  $('main').innerHTML = intro(`<span class="poc">Proof of concept</span>Devices are drawn as the thing you own`,
-      `A pictogram stands for an idea: a feature, a reading, a state. A device is a physical object you bought and put somewhere, so its card shows what it looks like. You spot your fan, your lock or your TV before you read a word. These drawings test the idea on ${Object.keys(DEVICES).length} common devices; they are not part of the icon set yet.`,
-      `${list.length} devices. The chips under each one are the pictograms of its entities, the primary one first; pick one to open it.`, [
-      [art('plug', 48), 'Coloured by the main entity', 'Not a colour per device: there are too many. The drawing takes its primary entity’s colour, so every light is amber, every media player blue, every vacuum teal. Off is a light grey.'],
-      [ex('fan'), 'One trait carries the state', 'The part that says what the device does is solid: the fan’s blades, the thermostat’s dial, the lock’s thumb turn. When the device turns off it empties.'],
-      [ex('lock'), 'It matches the pictogram', 'The trait shows the same thing as the primary entity’s pictogram, and that entity is solid in lists too, so drawing and list point at the same part.'],
-      [art('tv', 32) + art('tv', 48), 'Readable small, richer large', 'Drawn on a 48 grid for the device card. Fine detail lines appear only from 72 px, in a device page header.']], `<div class="anatomies">${anatomy('plug')}${anatomy('vacuum')}</div>`) + `
-    <div class="arts">${list.map(([k, d]) => `<article class="artcard" style="--state:${tone(k)}">
-      <div class="arts-big">${art(k, 96)}${art(k, 96, {off: true})}</div>
-      <div class="arts-real" title="32 and 48 px, off, unavailable">${[32, 48].map(z => art(k, z)).join('')}${art(k, 48, {off: true})}${art(k, 48, {off: true, unavail: true})}</div>
-      <h3>${d.name}</h3><dl><dt>Main trait</dt><dd>${d.trait}</dd><dt>Used when</dt><dd>${d.rule}</dd></dl>
-      <div class="echips">${chip(d.main, true)}${d.ents.map(e => chip(e)).join('')}</div></article>`).join('')}</div>`
+  if (S.dview === 'styles') return renderStyles()
+  const list = devList(), px = +S.dsize
+  const used = [...new Set(Object.values(DEVICES).flatMap(d => [d.main, ...d.ents].map(e => e[0])))].filter(n => byName[n]), drawn = used.filter(n => !byName[n].x)
+  $('main').innerHTML = `<div class="progress">${stages('Devices', Object.keys(DEVICES).length, [], 'Proof of concept. Device drawings have no review stages yet. How they are drawn is in Rules, under Device artwork.')}${
+      stages('Pictograms the devices use', used.length, [['Hand-drawn', HAND, drawn.filter(n => byName[n].hd).length], ['Generated', DRAWN, drawn.filter(n => !byName[n].hd).length], ['Not drawn yet', UNDRAWN, used.length - drawn.length]])}${
+      reviewStages('Review of those pictograms', drawn)}</div>
+    <p class="dlegend">${list.length} devices · ${badge('motion-play', 'Moves')} moves while on · ${badge('tune-vertical', 'Follows its level')} follows its level</p>
+    <div class="grid devgrid" style="--cell:${px + 44}px">${list.map(([k, d]) => `<button class="cell dcell" data-dev="${k}" aria-current="${k === S.dev}" title="${d.name}">
+      <span class="dbadges">${moves(k) ? badge('motion-play', 'Moves while on') : ''}${d.pos ? badge('tune-vertical', 'Follows its level') : ''}</span>
+      ${art(k, px)}<span class="nm">${d.name}</span></button>`).join('')}</div>`
+}
+// ---------- Style experiments: the same seven devices drawn in other styles, each with the rules it would bring ----------
+// An experiment only: nothing here changes devices.js. Each direction restyles the same drawings with CSS; an id with
+// two words mixes two directions.
+const SX_KEYS = ['fan', 'thermostat', 'bulb', 'lamp', 'motion', 'tv', 'vacuum']
+// [id, name, the idea, its rules, keeps / changes from today's rules, good for, costs, reads at 48 / state without colour / on dark]
+const SX = [
+  ['tints', 'Two tints (today)', 'The baseline: outline and trait in the main entity’s colour, the body a 22 % tint of it.',
+    ['One colour per drawing, from the main entity’s domain.', 'The trait is solid; off empties it and turns everything grey.', 'Outline 2 px at every size.'],
+    'Today’s rules.', 'Colour says the kind of device at a glance; on and off differ in shape.', 'A dashboard full of devices is very colourful, even when most are idle.', ['Yes', 'Yes, the trait empties', 'Yes']],
+  ['line', 'Monoline', 'Two tints without the tint: drawn in lines on the background colour, like the stroked pictograms; the trait is the one filled shape.',
+    ['Every shape is a 2 px line on the background colour, so a shape in front hides the one behind; only the trait is filled.', 'The trait is filled while on and an empty outline when off.', 'The same colour rule as today.'],
+    'Today’s drawing without the body tint: keeps the trait, colour and overlap rules.', 'Light and precise; matches the stroked pictogram variant and the rest of a line-icon UI.', 'Thin at 48 px on a busy card.', ['Mostly', 'Yes', 'Yes']],
+]
+function renderStyles() {
+  const px = +S.dsize
+  const row = (id, dark) => `<div class="sxrow${dark ? ' sxdark' : ''}">${SX_KEYS.map(k => `<div class="sxcol">${
+    [{}, {off: true}].map(st => `<span class="sxbox">${art(k, px, st)}</span>`).join('')}</div>`).join('')}</div>`
+  $('main').innerHTML = `<article class="sxv">
+    <p class="poc">Experiment</p><h2>Device artwork: other styles</h2>
+    <p>Seven devices drawn in Monoline, the one direction still in the running, next to today’s, on and off, on light and dark. Each says the rules it would bring and how it differs from today’s. Nothing here changes the drawings; pick what to keep and it becomes a proposal.</p>
+    <p class="sxnote">Ruled out: an app tile, because a background reads as something to click; effects on top of the drawing (a glow, light cones, airflow, waves), because they are a layer, not a style; and colour only where the state is, flat duotone and their mixes, because on a dashboard they read worse than today’s. Monoline is the one alternative left.</p>
+    <p class="sxnote">Judged on four principles: the device is known by its silhouette; one thing tells on from off, and it works without colour; it reads at 48 px; it holds up on light and dark.</p>
+    <div class="sxhead">${SX_KEYS.map(k => `<span>${DEVICES[k].name}</span>`).join('')}</div>
+    ${SX.map(([id, name, idea, rules, diff, good, cost, [r48, grey, dark]]) => `<section class="sxdir sx-${id.split(' ').join(' sx-')}">
+      <h3>${name}</h3><p>${idea}</p>${row(id)}${row(id, true)}
+      <div class="sxrules"><div><b>Rules</b><ul>${rules.map(r => `<li>${r}</li>`).join('')}</ul></div>
+        <div><b>Against today’s rules</b><p>${diff}</p><b>Good for</b><p>${good}</p><b>Costs</b><p>${cost}</p></div>
+        <dl><dt>Reads at 48 px</dt><dd>${r48}</dd><dt>On and off without colour</dt><dd>${grey}</dd><dt>On dark</dt><dd>${dark}</dd></dl></div>
+    </section>`).join('')}</article>`
+}
+// the picked device: large on and off, its sizes, what it is made of and its entities
+function renderDevice() {
+  const list = devList(), k = DEVICES[S.dev] ? S.dev : list[0]?.[0] || 'fan', d = DEVICES[k], dark = S.stage === 'dark' ? ' dark' : ''
+  const chev = p => `<svg width="16" height="16" viewBox="0 0 24 24"><path d="${p}"/></svg>`
+  const chip = ([n, l], main) => byName[n] ? `<button class="echip${main ? ' main' : ''}" data-goto="${n}" title="Open ${n} in Pictograms">${use(n, main ? 'filled' : 'stroked', 16)}${l}</button>` : ''
+  const strip = cls => `<div class="strip dstrip ${cls}">${[48, 72, 96].map(z => `<figure>${art(k, z)}<figcaption class="num">${z}</figcaption></figure>`).join('')}</div>`
+  const states = cls => `<div class="strip dstrip ${cls}">${[['On', {}], ['Off', {off: true}], ['Unavailable', {off: true, unavail: true}]].filter(([, st]) => !(st.off && !st.unavail && d.noOff))
+    .map(([l, st]) => `<figure>${art(k, 48, st)}<figcaption>${l}</figcaption></figure>`).join('')}</div>`
+  $('ins').innerHTML = `
+    <div class="ins-bar"><div class="tools">
+      <button class="tool" data-dstep="-1" aria-label="Previous device">${chev('M15 6L9 12L15 18')}</button>
+      <button class="tool" data-dstep="1" aria-label="Next device">${chev('M9 6L15 12L9 18')}</button></div></div>
+    <div class="ins-title"><h2>${d.name}</h2><p>${d.domain} · main trait: ${d.trait.toLowerCase()}</p></div>
+    <div class="stage big dstage${dark}" id="dart" style="--state:${tone(k)}">${art(k, 192)}</div>
+    <div class="stage-opts"><div class="seg" data-key="stage" role="group" aria-label="Preview background"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+    ${d.pos ? `<label class="dpos">Level<input type="range" min="0" max="100" value="100" data-dpos aria-label="Level"></label>` : ''}
+    <section><h3>States</h3>${states(dark)}</section>
+    <section><h3>Sizes</h3><div class="strips">${strip('')}${strip('dark')}</div></section>
+    <section><h3>About it</h3><dl class="dfacts"><dt>Main trait</dt><dd>${d.trait}</dd><dt>Detected by</dt><dd>${d.rule}</dd>
+      <dt>Colour</dt><dd><i class="sw" style="background:${tone(k)}"></i>${d.domain}</dd>
+      <dt>Motion</dt><dd>${[moves(k) && 'Moves while on', d.pos && 'Follows its level'].filter(Boolean).join(', ') || 'None'}</dd></dl></section>
+    <section><h3>Entities</h3><div class="echips">${chip(d.main, true)}${d.ents.map(e => chip(e)).join('')}</div></section>`
 }
 
 // what counts as a problem to fix, in the order the worklist shows it, with the colour that marks it on the icon; everything else in the lint notes is a note
@@ -1372,7 +1494,7 @@ const KINDS = [
   [/^ERROR \w+: (cut-out|fragment) at/, 'err', 'Cut-out or fragment under 2 x 2 px', 'Too small to render cleanly at 24 px. Fails the build.', '#d6409f'],
   [/^ERROR \w+: paint/, 'err', 'Paint outside the live area', 'Reaches past the padding without an overflow note. Fails the build.', '#8e4ec6'],
   [/^ERROR/, 'err', 'Other lint errors', 'Fails the build.', '#b3261e'],
-  [/only nicks the base/, 'warn', 'Badge cut only nicks the base', 'The cut takes a sliver of the icon. Needs a hand-drawn version.', '#f76b15'],
+  [/only nicks the base/, 'warn', 'Badge cut only nicks the base', 'The cut takes a sliver of the icon. Needs its own drawing.', '#f76b15'],
   [/cut-out was filled in/, 'warn', 'Cut-out lost to a badge', 'Less than half of a cut-out would survive next to the badge, so it was filled in. Check the icon still reads.', '#0090ff'],
   [/sharp outer corner/, 'warn', 'Sharp outer corner', 'A convex corner on the silhouette is not rounded.', '#12a594'],
 ]
@@ -1402,6 +1524,14 @@ function renderIssues() {
 }
 
 // RULES.md in three parts, one tab each: the intro stays on top, the tab shows one part. The rules the build can see in use sit under Pictograms.
+// the Device artwork rules open with the parts of a drawing pointed out and the ideas behind them, drawn
+const DEVICE_DOC = () => { const ex = k => art(k, 48) + art(k, 48, {off: true})
+  return `<div class="dprinciples">${[
+    [art('plug', 48), 'Coloured by the main entity', 'Not a colour per device: there are too many. The drawing takes its primary entity’s colour, so every light is amber, every media player blue. Off is a light grey.'],
+    [ex('fan'), 'One trait carries the state', 'The part that says what the device does is solid: the fan’s blades, the thermostat’s dial, the lock’s thumb turn. When the device turns off it empties.'],
+    [ex('lock'), 'It matches the pictogram', 'The trait shows the same thing as the primary entity’s pictogram, and that entity is solid in lists too.'],
+    [art('tv', 48) + art('tv', 72), 'Never below 48 px', 'Drawn on a 48 grid for the device card. Fine detail appears only from 72 px.']]
+    .map(([a, t, x]) => `<div><span class="dex">${a}</span><b>${t}</b><p>${x}</p></div>`).join('')}</div><div class="anatomies">${anatomy('plug')}${anatomy('vacuum')}</div>` }
 function renderRules() {
   const used = Object.keys(RULE).filter(ruleCount), intro = [], parts = []
   for (const el of $('rules').content.children) el.tagName === 'H2' ? parts.push({id: el.id, name: el.textContent, els: []}) : (parts.at(-1)?.els || intro).push(el.outerHTML)
@@ -1411,7 +1541,7 @@ function renderRules() {
   const count = p => (p.els.join('').match(/<li>/g) || []).length
   $('main').innerHTML = `<article class="doc rules">${intro.join('')}
     <div class="seg nav tabs rtabs" data-key="rpart" role="tablist" aria-label="Rules">${parts.map(p => `<button data-v="${p.id}" role="tab" aria-selected="${p === part}">${p.name}<b>${count(p)}</b></button>`).join('')}</div>
-    ${part.els[0]}${part.id === 'rules-pictograms' ? inUse : ''}${part.els.slice(1).join('')}</article>`
+    ${part.els[0]}${part.id === 'rules-pictograms' ? inUse : part.id === 'rules-device-artwork' ? DEVICE_DOC() : ''}${part.els.slice(1).join('')}</article>`
 }
 
 function sync() {
@@ -1444,7 +1574,7 @@ function render(what = 'all') {
     LAZY = null
     ;({rules: renderRules, dash: renderDash, motion: renderMotion, artwork: renderDevices, issues: renderIssues}[S.mode] || renderBrowse)()
     // Pictograms builds its own options row; the other views get one with just the shared options
-    if (S.mode !== 'browse') $('main').insertAdjacentHTML('afterbegin', `<div class="fbar"><div class="filters opts">${S.mode === 'dash' ? DASHOPT : ''}${S.mode === 'artwork' ? THEME : LOOK}</div></div>`)
+    if (S.mode !== 'browse') $('main').insertAdjacentHTML('afterbegin', `<div class="fbar"><div class="filters opts">${S.mode === 'dash' ? DASHOPT : ''}${S.mode === 'artwork' ? seg('dview', 'View', [['grid', 'Devices'], ['styles', 'Style experiments']]) + seg('dsize', 'Size', [['48', '48'], ['72', '72'], ['96', '96']]) + THEME : LOOK}</div></div>`)
     fill(top)
     fitFrame()
     paint()
@@ -1546,6 +1676,9 @@ document.addEventListener('click', e => {
   if (t.dataset.cat) { Object.assign(S, {cat: t.dataset.cat, uses: '', rule: '', mode: 'browse', filter: 'all', q: ''}); $('q').value = ''; return render() }
   if ('animate' in t.dataset) { S.animate = !S.animate; return render() }
   if ('pause' in t.dataset) { t.setAttribute('aria-pressed', document.body.classList.toggle('paused')); return }
+  if (t.dataset.dev) { S.dev = t.dataset.dev; document.querySelectorAll('.dcell').forEach(c => c.setAttribute('aria-current', c.dataset.dev === S.dev)); return render('ins') }
+  if (t.dataset.dstep) { const l = devList(), i = l.findIndex(([k]) => k === S.dev); S.dev = l[(i + +t.dataset.dstep + l.length) % l.length][0]; return render() }
+  if (t.dataset.goto) { Object.assign(S, {mode: 'browse', q: '', filter: 'all'}); $('q').value = ''; render(); return select(t.dataset.goto, true) }
   if (t.dataset.step) return step(+t.dataset.step)
   if (t.dataset.download) return download(S.sel, t.dataset.download)
   if (t.dataset.stagev) { S.stageV = t.dataset.stagev; return render('ins') }
@@ -1580,6 +1713,7 @@ $('q').value = S.q
 $('q').addEventListener('input', e => { S.q = e.target.value; render() })
 document.addEventListener('input', e => {
   if (e.target.id === 'draft') DRAFT[draftKey()] = e.target.value
+  if ('dpos' in e.target.dataset) return $('dart').innerHTML = art(S.dev, 192, {pos: +e.target.value})
   if (e.target.dataset.lv) {  // a level in the dialog follows the finger without a redraw of the dialog
     const val = +e.target.value, box = 'own' in e.target.dataset ? e.target : e.target.closest('[data-lvbox]') || e.target
     MI.lv[e.target.dataset.lv] = val
@@ -1599,7 +1733,8 @@ document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); return pick(shown()) }
   if (e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === 'Escape' && MULTI.size) return pick([])
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) }
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && S.mode === 'artwork') { e.preventDefault(); document.querySelector(`[data-dstep="${e.key === 'ArrowRight' ? 1 : -1}"]`)?.click() }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) }
   else if (e.key === '/') { e.preventDefault(); $('q').focus() }
 })
 render()

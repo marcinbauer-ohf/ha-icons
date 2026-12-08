@@ -91,18 +91,19 @@ The 24 px icons, in a filled and a stroked variant. Everything else in the set b
 - A cut-out keeps a 2 px wall to a badge cut. The part of a cut-out that comes closer is filled in, so a clock or timer keeps most of its hands. If less than half of the cut-out would be left, or less than 2 x 2 px, it is filled in completely and the build flags the icon. Filled variant only. The off slash is the exception: it is meant to cross the icon, cut-outs included. (build)
 - A badge cut must not leave sharp corners. Corners and line ends created by the cut are rounded. (build)
 - A cut never takes under 1 px² from any part of the icon. This is judged per piece: where the cut would only graze a part (the edge of the head in `account-lock`), that part is left whole, and the cut still applies where it takes a real bite. (build)
-- A badge cut must not nick the base. If it removes between 1 and 4 px² of the base, the icon is flagged and needs a hand-drawn version. (build warns)
+- A badge cut must not nick the base. If it removes between 1 and 4 px² of the base, the icon is flagged and needs its own drawing. (build warns)
 - A piece that a cut splits off or whittles down to under 8 px² (a 2 px line shorter than 4 px) is too small to read and is removed. Parts the cut never touched are kept, however small. (build)
 - A pinhole under 1 px² that a cut leaves behind is filled in. (build)
-- A suffix is only a modifier when it means one. `toggle-switch-off` is a state, so it is drawn by hand. (by eye)
-- The badge keeps its corner. When it would cover the part that identifies the icon (the handle of the magnifier in `magnify-plus`), that part is moved or mirrored in a hand-drawn version so both stay visible. (by eye)
-- When a line of the icon runs parallel to the off slash and would vanish into it (the arrowhead in `download-off`), the icon is redrawn by hand with that part clear of the slash. (by eye)
-- The same goes for an arrowhead in the bottom right quadrant, a main stroke that runs top left to bottom right (the phone handset), and short parallel lines right of a body (airflow): the derived `-off` loses them, so it is drawn by hand. (by eye)
-- When the build cannot make a derived icon work, draw it by hand: add `icons/<name>.filled.svg` and `icons/<name>.stroked.svg`. A hand-drawn file always wins. (build)
+- A suffix is only a modifier when it means one. `toggle-switch-off` is a state, so it gets its own drawing. (by eye)
+- The badge keeps its corner. When it would cover the part that identifies the icon (the handle of the magnifier in `magnify-plus`), that part is moved or mirrored in its own drawing so both stay visible. (by eye)
+- When a line of the icon runs parallel to the off slash and would vanish into it (the arrowhead in `download-off`), the icon gets its own drawing, with that part clear of the slash. (by eye)
+- The same goes for an arrowhead in the bottom right quadrant, a main stroke that runs top left to bottom right (the phone handset), and short parallel lines right of a body (airflow): the derived `-off` loses them, so it gets its own drawing. (by eye)
+- When the build cannot make a derived icon work, draw it: add `icons/<name>.filled.svg` and `icons/<name>.stroked.svg`. A drawn file always wins. (build)
+- A drawing in `icons/` is generated unless a person drew or edited it. Then its root carries `data-made="hand"`, and the preview lists it as hand-drawn instead of generated. (build)
 
 ### Reuse
 
-- An icon that reuses another icon records it. Derived icons record their base and modifier automatically; hand-drawn ones list them in `data-uses="name:role"`, with roles `base`, `badge` or `cutout`. The relationships are written to `dist/relations.json`. (build)
+- An icon that reuses another icon records it. Derived icons record their base and modifier automatically; drawn ones list them in `data-uses="name:role"`, with roles `base`, `badge` or `cutout`. The relationships are written to `dist/relations.json`. (build)
 - A second element that is not a modifier (clock, cog, search, remove, ...) uses the one shared glyph, size and cut for that element across the set, and a badged icon copies the shrunk base its siblings already use (`car-clock`, `car-cog`). A glyph shown on a screen (`monitor-*`, `television-*`) sits centred in the screen as a cut-out instead. (by eye)
 
 ### Waivers
@@ -156,7 +157,10 @@ A device is a physical object someone bought and put somewhere, so it gets a dra
 - One style only, two tints. Device artwork has no filled or stroked variant. (by eye)
 - The view the pictogram uses: centred, flat, never perspective. Most devices face forward; the camera and the smoke alarm are seen from the side because their pictograms are. (by eye)
 - The silhouette comes from the pictogram's skeleton: a round thermostat stays round. (by eye)
+- No text or numbers in a drawing. A reading belongs to the entity and is written beside the drawing; a display shows the pictogram of what it measures. (build)
 - Round joins and caps, no sharp corners. (build)
+- No background or container behind a drawing, like an app tile: in Home Assistant a shape with a background is something you click. (by eye)
+- No effects on top of a drawing, like glow, light cones, airflow or waves round the device: they add detail without saying more, and an effect is a layer any style could add, not a style. The state stays in the device's own parts. (by eye)
 
 ### Grid and sizes
 
@@ -164,7 +168,7 @@ A device is a physical object someone bought and put somewhere, so it gets a dra
 - Devices share one optical size, the pictogram keylines doubled: circle 40, square 36 x 36, portrait 32 x 40, landscape 40 x 32. A small real device (a plug) is not drawn smaller than a big one (a vacuum). (by eye)
 - Parts that sit under the device, like the vacuum's side brush, are listed before the body so only what sticks out shows. (by eye)
 - Half units are allowed for small detail, so the drawings do not go through the pictogram lint. (by eye)
-- 48 px is the smallest useful size: at 32 px the trait of a small device is only a few pixels. The dashboard's device card shows the artwork at 48 px. (by eye)
+- 48 px is the smallest size: a device drawing is never shown smaller, not even in a list row. At 32 px the trait of a small device is only a few pixels. The dashboard's device card shows the artwork at 48 px. (by eye)
 - Fine detail (grilles, keypads, threads) is marked `detail` and appears only from 72 px, as in a device page header. (build)
 
 ### Colour
@@ -187,6 +191,7 @@ A device is a physical object someone bought and put somewhere, so it gets a dra
 - Off: the outline and tint turn a light grey, 40 % of the text colour, and the trait empties, so off differs in shape as well as tone. (build)
 - Unavailable: the off drawing at 40 % opacity. (build)
 - A device that cannot be off, like the energy meter or the hub, has only on and unavailable. It is marked `noOff`. (build)
+- A device with a level shows it in the drawing: the blind's slats close, the curtains draw together, the garage door rolls down, the dimmer's ring and the strip's LEDs fill to the brightness. It is marked `pos` and redraws as the more-info slider moves. (build)
 - For an alarm, on is the alarm state: the smoke alarm is on when it detects smoke, and clear is the off drawing. (by eye)
 - A moving trait (the fan's blades) turns only while the device is on, and stops when the viewer has asked for reduced motion. (build)
 

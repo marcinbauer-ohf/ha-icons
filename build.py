@@ -5,7 +5,7 @@
 """Lint authoring SVGs in icons/, flatten each to one filled path, write dist/.
 
 Run: uv run build.py [--radius 4]
-  icons/<name>.<filled|stroked>.svg   authoring source (hand drawn); with only a stroked file, both variants use it
+  icons/<name>.<filled|stroked>.svg   authoring source, generated unless its root has data-made="hand"; with only a stroked file, both variants use it
   proposals/                          alternative drawings under review: previewed, never shipped
   dist/svg/                           authoring SVG for every built name (incl. composed)
   dist/<variant>.json                 {name: single path d}
@@ -26,7 +26,7 @@ VARIANTS = ("filled", "stroked")
 SHAPES = {"rect", "circle", "line", "polyline", "polygon", "path"}
 ATTRS = {"viewBox", "fill", "stroke", "stroke-width", "stroke-linejoin", "stroke-linecap", "x", "y", "width",
          "height", "rx", "cx", "cy", "r", "x1", "y1", "x2", "y2", "points", "d", "id", "mask",
-         "data-keyline", "data-overflow", "data-exceptions", "data-r", "data-uses", "data-anim", "data-motion", "display", "pathLength"}
+         "data-keyline", "data-overflow", "data-exceptions", "data-r", "data-uses", "data-anim", "data-motion", "data-made", "display", "pathLength"}
 NUM = r"-?\d*\.?\d+"
 # Corner radius. Authoring SVGs are drawn for radius 2; the build renders at --radius (default 4).
 # K scales every rounding: rect rx, polygon data-r, the stroke on filled masses, and line joins and caps.
@@ -64,7 +64,7 @@ RULE_LABELS = {
     "reuse": "Reuses another icon", "badge": "Modifier badge, cut with a 2 px gap", "off": "Off slash lies over the icon",
     "hole-trimmed": "Cut-out shortened to make room for a badge", "hole-filled": "Cut-out filled to make room for a badge", "cut-skipped": "Cut skipped where it would take under 1 px²",
     "nick": "Cut only nicks the base (flagged)", "crumbs": "Leftover pieces too small to see removed",
-    "hand-override": "Hand-drawn in place of a derived icon", "alias": "Stands in for an -outline name",
+    "hand-override": "Drawn in place of a derived icon", "alias": "Stands in for an -outline name",
     "motion": "Has moving parts", "waived": "A rule is waived for this icon",
 }
 
@@ -307,7 +307,7 @@ def lint_source(root, variant):
     if variant == "stroked" and root.get("fill") != "none":
         errs.append("stroked root needs fill none")
 
-    for u in root.get("data-uses", "").split():  # a hand-drawn badge must be the shared glyph, not a variation
+    for u in root.get("data-uses", "").split():  # a drawn badge must be the shared glyph, not a variation
         n, _, role = u.partition(":")
         if role == "badge" and n in MODS:
             have = [(tag(e), e.attrib) for e in root.iter()]
@@ -480,7 +480,7 @@ def modifier_cut(base, cut, solid):
         return base
     if taken < 4:
         APPLIED.add("nick")
-        WARNINGS.append(f"modifier cut only nicks the base ({taken:.1f} px²){where([c for a, c in pieces if a >= 1])}; draw this icon by hand")
+        WARNINGS.append(f"modifier cut only nicks the base ({taken:.1f} px²){where([c for a, c in pieces if a >= 1])}; give this icon its own drawing")
     out = op(op(base, cut, PathOp.DIFFERENCE), to_path(spared), PathOp.UNION) if spared else op(base, cut, PathOp.DIFFERENCE)
     # A piece the cut has split off or whittled down to under 8 px² (a 2 px line shorter than 4 px) is too
     # small to read and just floats there: remove it. Parts of the icon the cut never touched are kept.
@@ -509,7 +509,7 @@ def modifier_cut(base, cut, solid):
 
 
 def hand_file(name, variant):
-    """The hand-drawn authoring file, from icons/ or from proposals/ (alternatives still under review)."""
+    """The drawn authoring file, from icons/ or from proposals/ (alternatives still under review)."""
     for folder in ("icons", "proposals"):
         for v in (variant, "stroked"):  # an icon that is just strokes has one drawing, used for both variants
             f = ROOT / folder / f"{name}.{v}.svg"
@@ -518,7 +518,7 @@ def hand_file(name, variant):
 
 
 def source(name, variant):
-    """Authoring SVG text: hand-drawn file, else base + modifier."""
+    """Authoring SVG text: drawn file, else base + modifier."""
     if f := hand_file(name, variant):
         return f.read_text()
     base, _, suffix = name.rpartition("-")
@@ -704,7 +704,7 @@ def main():
                 ha[k] = sorted(set(ha.get(k, [])) | set(v)) if isinstance(v, list) else max(ha.get(k, 0), v)
         if ha:
             metadata.setdefault(name, {})["home_assistant"] = ha
-        meta.append({"n": name, "h": ha, "g": metadata.get(name) if name in upstream else None, "d": name in drawn, "b": name.rpartition("-")[0], "m": bool(mdi), "ms": ms, "e": any(n.startswith("ERROR") for n in notes),
+        meta.append({"n": name, "h": ha, "g": metadata.get(name) if name in upstream else None, "d": name in drawn, "hd": name in drawn and ET.fromstring(source(name, "filled")).get("data-made") == "hand", "b": name.rpartition("-")[0], "m": bool(mdi), "ms": ms, "e": any(n.startswith("ERROR") for n in notes),
                      "k": ET.fromstring(source(name, "filled")).get("data-keyline", "?"), "u": uses(name, drawn), "p": name in proposed,
                      "r": [r for r in RULE_LABELS if r in rules],
                      "s": [len(cells[0]), len(cells[1]), len(mdi)], "t": notes})

@@ -237,7 +237,7 @@ const STATES = [['On', {}], ['Off', { off:true }], ['Unavailable', { off:true, u
 document.getElementById('states').innerHTML = `<thead><tr><th>State</th>${Object.values(DEVICES).map(d => `<th>${d.name}</th>`).join('')}</tr></thead><tbody>`
   + STATES.map(([l, st]) => `<tr><td>${l}</td>${Object.keys(DEVICES).map(k => `<td>${st.off && !st.unavail && DEVICES[k].noOff ? '—' : art(k, 48, st)}</td>`).join('')}</tr>`).join('') + '</tbody>';
 document.getElementById('sizes').innerHTML = ['fan', 'air', 'thermostat', 'lock'].map(k =>
-  `<div class="grp">${[32, 48, 72, 96].map(z => `<figure>${art(k, z)}${z}</figure>`).join('')}</div>`).join('');
+  `<div class="grp">${[48, 72, 96].map(z => `<figure>${art(k, z)}${z}</figure>`).join('')}</div>`).join('');
 
 // ---------- demo devices ----------
 // Device keys. The trait, primary entity and other entities of each device are in devices.js.
@@ -272,7 +272,7 @@ function shortcut(d, i, on) {
 function devCard(d, i, { area = true, art: withArt = true } = {}) {
   const on = isOn(d), v = on ? 0 : 1, main = d.icon || DEVICES[d.k].main[0];
   const st = d.sc === 'climate' ? `${on ? 'Heating' : 'Idle'} · ${d.now} °C` : d.st[v];
-  return `<article class="dc" style="--state:${on ? tone(d.k) : OFF}"><div class="pic">${withArt ? art(d.k, 76, { off:!on, t:d.target }) : ic(on ? main : d.iconOff || main, v)}</div>
+  return `<article class="dc" style="--state:${on ? tone(d.k) : OFF}"><div class="pic">${withArt ? art(d.k, 76, { off:!on }) : ic(on ? main : d.iconOff || main, v)}</div>
   <div class="txt">${area ? `<small>${d.area}</small>` : ''}<b>${d.name}</b><span class="st">${st}</span><span class="det">${d.det[Math.min(v, d.det.length - 1)]}</span></div>${shortcut(d, i, on)}</article>`;
 }
 // One set of handlers for a list of cards: a button toggles or steps, a switch sets.
